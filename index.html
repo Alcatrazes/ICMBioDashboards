@@ -589,6 +589,7 @@ td em:hover, .gr-name:hover { color: var(--green); text-decoration: underline; }
 <div id="page-contribuir" class="page">
   <div class="contrib-tabs">
     <button class="ctab active" onclick="showCtab('ct-novo',this)">🦎 Novo Registro</button>
+    <button class="ctab" onclick="showCtab('ct-pesquisa',this)">📄 Nova pesquisa</button>
     <button class="ctab" onclick="showCtab('ct-col',this)">👤 Cadastrar</button>
     <button class="ctab" onclick="showCtab('ct-taxo',this)">🔬 Sugestão Taxonômica</button>
     <button class="ctab" onclick="showCtab('ct-com',this)">💬 Comentário</button>
@@ -650,6 +651,38 @@ td em:hover, .gr-name:hover { color: var(--green); text-decoration: underline; }
       <div class="f2"><div class="fg"><label class="fl">Seu Nome *</label><input class="fi" id="reg-nome" type="text"/></div><div class="fg"><label class="fl">E-mail *</label><input class="fi" id="reg-email" type="email"/></div></div>
       <button class="f-sub" onclick="okForm('ok-reg')">Enviar Registro ao NGI</button>
       <div class="ok-msg" id="ok-reg">✅ Registro enviado! A equipe do NGI Alcatrazes foi notificada e validará os dados.</div>
+    </div>
+  </div>
+
+  <!-- NOVA PESQUISA + ENVIO DE TRABALHO POR E-MAIL -->
+  <div id="ct-pesquisa" class="ctab-panel">
+    <div class="colab-inat-card" style="max-width:640px;margin:0 auto">
+      <span class="colab-inat-badge">📄 Pesquisa Científica • NGI Alcatrazes</span>
+      <h3>Registrar nova pesquisa e compartilhar trabalho</h3>
+      <p>
+        Desenvolveu ou está desenvolvendo pesquisa na <strong>REVIS Alcatrazes</strong> ou na <strong>ESEC Tupinambás</strong>?
+        Preencha o formulário de pesquisa vinculado à base do NGI e, se desejar, envie seu trabalho (artigo, relatório, tese, dissertação ou dados) diretamente por e-mail à equipe.
+      </p>
+
+      <div class="colab-inat-steps">
+        <div class="colab-step">
+          <strong>1. Preencha o formulário</strong>
+          Cadastre os dados da pesquisa no formulário vinculado ao Google Sheets.
+        </div>
+        <div class="colab-step">
+          <strong>2. Envie o trabalho</strong>
+          Compartilhe o arquivo ou link do trabalho por e-mail com o NGI Alcatrazes.
+        </div>
+      </div>
+
+      <div class="colab-inat-actions">
+        <a href="https://docs.google.com/forms/d/1iUVX3UzTiN0BN5CluR3dPcfXKNVlVORL6S71G7Z1lGY/viewform" target="_blank" rel="noopener" class="btn-inat-primary">
+          Nova pesquisa (abrir formulário) ↗
+        </a>
+        <a href="mailto:ngi.alcatrazes@icmbio.gov.br?subject=Envio%20de%20trabalho%20de%20pesquisa%20-%20NGI%20Alcatrazes&body=Ol%C3%A1%20equipe%20do%20NGI%20Alcatrazes%2C%0A%0ASegue%20o%20envio%20do%20trabalho%20realizado%20na%20%C3%A1rea%20da%20REVIS%20Alcatrazes%20/%20ESEC%20Tupinamb%C3%A1s.%0A%0AT%C3%ADtulo%3A%20%0AAutores%3A%20%0AAno%3A%20%0ALink%20/%20DOI%20/%20Observa%C3%A7%C3%B5es%3A%20" class="btn-inat-secondary">
+          ✉ Enviar trabalho por e-mail ao NGI
+        </a>
+      </div>
     </div>
   </div>
 

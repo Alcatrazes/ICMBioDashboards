@@ -1888,7 +1888,7 @@ function renderZoteroRefs(){
    ========================================================================== */
 async function loadAtualizacoesDirect() {
   try {
-    const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent('Atualizacoes_planilhas')}&t=${Date.now()}`;
+    const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&gid=1214576372&headers=1&t=${Date.now()}`;
     const res = await fetch(url);
     if (!res.ok) return;
     const text = await res.text();
@@ -1900,7 +1900,7 @@ async function loadAtualizacoesDirect() {
 
     for (let i = 0; i < rows.length; i++) {
       const cells = rows[i].c || [];
-      const r = [0, 1, 2, 3, 4].map(idx => {
+      const r = [0, 1, 2, 3, 4, 5, 6].map(idx => {
         const cell = cells[idx];
         return cell ? String(cell.f || cell.v || '').trim() : '';
       });
@@ -1909,6 +1909,7 @@ async function loadAtualizacoesDirect() {
 
       const c0 = r[0].toLowerCase();
       if (c0 === 'id_lista') continue;
+
       if (c0.includes('grande_grupo_popular')) {
         modo = 'grupos';
         continue;
@@ -1919,12 +1920,26 @@ async function loadAtualizacoesDirect() {
           modo = 'pausa';
           continue;
         }
-        if (r[0] && r[2]) {
-          listas.push({ id: r[0], aba: r[1], tipo: r[2], normativo: r[3], verificacao: r[4] });
+        const exibirDashboard = r[6].toLowerCase() === 'sim';
+        if (exibirDashboard && (r[3] || r[2])) {
+          listas.push({
+            id: r[0],
+            aba: r[1],
+            tipo: r[2],
+            normativo: r[3],
+            verificacao: r[4],
+            link: r[5]
+          });
         }
       } else if (modo === 'grupos') {
         if (r[0] && !r[0].endsWith(':')) {
-          grupos.push({ grupo: r[0], taxonomia: r[1], exoticas: r[2], endemicas: r[3], insercao: r[4] });
+          grupos.push({
+            grupo: r[0],
+            taxonomia: r[1],
+            exoticas: r[2],
+            endemicas: r[3],
+            insercao: r[4]
+          });
         }
       }
     }
@@ -1939,15 +1954,22 @@ function renderAtualizacoesListas(info) {
   const box = document.getElementById('lista-atualizacoes-box');
   if (!box || !info || (!info.listas?.length && !info.grupos?.length)) return;
 
-  const listasHtml = (info.listas || []).map(item => `
-    <div style="background:var(--bg3);border:1px solid var(--border);border-radius:7px;padding:7px 10px;font-size:.71rem;line-height:1.4">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:2px">
-        <strong style="color:var(--green);font-size:.72rem">${item.tipo}</strong>
-        <span style="font-size:.63rem;color:var(--text3);white-space:nowrap">📅 ${item.verificacao || '—'}</span>
+  const listasHtml = (info.listas || []).map(item => {
+    const temLink = item.link && /^https?:\/\//i.test(item.link);
+    const normativoHtml = temLink
+      ? `<a href="${item.link}" target="_blank" rel="noopener" style="color:var(--text);text-decoration:underline;text-decoration-color:rgba(46,125,94,.45);font-weight:500" title="Abrir normativo / fonte oficial">${item.normativo || item.link} ↗</a>`
+      : `<span>${item.normativo || '—'}</span>`;
+
+    return `
+      <div style="background:var(--bg3);border:1px solid var(--border);border-radius:7px;padding:8px 11px;font-size:.71rem;line-height:1.45;display:flex;flex-direction:column;justify-content:space-between;gap:4px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+          <strong style="color:var(--green);font-size:.72rem">${item.tipo}</strong>
+          <span style="font-size:.63rem;color:var(--text3);white-space:nowrap">📅 ${item.verificacao || '—'}</span>
+        </div>
+        <div style="color:var(--text2)">${normativoHtml}</div>
       </div>
-      <div style="color:var(--text2)">${item.normativo || '—'}</div>
-    </div>
-  `).join('');
+    `;
+  }).join('');
 
   const gruposHtml = (info.grupos || []).length ? `
     <details style="margin-top:10px;border-top:1px solid var(--border);padding-top:8px">
@@ -1985,7 +2007,7 @@ function renderAtualizacoesListas(info) {
     <div style="font-size:.64rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);font-weight:600;margin-bottom:8px">
       📋 Fontes, Normativos e Últimas Verificações das Listas
     </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:7px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:7px">
       ${listasHtml}
     </div>
     ${gruposHtml}
@@ -2015,3 +2037,4 @@ function renderAtualizacoesListas(info) {
 </div>
 </body>
 </html>
+```[cite: 5, 6]

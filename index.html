@@ -1464,54 +1464,20 @@ document.addEventListener('click',e=>{
 
 (function init(){
   loadData();
-  async function loadAtualizacoesDirect() {
-  try {
-    const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent('Atualizacoes_planilhas')}&t=${Date.now()}`;
-    const res = await fetch(url);
-    if (!res.ok) return;
-    const text = await res.text();
-    const json = JSON.parse(text.substring(text.indexOf('{'), text.lastIndexOf('}') + 1));
-    const rows = json.table.rows || [];
-
-    const listas = [], grupos = [];
-    let modo = 'listas';
-
-    for (let i = 0; i < rows.length; i++) {
-      const cells = rows[i].c || [];
-      const r = [0, 1, 2, 3, 4].map(idx => {
-        const cell = cells[idx];
-        return cell ? String(cell.f || cell.v || '').trim() : '';
-      });
-
-      if (!r.some(Boolean)) continue;
-
-      const c0 = r[0].toLowerCase();
-      if (c0 === 'id_lista') continue;
-      if (c0.includes('grande_grupo_popular')) {
-        modo = 'grupos';
-        continue;
-      }
-
-      if (modo === 'listas') {
-        if (c0.startsWith('controle de atualiz')) {
-          modo = 'pausa';
-          continue;
-        }
-        if (r[0] && r[2]) {
-          listas.push({ id: r[0], aba: r[1], tipo: r[2], normativo: r[3], verificacao: r[4] });
-        }
-      } else if (modo === 'grupos') {
-        if (r[0] && !r[0].endsWith(':')) {
-          grupos.push({ grupo: r[0], taxonomia: r[1], exoticas: r[2], endemicas: r[3], insercao: r[4] });
-        }
-      }
+  loadAtualizacoesDirect();
+  setTimeout(()=>{
+    const s=document.getElementById('sentinel');if(s)obs.observe(s);
+    const nav=document.querySelector('nav');
+    if(nav){
+      const btn=document.createElement('button');
+      btn.title='Recarregar dados';
+      btn.style.cssText='background:none;border:1px solid rgba(213,221,232,0.6);color:#94a3b8;font-family:DM Sans,sans-serif;font-size:.68rem;padding:4px 9px;border-radius:5px;cursor:pointer;margin-right:6px;transition:all .15s';
+      btn.textContent='↺';
+      btn.onmouseenter=()=>{btn.style.borderColor='#2e7d5e';btn.style.color='#2e7d5e';};
+      btn.onmouseleave=()=>{btn.style.borderColor='rgba(213,221,232,0.6)';btn.style.color='#94a3b8';};
+      btn.onclick=()=>loadData(true);
+      const cta=nav.querySelector('.nav-cta');if(cta)nav.insertBefore(btn,cta);
     }
-
-    renderAtualizacoesListas({ listas, grupos });
-  } catch (e) {
-    console.warn('Não foi possível ler Atualizacoes_planilhas:', e);
-  }
-}
     loadZoteroRefs();
   }, 800);
 })();
@@ -1922,26 +1888,34 @@ function renderZoteroRefs(){
    ========================================================================== */
 async function loadAtualizacoesDirect() {
   try {
-    const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent('Atualizacoes_planilhas')}&t=${Date.now()}`;
+    const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent('Atualizacoes_planilhas')}&t=${Date.now()}`;
     const res = await fetch(url);
     if (!res.ok) return;
-    const csv = await res.text();
-    const lines = csv.split(/\r?\n/).filter(Boolean).map(parseCSVLine);
+    const text = await res.text();
+    const json = JSON.parse(text.substring(text.indexOf('{'), text.lastIndexOf('}') + 1));
+    const rows = json.table.rows || [];
 
     const listas = [], grupos = [];
     let modo = 'listas';
 
-    for (let i = 1; i < lines.length; i++) {
-      const r = lines[i].map(c => (c || '').trim());
+    for (let i = 0; i < rows.length; i++) {
+      const cells = rows[i].c || [];
+      const r = [0, 1, 2, 3, 4].map(idx => {
+        const cell = cells[idx];
+        return cell ? String(cell.f || cell.v || '').trim() : '';
+      });
+
       if (!r.some(Boolean)) continue;
 
-      if (r[0].toLowerCase().includes('grande_grupo_popular')) {
+      const c0 = r[0].toLowerCase();
+      if (c0 === 'id_lista') continue;
+      if (c0.includes('grande_grupo_popular')) {
         modo = 'grupos';
         continue;
       }
 
       if (modo === 'listas') {
-        if (r[0].toLowerCase().startsWith('controle de atualiz')) {
+        if (c0.startsWith('controle de atualiz')) {
           modo = 'pausa';
           continue;
         }
@@ -1957,7 +1931,7 @@ async function loadAtualizacoesDirect() {
 
     renderAtualizacoesListas({ listas, grupos });
   } catch (e) {
-    console.warn('Não foi possível ler Atualizacoes_planilhas diretamente:', e);
+    console.warn('Não foi possível ler Atualizacoes_planilhas:', e);
   }
 }
 

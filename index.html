@@ -575,7 +575,7 @@ td em:hover, .gr-name:hover { color: var(--green); text-decoration: underline; }
           <div class="sentinel" id="sentinel"></div>
         </div>
       </div>
-     <div class="island-legend" style="margin-top:8px;padding:0 4px">
+      <div class="island-legend" style="margin-top:8px;padding:0 4px">
         <span style="font-size:.62rem;text-transform:uppercase;letter-spacing:.07em;color:var(--text3);font-weight:500;margin-right:4px">Ilhas:</span>
         <div class="il-item"><span class="i-dot i-alc"></span>Alcatrazes</div>
         <div class="il-item"><span class="i-dot i-pal"></span>Palmas</div>
@@ -1863,8 +1863,8 @@ function renderZoteroRefs(){
   });
 
   if (statusEl) {
-  statusEl.innerHTML = `${filtered.length} de ${_zoteroItems.length} trabalho(s) exibido(s) — Banco de trabalhos do NGI Alcatrazes. Tem um trabalho que não está aqui? <a href="mailto:ngi.alcatrazes@icmbio.gov.br?subject=Sugest%C3%A3o%20de%20trabalho%20-%20NGI%20Alcatrazes" style="color:var(--green);font-weight:600;text-decoration:none">Nos envie por e-mail!</a>`;
-}
+    statusEl.innerHTML = `${filtered.length} de ${_zoteroItems.length} trabalho(s) exibido(s) — Banco de trabalhos do NGI Alcatrazes. Tem um trabalho que não está aqui? <a href="mailto:ngi.alcatrazes@icmbio.gov.br?subject=Sugest%C3%A3o%20de%20trabalho%20-%20NGI%20Alcatrazes" style="color:var(--green);font-weight:600;text-decoration:none">Nos envie por e-mail!</a>`;
+  }
   if(!filtered.length){
     listEl.innerHTML='<div style="font-size:.8rem;color:var(--text3);padding:12px 0">Nenhum trabalho encontrado com os filtros selecionados.</div>';
     return;
@@ -1883,7 +1883,7 @@ function renderZoteroRefs(){
   `).join('');
 }
 
-  /* ==========================================================================
+/* ==========================================================================
    FONTES, NORMATIVOS E HISTÓRICO DE ATUALIZAÇÕES (Atualizacoes_planilhas)
    ========================================================================== */
 async function loadAtualizacoesDirect() {
@@ -1992,7 +1992,6 @@ function renderAtualizacoesListas(info) {
   `;
   box.style.display = 'block';
 }
-  
 </script>
 
 <!-- MODAL INATURALIST -->
@@ -2015,4 +2014,4 @@ function renderAtualizacoesListas(info) {
   </div>
 </div>
 </body>
-
+</html>

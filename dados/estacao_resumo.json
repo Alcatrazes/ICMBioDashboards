@@ -1,0 +1,2923 @@
+{
+  "atualizado_em": "2026-12-02T16:30:18.970628-03:00",
+  "pasta_drive_brutos": "https://drive.google.com/drive/folders/1G4olW-N9WB_tEPiYpBKa28AeUfnCrS6c?usp=drive_link",
+  "arquivos_processados": [
+    "ICMBio._Alcatrazes._estacao.DEZ.24.csv",
+    "ICMBio042026.xlsx",
+    "ICMBio19022026.xlsx"
+  ],
+  "resumo_geral": {
+    "data_inicio": "2024-07-03",
+    "data_fim": "2026-04-24",
+    "total_dias": 348,
+    "temp_media": 23.77,
+    "temp_min": 13.31,
+    "temp_max": 40.14,
+    "chuva_total_mm": 1042.0
+  },
+  "mensal": [
+    {
+      "mes": "2024-07",
+      "temp_min": 15.67,
+      "temp_media": 19.28,
+      "temp_max": 29.1,
+      "hr_media": 83.18,
+      "chuva_mm": 70.0,
+      "dias_com_dados": 29
+    },
+    {
+      "mes": "2024-08",
+      "temp_min": 13.31,
+      "temp_media": 20.56,
+      "temp_max": 35.85,
+      "hr_media": 73.01,
+      "chuva_mm": 22.0,
+      "dias_com_dados": 31
+    },
+    {
+      "mes": "2024-09",
+      "temp_min": 17.73,
+      "temp_media": 22.07,
+      "temp_max": 37.23,
+      "hr_media": 81.45,
+      "chuva_mm": 19.8,
+      "dias_com_dados": 30
+    },
+    {
+      "mes": "2024-10",
+      "temp_min": 18.16,
+      "temp_media": 22.53,
+      "temp_max": 35.21,
+      "hr_media": 82.08,
+      "chuva_mm": 28.8,
+      "dias_com_dados": 31
+    },
+    {
+      "mes": "2024-11",
+      "temp_min": 16.85,
+      "temp_media": 23.55,
+      "temp_max": 37.74,
+      "hr_media": 80.69,
+      "chuva_mm": 65.4,
+      "dias_com_dados": 30
+    },
+    {
+      "mes": "2024-12",
+      "temp_min": 19.3,
+      "temp_media": 25.17,
+      "temp_max": 37.7,
+      "hr_media": 80.21,
+      "chuva_mm": 33.6,
+      "dias_com_dados": 7
+    },
+    {
+      "mes": "2025-10",
+      "temp_min": 15.82,
+      "temp_media": 20.45,
+      "temp_max": 30.68,
+      "hr_media": 81.1,
+      "chuva_mm": 41.4,
+      "dias_com_dados": 15
+    },
+    {
+      "mes": "2025-11",
+      "temp_min": 18.09,
+      "temp_media": 22.64,
+      "temp_max": 34.72,
+      "hr_media": 80.37,
+      "chuva_mm": 132.6,
+      "dias_com_dados": 30
+    },
+    {
+      "mes": "2025-12",
+      "temp_min": 20.18,
+      "temp_media": 26.29,
+      "temp_max": 37.14,
+      "hr_media": 76.28,
+      "chuva_mm": 88.0,
+      "dias_com_dados": 31
+    },
+    {
+      "mes": "2026-01",
+      "temp_min": 20.56,
+      "temp_media": 26.99,
+      "temp_max": 40.14,
+      "hr_media": 75.9,
+      "chuva_mm": 145.8,
+      "dias_com_dados": 31
+    },
+    {
+      "mes": "2026-02",
+      "temp_min": 22.32,
+      "temp_media": 27.54,
+      "temp_max": 36.73,
+      "hr_media": 78.37,
+      "chuva_mm": 256.2,
+      "dias_com_dados": 28
+    },
+    {
+      "mes": "2026-03",
+      "temp_min": 20.48,
+      "temp_media": 25.94,
+      "temp_max": 34.44,
+      "hr_media": 79.37,
+      "chuva_mm": 83.8,
+      "dias_com_dados": 31
+    },
+    {
+      "mes": "2026-04",
+      "temp_min": 19.17,
+      "temp_media": 25.79,
+      "temp_max": 36.58,
+      "hr_media": 75.46,
+      "chuva_mm": 54.6,
+      "dias_com_dados": 24
+    }
+  ],
+  "diario": [
+    {
+      "data": "2024-07-03",
+      "temp_min": 25.28,
+      "temp_media": 26.92,
+      "temp_max": 27.75,
+      "hr_media": 43.8,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-07-04",
+      "temp_min": 20.73,
+      "temp_media": 24.48,
+      "temp_max": 27.83,
+      "hr_media": 61.37,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-07-05",
+      "temp_min": 19.51,
+      "temp_media": 21.07,
+      "temp_max": 26.03,
+      "hr_media": 85.61,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-07-06",
+      "temp_min": 18.2,
+      "temp_media": 20.11,
+      "temp_max": 24.61,
+      "hr_media": 86.39,
+      "chuva_mm": 0.2
+    },
+    {
+      "data": "2024-07-07",
+      "temp_min": 17.79,
+      "temp_media": 18.43,
+      "temp_max": 20.39,
+      "hr_media": 91.62,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-07-08",
+      "temp_min": 17.47,
+      "temp_media": 18.11,
+      "temp_max": 19.25,
+      "hr_media": 92.58,
+      "chuva_mm": 8.2
+    },
+    {
+      "data": "2024-07-09",
+      "temp_min": 16.06,
+      "temp_media": 16.79,
+      "temp_max": 17.43,
+      "hr_media": 91.85,
+      "chuva_mm": 19.2
+    },
+    {
+      "data": "2024-07-10",
+      "temp_min": 15.71,
+      "temp_media": 16.59,
+      "temp_max": 18.89,
+      "hr_media": 92.54,
+      "chuva_mm": 10.2
+    },
+    {
+      "data": "2024-07-11",
+      "temp_min": 17.69,
+      "temp_media": 18.68,
+      "temp_max": 21.55,
+      "hr_media": 87.99,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-07-12",
+      "temp_min": 18.24,
+      "temp_media": 18.94,
+      "temp_max": 20.35,
+      "hr_media": 95.53,
+      "chuva_mm": 6.6
+    },
+    {
+      "data": "2024-07-13",
+      "temp_min": 16.23,
+      "temp_media": 17.33,
+      "temp_max": 18.03,
+      "hr_media": 96.51,
+      "chuva_mm": 6.2
+    },
+    {
+      "data": "2024-07-14",
+      "temp_min": 15.67,
+      "temp_media": 16.62,
+      "temp_max": 18.29,
+      "hr_media": 92.97,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-07-15",
+      "temp_min": 16.31,
+      "temp_media": 18.38,
+      "temp_max": 22.86,
+      "hr_media": 87.73,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-07-16",
+      "temp_min": 16.16,
+      "temp_media": 17.17,
+      "temp_max": 22.15,
+      "hr_media": 92.68,
+      "chuva_mm": 0.4
+    },
+    {
+      "data": "2024-07-17",
+      "temp_min": 16.92,
+      "temp_media": 17.37,
+      "temp_max": 18.87,
+      "hr_media": 95.79,
+      "chuva_mm": 0.4
+    },
+    {
+      "data": "2024-07-18",
+      "temp_min": 16.12,
+      "temp_media": 17.63,
+      "temp_max": 20.6,
+      "hr_media": 92.51,
+      "chuva_mm": 0.4
+    },
+    {
+      "data": "2024-07-19",
+      "temp_min": 17.36,
+      "temp_media": 18.68,
+      "temp_max": 22.34,
+      "hr_media": 84.42,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-07-20",
+      "temp_min": 16.83,
+      "temp_media": 18.27,
+      "temp_max": 21.42,
+      "hr_media": 80.31,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-07-21",
+      "temp_min": 16.49,
+      "temp_media": 18.28,
+      "temp_max": 23.41,
+      "hr_media": 81.5,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-07-22",
+      "temp_min": 17.02,
+      "temp_media": 17.96,
+      "temp_max": 19.1,
+      "hr_media": 88.32,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-07-23",
+      "temp_min": 16.08,
+      "temp_media": 17.51,
+      "temp_max": 21.72,
+      "hr_media": 80.72,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-07-24",
+      "temp_min": 17.52,
+      "temp_media": 19.09,
+      "temp_max": 23.67,
+      "hr_media": 84.09,
+      "chuva_mm": 0.2
+    },
+    {
+      "data": "2024-07-25",
+      "temp_min": 17.43,
+      "temp_media": 19.12,
+      "temp_max": 21.48,
+      "hr_media": 85.4,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-07-26",
+      "temp_min": 23.78,
+      "temp_media": 26.16,
+      "temp_max": 29.1,
+      "hr_media": 42.29,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-07-27",
+      "temp_min": 20.05,
+      "temp_media": 22.74,
+      "temp_max": 25.92,
+      "hr_media": 61.29,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-07-28",
+      "temp_min": 19.36,
+      "temp_media": 23.17,
+      "temp_max": 27.06,
+      "hr_media": 60.88,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-07-29",
+      "temp_min": 16.57,
+      "temp_media": 17.52,
+      "temp_max": 20.2,
+      "hr_media": 92.2,
+      "chuva_mm": 0.4
+    },
+    {
+      "data": "2024-07-30",
+      "temp_min": 17.15,
+      "temp_media": 17.63,
+      "temp_max": 17.99,
+      "hr_media": 94.1,
+      "chuva_mm": 17.0
+    },
+    {
+      "data": "2024-07-31",
+      "temp_min": 17.26,
+      "temp_media": 18.32,
+      "temp_max": 20.65,
+      "hr_media": 89.27,
+      "chuva_mm": 0.6
+    },
+    {
+      "data": "2024-08-01",
+      "temp_min": 19.42,
+      "temp_media": 21.05,
+      "temp_max": 25.09,
+      "hr_media": 82.91,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-08-02",
+      "temp_min": 19.53,
+      "temp_media": 21.02,
+      "temp_max": 24.36,
+      "hr_media": 80.46,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-08-03",
+      "temp_min": 19.77,
+      "temp_media": 22.1,
+      "temp_max": 28.13,
+      "hr_media": 78.11,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-08-04",
+      "temp_min": 22.26,
+      "temp_media": 26.2,
+      "temp_max": 32.27,
+      "hr_media": 52.66,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-08-05",
+      "temp_min": 20.62,
+      "temp_media": 25.21,
+      "temp_max": 28.95,
+      "hr_media": 61.85,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-08-06",
+      "temp_min": 19.19,
+      "temp_media": 22.26,
+      "temp_max": 25.28,
+      "hr_media": 76.84,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-08-07",
+      "temp_min": 18.03,
+      "temp_media": 21.32,
+      "temp_max": 31.37,
+      "hr_media": 81.68,
+      "chuva_mm": 0.2
+    },
+    {
+      "data": "2024-08-08",
+      "temp_min": 18.61,
+      "temp_media": 24.02,
+      "temp_max": 29.42,
+      "hr_media": 61.82,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-08-09",
+      "temp_min": 18.97,
+      "temp_media": 19.73,
+      "temp_max": 21.42,
+      "hr_media": 87.83,
+      "chuva_mm": 0.6
+    },
+    {
+      "data": "2024-08-10",
+      "temp_min": 13.31,
+      "temp_media": 14.38,
+      "temp_max": 15.84,
+      "hr_media": 85.99,
+      "chuva_mm": 15.0
+    },
+    {
+      "data": "2024-08-11",
+      "temp_min": 14.19,
+      "temp_media": 16.57,
+      "temp_max": 21.91,
+      "hr_media": 72.26,
+      "chuva_mm": 4.0
+    },
+    {
+      "data": "2024-08-12",
+      "temp_min": 17.0,
+      "temp_media": 18.69,
+      "temp_max": 19.85,
+      "hr_media": 60.58,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-08-13",
+      "temp_min": 15.69,
+      "temp_media": 16.59,
+      "temp_max": 18.72,
+      "hr_media": 57.53,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-08-14",
+      "temp_min": 15.93,
+      "temp_media": 17.73,
+      "temp_max": 21.53,
+      "hr_media": 66.69,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-08-15",
+      "temp_min": 17.54,
+      "temp_media": 19.31,
+      "temp_max": 23.33,
+      "hr_media": 79.52,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-08-16",
+      "temp_min": 17.69,
+      "temp_media": 19.28,
+      "temp_max": 22.19,
+      "hr_media": 85.09,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-08-17",
+      "temp_min": 26.14,
+      "temp_media": 29.5,
+      "temp_max": 35.85,
+      "hr_media": 33.74,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-08-18",
+      "temp_min": 17.94,
+      "temp_media": 21.63,
+      "temp_max": 30.66,
+      "hr_media": 73.84,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-08-19",
+      "temp_min": 18.33,
+      "temp_media": 21.65,
+      "temp_max": 26.35,
+      "hr_media": 76.78,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-08-20",
+      "temp_min": 18.22,
+      "temp_media": 21.24,
+      "temp_max": 28.67,
+      "hr_media": 75.07,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-08-21",
+      "temp_min": 19.64,
+      "temp_media": 21.25,
+      "temp_max": 25.24,
+      "hr_media": 82.18,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-08-22",
+      "temp_min": 19.94,
+      "temp_media": 23.15,
+      "temp_max": 30.43,
+      "hr_media": 74.85,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-08-23",
+      "temp_min": 19.42,
+      "temp_media": 25.58,
+      "temp_max": 31.35,
+      "hr_media": 58.03,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-08-24",
+      "temp_min": 18.4,
+      "temp_media": 19.15,
+      "temp_max": 20.15,
+      "hr_media": 92.05,
+      "chuva_mm": 0.2
+    },
+    {
+      "data": "2024-08-25",
+      "temp_min": 15.22,
+      "temp_media": 15.75,
+      "temp_max": 16.36,
+      "hr_media": 91.75,
+      "chuva_mm": 0.8
+    },
+    {
+      "data": "2024-08-26",
+      "temp_min": 14.88,
+      "temp_media": 16.22,
+      "temp_max": 20.5,
+      "hr_media": 56.68,
+      "chuva_mm": 0.4
+    },
+    {
+      "data": "2024-08-27",
+      "temp_min": 14.26,
+      "temp_media": 16.54,
+      "temp_max": 21.8,
+      "hr_media": 63.61,
+      "chuva_mm": 0.4
+    },
+    {
+      "data": "2024-08-28",
+      "temp_min": 16.36,
+      "temp_media": 18.44,
+      "temp_max": 22.88,
+      "hr_media": 70.03,
+      "chuva_mm": 0.2
+    },
+    {
+      "data": "2024-08-29",
+      "temp_min": 18.46,
+      "temp_media": 20.64,
+      "temp_max": 25.82,
+      "hr_media": 76.55,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-08-30",
+      "temp_min": 18.59,
+      "temp_media": 20.37,
+      "temp_max": 25.49,
+      "hr_media": 82.12,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-08-31",
+      "temp_min": 18.48,
+      "temp_media": 20.66,
+      "temp_max": 24.68,
+      "hr_media": 84.05,
+      "chuva_mm": 0.2
+    },
+    {
+      "data": "2024-09-01",
+      "temp_min": 19.06,
+      "temp_media": 21.52,
+      "temp_max": 27.34,
+      "hr_media": 78.83,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-09-02",
+      "temp_min": 18.91,
+      "temp_media": 20.89,
+      "temp_max": 30.81,
+      "hr_media": 82.57,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-09-03",
+      "temp_min": 19.42,
+      "temp_media": 20.38,
+      "temp_max": 23.63,
+      "hr_media": 80.8,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-09-04",
+      "temp_min": 20.0,
+      "temp_media": 22.6,
+      "temp_max": 27.72,
+      "hr_media": 76.41,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-09-05",
+      "temp_min": 19.21,
+      "temp_media": 20.89,
+      "temp_max": 24.4,
+      "hr_media": 86.55,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-09-06",
+      "temp_min": 18.16,
+      "temp_media": 18.77,
+      "temp_max": 19.53,
+      "hr_media": 92.83,
+      "chuva_mm": 9.0
+    },
+    {
+      "data": "2024-09-07",
+      "temp_min": 19.0,
+      "temp_media": 19.67,
+      "temp_max": 21.23,
+      "hr_media": 94.27,
+      "chuva_mm": 0.6
+    },
+    {
+      "data": "2024-09-08",
+      "temp_min": 19.06,
+      "temp_media": 20.42,
+      "temp_max": 22.58,
+      "hr_media": 92.86,
+      "chuva_mm": 0.2
+    },
+    {
+      "data": "2024-09-09",
+      "temp_min": 19.02,
+      "temp_media": 20.67,
+      "temp_max": 23.37,
+      "hr_media": 92.23,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-09-10",
+      "temp_min": 18.91,
+      "temp_media": 20.1,
+      "temp_max": 23.82,
+      "hr_media": 89.77,
+      "chuva_mm": 0.2
+    },
+    {
+      "data": "2024-09-11",
+      "temp_min": 22.47,
+      "temp_media": 29.72,
+      "temp_max": 37.23,
+      "hr_media": 43.03,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-09-12",
+      "temp_min": 29.44,
+      "temp_media": 32.18,
+      "temp_max": 36.97,
+      "hr_media": 29.12,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-09-13",
+      "temp_min": 19.9,
+      "temp_media": 21.64,
+      "temp_max": 29.78,
+      "hr_media": 83.65,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-09-14",
+      "temp_min": 20.65,
+      "temp_media": 26.51,
+      "temp_max": 31.58,
+      "hr_media": 59.44,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-09-15",
+      "temp_min": 20.69,
+      "temp_media": 21.52,
+      "temp_max": 23.35,
+      "hr_media": 86.25,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-09-16",
+      "temp_min": 18.2,
+      "temp_media": 20.1,
+      "temp_max": 21.44,
+      "hr_media": 93.65,
+      "chuva_mm": 4.6
+    },
+    {
+      "data": "2024-09-17",
+      "temp_min": 17.73,
+      "temp_media": 19.94,
+      "temp_max": 23.95,
+      "hr_media": 83.18,
+      "chuva_mm": 2.4
+    },
+    {
+      "data": "2024-09-18",
+      "temp_min": 19.12,
+      "temp_media": 20.15,
+      "temp_max": 22.06,
+      "hr_media": 79.22,
+      "chuva_mm": 0.8
+    },
+    {
+      "data": "2024-09-19",
+      "temp_min": 20.26,
+      "temp_media": 20.84,
+      "temp_max": 22.9,
+      "hr_media": 82.99,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-09-20",
+      "temp_min": 20.41,
+      "temp_media": 21.64,
+      "temp_max": 23.82,
+      "hr_media": 86.88,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-09-21",
+      "temp_min": 19.92,
+      "temp_media": 23.74,
+      "temp_max": 27.88,
+      "hr_media": 77.06,
+      "chuva_mm": 0.4
+    },
+    {
+      "data": "2024-09-22",
+      "temp_min": 20.69,
+      "temp_media": 21.5,
+      "temp_max": 23.5,
+      "hr_media": 89.28,
+      "chuva_mm": 0.4
+    },
+    {
+      "data": "2024-09-23",
+      "temp_min": 20.9,
+      "temp_media": 21.93,
+      "temp_max": 25.39,
+      "hr_media": 88.94,
+      "chuva_mm": 0.4
+    },
+    {
+      "data": "2024-09-24",
+      "temp_min": 21.61,
+      "temp_media": 22.62,
+      "temp_max": 24.92,
+      "hr_media": 87.37,
+      "chuva_mm": 0.4
+    },
+    {
+      "data": "2024-09-25",
+      "temp_min": 21.18,
+      "temp_media": 22.22,
+      "temp_max": 25.58,
+      "hr_media": 89.72,
+      "chuva_mm": 0.2
+    },
+    {
+      "data": "2024-09-26",
+      "temp_min": 21.53,
+      "temp_media": 22.2,
+      "temp_max": 26.46,
+      "hr_media": 90.42,
+      "chuva_mm": 0.2
+    },
+    {
+      "data": "2024-09-27",
+      "temp_min": 21.1,
+      "temp_media": 22.59,
+      "temp_max": 27.6,
+      "hr_media": 86.17,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-09-28",
+      "temp_min": 20.37,
+      "temp_media": 21.6,
+      "temp_max": 26.07,
+      "hr_media": 78.33,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-09-29",
+      "temp_min": 19.96,
+      "temp_media": 21.41,
+      "temp_max": 23.78,
+      "hr_media": 78.02,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-09-30",
+      "temp_min": 21.01,
+      "temp_media": 22.24,
+      "temp_max": 25.47,
+      "hr_media": 83.61,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-10-01",
+      "temp_min": 21.72,
+      "temp_media": 27.15,
+      "temp_max": 34.42,
+      "hr_media": 61.7,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-10-02",
+      "temp_min": 21.25,
+      "temp_media": 25.01,
+      "temp_max": 34.29,
+      "hr_media": 73.99,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-10-03",
+      "temp_min": 20.88,
+      "temp_media": 21.91,
+      "temp_max": 22.68,
+      "hr_media": 92.63,
+      "chuva_mm": 2.0
+    },
+    {
+      "data": "2024-10-04",
+      "temp_min": 18.22,
+      "temp_media": 19.2,
+      "temp_max": 20.54,
+      "hr_media": 85.11,
+      "chuva_mm": 0.4
+    },
+    {
+      "data": "2024-10-05",
+      "temp_min": 18.46,
+      "temp_media": 20.1,
+      "temp_max": 22.28,
+      "hr_media": 85.51,
+      "chuva_mm": 0.4
+    },
+    {
+      "data": "2024-10-06",
+      "temp_min": 20.15,
+      "temp_media": 21.33,
+      "temp_max": 23.65,
+      "hr_media": 75.91,
+      "chuva_mm": 0.2
+    },
+    {
+      "data": "2024-10-07",
+      "temp_min": 20.18,
+      "temp_media": 22.02,
+      "temp_max": 26.78,
+      "hr_media": 71.95,
+      "chuva_mm": 0.2
+    },
+    {
+      "data": "2024-10-08",
+      "temp_min": 20.84,
+      "temp_media": 21.86,
+      "temp_max": 24.79,
+      "hr_media": 78.05,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-10-09",
+      "temp_min": 20.97,
+      "temp_media": 21.8,
+      "temp_max": 23.26,
+      "hr_media": 85.49,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-10-10",
+      "temp_min": 20.22,
+      "temp_media": 20.86,
+      "temp_max": 21.29,
+      "hr_media": 93.14,
+      "chuva_mm": 0.2
+    },
+    {
+      "data": "2024-10-11",
+      "temp_min": 20.82,
+      "temp_media": 21.54,
+      "temp_max": 23.99,
+      "hr_media": 92.58,
+      "chuva_mm": 0.2
+    },
+    {
+      "data": "2024-10-12",
+      "temp_min": 22.36,
+      "temp_media": 24.61,
+      "temp_max": 26.95,
+      "hr_media": 76.81,
+      "chuva_mm": 0.2
+    },
+    {
+      "data": "2024-10-13",
+      "temp_min": 19.92,
+      "temp_media": 21.23,
+      "temp_max": 24.89,
+      "hr_media": 84.68,
+      "chuva_mm": 0.2
+    },
+    {
+      "data": "2024-10-14",
+      "temp_min": 20.73,
+      "temp_media": 21.47,
+      "temp_max": 22.96,
+      "hr_media": 78.9,
+      "chuva_mm": 0.2
+    },
+    {
+      "data": "2024-10-15",
+      "temp_min": 20.54,
+      "temp_media": 21.47,
+      "temp_max": 23.01,
+      "hr_media": 76.73,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-10-16",
+      "temp_min": 20.07,
+      "temp_media": 22.24,
+      "temp_max": 27.08,
+      "hr_media": 79.99,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-10-17",
+      "temp_min": 20.8,
+      "temp_media": 22.85,
+      "temp_max": 27.9,
+      "hr_media": 82.24,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-10-18",
+      "temp_min": 21.16,
+      "temp_media": 22.46,
+      "temp_max": 25.17,
+      "hr_media": 86.55,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-10-19",
+      "temp_min": 19.81,
+      "temp_media": 20.97,
+      "temp_max": 21.46,
+      "hr_media": 89.54,
+      "chuva_mm": 7.0
+    },
+    {
+      "data": "2024-10-20",
+      "temp_min": 18.16,
+      "temp_media": 19.07,
+      "temp_max": 20.11,
+      "hr_media": 93.7,
+      "chuva_mm": 7.8
+    },
+    {
+      "data": "2024-10-21",
+      "temp_min": 20.24,
+      "temp_media": 21.27,
+      "temp_max": 23.44,
+      "hr_media": 93.16,
+      "chuva_mm": 0.2
+    },
+    {
+      "data": "2024-10-22",
+      "temp_min": 21.23,
+      "temp_media": 23.29,
+      "temp_max": 28.11,
+      "hr_media": 89.55,
+      "chuva_mm": 0.2
+    },
+    {
+      "data": "2024-10-23",
+      "temp_min": 22.32,
+      "temp_media": 24.98,
+      "temp_max": 29.03,
+      "hr_media": 79.98,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-10-24",
+      "temp_min": 22.83,
+      "temp_media": 27.0,
+      "temp_max": 35.21,
+      "hr_media": 75.9,
+      "chuva_mm": 0.8
+    },
+    {
+      "data": "2024-10-25",
+      "temp_min": 22.79,
+      "temp_media": 25.79,
+      "temp_max": 31.8,
+      "hr_media": 76.01,
+      "chuva_mm": 8.6
+    },
+    {
+      "data": "2024-10-26",
+      "temp_min": 23.76,
+      "temp_media": 28.13,
+      "temp_max": 32.1,
+      "hr_media": 67.6,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-10-27",
+      "temp_min": 21.14,
+      "temp_media": 21.81,
+      "temp_max": 23.44,
+      "hr_media": 77.35,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-10-28",
+      "temp_min": 20.45,
+      "temp_media": 21.04,
+      "temp_max": 22.04,
+      "hr_media": 82.05,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-10-29",
+      "temp_min": 20.56,
+      "temp_media": 21.68,
+      "temp_max": 24.83,
+      "hr_media": 87.9,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-10-30",
+      "temp_min": 21.05,
+      "temp_media": 22.23,
+      "temp_max": 25.75,
+      "hr_media": 86.25,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-10-31",
+      "temp_min": 20.9,
+      "temp_media": 22.2,
+      "temp_max": 24.14,
+      "hr_media": 83.63,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-11-01",
+      "temp_min": 21.38,
+      "temp_media": 22.9,
+      "temp_max": 26.37,
+      "hr_media": 84.24,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-11-02",
+      "temp_min": 22.06,
+      "temp_media": 23.06,
+      "temp_max": 24.87,
+      "hr_media": 85.63,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-11-03",
+      "temp_min": 22.08,
+      "temp_media": 22.44,
+      "temp_max": 22.83,
+      "hr_media": 92.36,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-11-04",
+      "temp_min": 21.12,
+      "temp_media": 21.84,
+      "temp_max": 22.51,
+      "hr_media": 91.96,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-11-05",
+      "temp_min": 20.71,
+      "temp_media": 23.16,
+      "temp_max": 27.34,
+      "hr_media": 84.89,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-11-06",
+      "temp_min": 23.11,
+      "temp_media": 25.79,
+      "temp_max": 29.53,
+      "hr_media": 77.4,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-11-07",
+      "temp_min": 23.24,
+      "temp_media": 24.25,
+      "temp_max": 25.86,
+      "hr_media": 84.33,
+      "chuva_mm": 1.0
+    },
+    {
+      "data": "2024-11-08",
+      "temp_min": 21.68,
+      "temp_media": 24.53,
+      "temp_max": 27.66,
+      "hr_media": 82.14,
+      "chuva_mm": 45.0
+    },
+    {
+      "data": "2024-11-09",
+      "temp_min": 19.81,
+      "temp_media": 22.51,
+      "temp_max": 26.03,
+      "hr_media": 83.71,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-11-10",
+      "temp_min": 21.03,
+      "temp_media": 22.68,
+      "temp_max": 24.79,
+      "hr_media": 75.96,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-11-11",
+      "temp_min": 20.67,
+      "temp_media": 23.32,
+      "temp_max": 27.7,
+      "hr_media": 71.08,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-11-12",
+      "temp_min": 24.34,
+      "temp_media": 27.6,
+      "temp_max": 33.04,
+      "hr_media": 54.71,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-11-13",
+      "temp_min": 16.85,
+      "temp_media": 18.79,
+      "temp_max": 22.58,
+      "hr_media": 87.8,
+      "chuva_mm": 16.6
+    },
+    {
+      "data": "2024-11-14",
+      "temp_min": 18.87,
+      "temp_media": 20.69,
+      "temp_max": 23.84,
+      "hr_media": 81.52,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-11-15",
+      "temp_min": 19.92,
+      "temp_media": 21.2,
+      "temp_max": 23.82,
+      "hr_media": 88.9,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-11-16",
+      "temp_min": 20.18,
+      "temp_media": 21.99,
+      "temp_max": 23.26,
+      "hr_media": 94.74,
+      "chuva_mm": 0.2
+    },
+    {
+      "data": "2024-11-17",
+      "temp_min": 21.8,
+      "temp_media": 24.25,
+      "temp_max": 29.61,
+      "hr_media": 81.44,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-11-18",
+      "temp_min": 21.08,
+      "temp_media": 23.31,
+      "temp_max": 27.23,
+      "hr_media": 84.4,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-11-19",
+      "temp_min": 22.26,
+      "temp_media": 23.82,
+      "temp_max": 28.24,
+      "hr_media": 81.65,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-11-20",
+      "temp_min": 22.92,
+      "temp_media": 25.13,
+      "temp_max": 28.67,
+      "hr_media": 77.1,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-11-21",
+      "temp_min": 23.52,
+      "temp_media": 25.27,
+      "temp_max": 29.18,
+      "hr_media": 84.46,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-11-22",
+      "temp_min": 20.88,
+      "temp_media": 22.41,
+      "temp_max": 24.4,
+      "hr_media": 85.17,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-11-23",
+      "temp_min": 19.66,
+      "temp_media": 20.41,
+      "temp_max": 21.85,
+      "hr_media": 92.83,
+      "chuva_mm": 1.8
+    },
+    {
+      "data": "2024-11-24",
+      "temp_min": 18.4,
+      "temp_media": 21.23,
+      "temp_max": 25.99,
+      "hr_media": 82.28,
+      "chuva_mm": 0.8
+    },
+    {
+      "data": "2024-11-25",
+      "temp_min": 20.05,
+      "temp_media": 21.91,
+      "temp_max": 25.47,
+      "hr_media": 78.24,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-11-26",
+      "temp_min": 20.22,
+      "temp_media": 23.75,
+      "temp_max": 30.75,
+      "hr_media": 74.12,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-11-27",
+      "temp_min": 23.71,
+      "temp_media": 27.56,
+      "temp_max": 33.73,
+      "hr_media": 60.53,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-11-28",
+      "temp_min": 24.27,
+      "temp_media": 30.28,
+      "temp_max": 37.74,
+      "hr_media": 57.25,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-11-29",
+      "temp_min": 23.48,
+      "temp_media": 25.24,
+      "temp_max": 28.07,
+      "hr_media": 77.84,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-11-30",
+      "temp_min": 23.35,
+      "temp_media": 25.15,
+      "temp_max": 30.56,
+      "hr_media": 81.89,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-12-01",
+      "temp_min": 23.69,
+      "temp_media": 24.79,
+      "temp_max": 27.92,
+      "hr_media": 85.36,
+      "chuva_mm": 1.0
+    },
+    {
+      "data": "2024-12-02",
+      "temp_min": 22.71,
+      "temp_media": 28.15,
+      "temp_max": 37.7,
+      "hr_media": 71.71,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-12-03",
+      "temp_min": 22.58,
+      "temp_media": 24.57,
+      "temp_max": 27.85,
+      "hr_media": 84.1,
+      "chuva_mm": 18.0
+    },
+    {
+      "data": "2024-12-04",
+      "temp_min": 19.3,
+      "temp_media": 20.53,
+      "temp_max": 22.62,
+      "hr_media": 91.97,
+      "chuva_mm": 14.2
+    },
+    {
+      "data": "2024-12-05",
+      "temp_min": 19.81,
+      "temp_media": 21.31,
+      "temp_max": 24.74,
+      "hr_media": 87.53,
+      "chuva_mm": 0.4
+    },
+    {
+      "data": "2024-12-06",
+      "temp_min": 23.2,
+      "temp_media": 26.02,
+      "temp_max": 31.39,
+      "hr_media": 79.31,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2024-12-07",
+      "temp_min": 28.52,
+      "temp_media": 30.85,
+      "temp_max": 34.07,
+      "hr_media": 61.51,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2025-10-17",
+      "temp_min": 20.37,
+      "temp_media": 21.56,
+      "temp_max": 24.55,
+      "hr_media": 90.04,
+      "chuva_mm": 0.4
+    },
+    {
+      "data": "2025-10-18",
+      "temp_min": 18.52,
+      "temp_media": 22.05,
+      "temp_max": 27.7,
+      "hr_media": 88.85,
+      "chuva_mm": 8.8
+    },
+    {
+      "data": "2025-10-19",
+      "temp_min": 15.82,
+      "temp_media": 18.92,
+      "temp_max": 21.76,
+      "hr_media": 77.52,
+      "chuva_mm": 1.6
+    },
+    {
+      "data": "2025-10-20",
+      "temp_min": 16.94,
+      "temp_media": 19.0,
+      "temp_max": 21.85,
+      "hr_media": 67.14,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2025-10-21",
+      "temp_min": 17.73,
+      "temp_media": 19.45,
+      "temp_max": 22.98,
+      "hr_media": 71.1,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2025-10-22",
+      "temp_min": 17.64,
+      "temp_media": 19.44,
+      "temp_max": 22.81,
+      "hr_media": 75.91,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2025-10-23",
+      "temp_min": 18.22,
+      "temp_media": 19.65,
+      "temp_max": 22.71,
+      "hr_media": 77.8,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2025-10-24",
+      "temp_min": 18.33,
+      "temp_media": 19.56,
+      "temp_max": 22.19,
+      "hr_media": 79.24,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2025-10-25",
+      "temp_min": 17.69,
+      "temp_media": 20.36,
+      "temp_max": 22.34,
+      "hr_media": 78.86,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2025-10-26",
+      "temp_min": 18.89,
+      "temp_media": 23.72,
+      "temp_max": 30.68,
+      "hr_media": 71.94,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2025-10-27",
+      "temp_min": 20.28,
+      "temp_media": 21.3,
+      "temp_max": 23.41,
+      "hr_media": 88.51,
+      "chuva_mm": 5.4
+    },
+    {
+      "data": "2025-10-28",
+      "temp_min": 19.64,
+      "temp_media": 20.87,
+      "temp_max": 24.1,
+      "hr_media": 87.29,
+      "chuva_mm": 5.2
+    },
+    {
+      "data": "2025-10-29",
+      "temp_min": 18.97,
+      "temp_media": 21.76,
+      "temp_max": 29.38,
+      "hr_media": 87.55,
+      "chuva_mm": 18.0
+    },
+    {
+      "data": "2025-10-30",
+      "temp_min": 18.16,
+      "temp_media": 19.57,
+      "temp_max": 23.31,
+      "hr_media": 87.9,
+      "chuva_mm": 1.8
+    },
+    {
+      "data": "2025-10-31",
+      "temp_min": 18.24,
+      "temp_media": 19.48,
+      "temp_max": 21.44,
+      "hr_media": 86.83,
+      "chuva_mm": 0.2
+    },
+    {
+      "data": "2025-11-01",
+      "temp_min": 19.27,
+      "temp_media": 21.53,
+      "temp_max": 26.05,
+      "hr_media": 85.23,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2025-11-02",
+      "temp_min": 20.35,
+      "temp_media": 22.46,
+      "temp_max": 25.54,
+      "hr_media": 85.26,
+      "chuva_mm": 11.2
+    },
+    {
+      "data": "2025-11-03",
+      "temp_min": 20.15,
+      "temp_media": 22.24,
+      "temp_max": 25.92,
+      "hr_media": 87.09,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2025-11-04",
+      "temp_min": 20.18,
+      "temp_media": 22.43,
+      "temp_max": 27.38,
+      "hr_media": 86.4,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2025-11-05",
+      "temp_min": 20.73,
+      "temp_media": 26.64,
+      "temp_max": 34.72,
+      "hr_media": 72.18,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2025-11-06",
+      "temp_min": 18.09,
+      "temp_media": 20.61,
+      "temp_max": 24.76,
+      "hr_media": 83.18,
+      "chuva_mm": 10.0
+    },
+    {
+      "data": "2025-11-07",
+      "temp_min": 18.61,
+      "temp_media": 19.87,
+      "temp_max": 21.8,
+      "hr_media": 80.35,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2025-11-08",
+      "temp_min": 19.6,
+      "temp_media": 23.09,
+      "temp_max": 32.1,
+      "hr_media": 80.31,
+      "chuva_mm": 18.2
+    },
+    {
+      "data": "2025-11-09",
+      "temp_min": 18.74,
+      "temp_media": 20.79,
+      "temp_max": 24.16,
+      "hr_media": 77.57,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2025-11-10",
+      "temp_min": 18.74,
+      "temp_media": 21.13,
+      "temp_max": 25.3,
+      "hr_media": 71.89,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2025-11-11",
+      "temp_min": 19.27,
+      "temp_media": 21.36,
+      "temp_max": 25.22,
+      "hr_media": 69.64,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2025-11-12",
+      "temp_min": 19.96,
+      "temp_media": 21.89,
+      "temp_max": 24.36,
+      "hr_media": 74.01,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2025-11-13",
+      "temp_min": 20.78,
+      "temp_media": 22.99,
+      "temp_max": 27.06,
+      "hr_media": 79.44,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2025-11-14",
+      "temp_min": 20.75,
+      "temp_media": 22.71,
+      "temp_max": 26.42,
+      "hr_media": 87.44,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2025-11-15",
+      "temp_min": 20.97,
+      "temp_media": 23.07,
+      "temp_max": 27.72,
+      "hr_media": 85.61,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2025-11-16",
+      "temp_min": 21.59,
+      "temp_media": 23.79,
+      "temp_max": 28.8,
+      "hr_media": 83.48,
+      "chuva_mm": 0.2
+    },
+    {
+      "data": "2025-11-17",
+      "temp_min": 20.18,
+      "temp_media": 25.53,
+      "temp_max": 31.91,
+      "hr_media": 75.19,
+      "chuva_mm": 8.8
+    },
+    {
+      "data": "2025-11-18",
+      "temp_min": 18.5,
+      "temp_media": 22.93,
+      "temp_max": 26.97,
+      "hr_media": 84.85,
+      "chuva_mm": 13.0
+    },
+    {
+      "data": "2025-11-19",
+      "temp_min": 19.87,
+      "temp_media": 22.75,
+      "temp_max": 28.32,
+      "hr_media": 78.59,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2025-11-20",
+      "temp_min": 20.41,
+      "temp_media": 22.01,
+      "temp_max": 25.0,
+      "hr_media": 71.38,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2025-11-21",
+      "temp_min": 20.39,
+      "temp_media": 22.3,
+      "temp_max": 25.86,
+      "hr_media": 74.22,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2025-11-22",
+      "temp_min": 21.83,
+      "temp_media": 24.01,
+      "temp_max": 28.8,
+      "hr_media": 80.14,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2025-11-23",
+      "temp_min": 21.31,
+      "temp_media": 22.78,
+      "temp_max": 25.71,
+      "hr_media": 89.71,
+      "chuva_mm": 0.6
+    },
+    {
+      "data": "2025-11-24",
+      "temp_min": 18.7,
+      "temp_media": 20.71,
+      "temp_max": 21.98,
+      "hr_media": 94.94,
+      "chuva_mm": 66.6
+    },
+    {
+      "data": "2025-11-25",
+      "temp_min": 19.02,
+      "temp_media": 21.68,
+      "temp_max": 24.98,
+      "hr_media": 83.89,
+      "chuva_mm": 4.0
+    },
+    {
+      "data": "2025-11-26",
+      "temp_min": 20.18,
+      "temp_media": 22.52,
+      "temp_max": 25.94,
+      "hr_media": 78.03,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2025-11-27",
+      "temp_min": 20.37,
+      "temp_media": 22.21,
+      "temp_max": 25.66,
+      "hr_media": 75.28,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2025-11-28",
+      "temp_min": 21.68,
+      "temp_media": 23.5,
+      "temp_max": 26.91,
+      "hr_media": 79.63,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2025-11-29",
+      "temp_min": 22.15,
+      "temp_media": 25.15,
+      "temp_max": 29.8,
+      "hr_media": 75.88,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2025-11-30",
+      "temp_min": 22.43,
+      "temp_media": 24.51,
+      "temp_max": 28.5,
+      "hr_media": 80.35,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2025-12-01",
+      "temp_min": 22.28,
+      "temp_media": 23.47,
+      "temp_max": 26.18,
+      "hr_media": 85.54,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2025-12-02",
+      "temp_min": 23.07,
+      "temp_media": 24.83,
+      "temp_max": 29.61,
+      "hr_media": 83.46,
+      "chuva_mm": 3.0
+    },
+    {
+      "data": "2025-12-03",
+      "temp_min": 22.98,
+      "temp_media": 24.6,
+      "temp_max": 27.94,
+      "hr_media": 84.72,
+      "chuva_mm": 0.2
+    },
+    {
+      "data": "2025-12-04",
+      "temp_min": 22.13,
+      "temp_media": 24.06,
+      "temp_max": 27.98,
+      "hr_media": 76.32,
+      "chuva_mm": 0.2
+    },
+    {
+      "data": "2025-12-05",
+      "temp_min": 21.25,
+      "temp_media": 23.59,
+      "temp_max": 26.84,
+      "hr_media": 75.9,
+      "chuva_mm": 0.2
+    },
+    {
+      "data": "2025-12-06",
+      "temp_min": 22.71,
+      "temp_media": 24.19,
+      "temp_max": 27.36,
+      "hr_media": 81.02,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2025-12-07",
+      "temp_min": 23.07,
+      "temp_media": 25.61,
+      "temp_max": 30.77,
+      "hr_media": 80.39,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2025-12-08",
+      "temp_min": 23.54,
+      "temp_media": 24.57,
+      "temp_max": 27.08,
+      "hr_media": 88.33,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2025-12-09",
+      "temp_min": 22.92,
+      "temp_media": 24.24,
+      "temp_max": 25.58,
+      "hr_media": 89.28,
+      "chuva_mm": 32.0
+    },
+    {
+      "data": "2025-12-10",
+      "temp_min": 22.96,
+      "temp_media": 29.33,
+      "temp_max": 34.97,
+      "hr_media": 61.9,
+      "chuva_mm": 7.8
+    },
+    {
+      "data": "2025-12-11",
+      "temp_min": 24.4,
+      "temp_media": 28.04,
+      "temp_max": 31.61,
+      "hr_media": 52.69,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2025-12-12",
+      "temp_min": 21.76,
+      "temp_media": 27.67,
+      "temp_max": 35.21,
+      "hr_media": 55.76,
+      "chuva_mm": 10.0
+    },
+    {
+      "data": "2025-12-13",
+      "temp_min": 21.66,
+      "temp_media": 25.36,
+      "temp_max": 32.59,
+      "hr_media": 77.79,
+      "chuva_mm": 15.4
+    },
+    {
+      "data": "2025-12-14",
+      "temp_min": 23.33,
+      "temp_media": 26.41,
+      "temp_max": 31.33,
+      "hr_media": 78.19,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2025-12-15",
+      "temp_min": 25.75,
+      "temp_media": 27.86,
+      "temp_max": 31.95,
+      "hr_media": 74.16,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2025-12-16",
+      "temp_min": 22.68,
+      "temp_media": 29.05,
+      "temp_max": 37.12,
+      "hr_media": 70.97,
+      "chuva_mm": 5.0
+    },
+    {
+      "data": "2025-12-17",
+      "temp_min": 20.18,
+      "temp_media": 22.48,
+      "temp_max": 23.74,
+      "hr_media": 77.32,
+      "chuva_mm": 5.2
+    },
+    {
+      "data": "2025-12-18",
+      "temp_min": 21.66,
+      "temp_media": 23.17,
+      "temp_max": 25.79,
+      "hr_media": 77.41,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2025-12-19",
+      "temp_min": 21.76,
+      "temp_media": 23.16,
+      "temp_max": 26.97,
+      "hr_media": 85.46,
+      "chuva_mm": 0.6
+    },
+    {
+      "data": "2025-12-20",
+      "temp_min": 22.71,
+      "temp_media": 24.12,
+      "temp_max": 27.53,
+      "hr_media": 85.25,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2025-12-21",
+      "temp_min": 22.49,
+      "temp_media": 24.35,
+      "temp_max": 26.16,
+      "hr_media": 84.18,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2025-12-22",
+      "temp_min": 23.05,
+      "temp_media": 24.9,
+      "temp_max": 27.79,
+      "hr_media": 81.36,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2025-12-23",
+      "temp_min": 23.26,
+      "temp_media": 29.58,
+      "temp_max": 35.77,
+      "hr_media": 60.01,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2025-12-24",
+      "temp_min": 27.62,
+      "temp_media": 31.92,
+      "temp_max": 37.14,
+      "hr_media": 54.29,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2025-12-25",
+      "temp_min": 26.37,
+      "temp_media": 29.55,
+      "temp_max": 33.28,
+      "hr_media": 69.56,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2025-12-26",
+      "temp_min": 26.14,
+      "temp_media": 28.81,
+      "temp_max": 34.76,
+      "hr_media": 75.87,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2025-12-27",
+      "temp_min": 25.45,
+      "temp_media": 28.71,
+      "temp_max": 33.22,
+      "hr_media": 76.09,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2025-12-28",
+      "temp_min": 25.34,
+      "temp_media": 28.54,
+      "temp_max": 34.93,
+      "hr_media": 76.21,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2025-12-29",
+      "temp_min": 25.97,
+      "temp_media": 27.95,
+      "temp_max": 32.89,
+      "hr_media": 80.9,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2025-12-30",
+      "temp_min": 24.31,
+      "temp_media": 26.28,
+      "temp_max": 30.1,
+      "hr_media": 85.63,
+      "chuva_mm": 8.2
+    },
+    {
+      "data": "2025-12-31",
+      "temp_min": 25.86,
+      "temp_media": 28.51,
+      "temp_max": 33.92,
+      "hr_media": 78.59,
+      "chuva_mm": 0.2
+    },
+    {
+      "data": "2026-01-01",
+      "temp_min": 25.28,
+      "temp_media": 30.44,
+      "temp_max": 37.8,
+      "hr_media": 70.81,
+      "chuva_mm": 6.2
+    },
+    {
+      "data": "2026-01-02",
+      "temp_min": 21.7,
+      "temp_media": 28.86,
+      "temp_max": 36.3,
+      "hr_media": 74.98,
+      "chuva_mm": 30.8
+    },
+    {
+      "data": "2026-01-03",
+      "temp_min": 24.89,
+      "temp_media": 28.95,
+      "temp_max": 34.59,
+      "hr_media": 76.2,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-01-04",
+      "temp_min": 20.62,
+      "temp_media": 23.45,
+      "temp_max": 27.66,
+      "hr_media": 80.45,
+      "chuva_mm": 6.4
+    },
+    {
+      "data": "2026-01-05",
+      "temp_min": 20.56,
+      "temp_media": 22.81,
+      "temp_max": 25.11,
+      "hr_media": 76.1,
+      "chuva_mm": 0.2
+    },
+    {
+      "data": "2026-01-06",
+      "temp_min": 21.38,
+      "temp_media": 24.06,
+      "temp_max": 26.07,
+      "hr_media": 76.74,
+      "chuva_mm": 2.2
+    },
+    {
+      "data": "2026-01-07",
+      "temp_min": 23.74,
+      "temp_media": 26.37,
+      "temp_max": 31.37,
+      "hr_media": 76.72,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-01-08",
+      "temp_min": 25.75,
+      "temp_media": 28.72,
+      "temp_max": 32.59,
+      "hr_media": 68.79,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-01-09",
+      "temp_min": 26.09,
+      "temp_media": 28.63,
+      "temp_max": 33.13,
+      "hr_media": 77.72,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-01-10",
+      "temp_min": 25.22,
+      "temp_media": 27.34,
+      "temp_max": 30.15,
+      "hr_media": 83.52,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-01-11",
+      "temp_min": 25.58,
+      "temp_media": 28.48,
+      "temp_max": 32.7,
+      "hr_media": 77.1,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-01-12",
+      "temp_min": 27.06,
+      "temp_media": 31.15,
+      "temp_max": 40.14,
+      "hr_media": 64.76,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-01-13",
+      "temp_min": 23.56,
+      "temp_media": 27.45,
+      "temp_max": 31.09,
+      "hr_media": 82.6,
+      "chuva_mm": 11.6
+    },
+    {
+      "data": "2026-01-14",
+      "temp_min": 25.84,
+      "temp_media": 28.08,
+      "temp_max": 32.98,
+      "hr_media": 75.93,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-01-15",
+      "temp_min": 25.75,
+      "temp_media": 28.6,
+      "temp_max": 34.95,
+      "hr_media": 74.58,
+      "chuva_mm": 3.0
+    },
+    {
+      "data": "2026-01-16",
+      "temp_min": 25.62,
+      "temp_media": 27.94,
+      "temp_max": 33.6,
+      "hr_media": 76.55,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-01-17",
+      "temp_min": 25.9,
+      "temp_media": 28.46,
+      "temp_max": 33.64,
+      "hr_media": 76.87,
+      "chuva_mm": 0.4
+    },
+    {
+      "data": "2026-01-18",
+      "temp_min": 26.61,
+      "temp_media": 28.66,
+      "temp_max": 34.54,
+      "hr_media": 74.88,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-01-19",
+      "temp_min": 22.45,
+      "temp_media": 26.05,
+      "temp_max": 32.85,
+      "hr_media": 80.63,
+      "chuva_mm": 40.4
+    },
+    {
+      "data": "2026-01-20",
+      "temp_min": 22.04,
+      "temp_media": 23.88,
+      "temp_max": 25.9,
+      "hr_media": 68.48,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-01-21",
+      "temp_min": 21.14,
+      "temp_media": 24.58,
+      "temp_max": 29.01,
+      "hr_media": 62.97,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-01-22",
+      "temp_min": 21.29,
+      "temp_media": 22.95,
+      "temp_max": 24.66,
+      "hr_media": 74.68,
+      "chuva_mm": 9.8
+    },
+    {
+      "data": "2026-01-23",
+      "temp_min": 21.4,
+      "temp_media": 23.92,
+      "temp_max": 29.48,
+      "hr_media": 81.77,
+      "chuva_mm": 1.4
+    },
+    {
+      "data": "2026-01-24",
+      "temp_min": 23.33,
+      "temp_media": 25.26,
+      "temp_max": 30.51,
+      "hr_media": 79.04,
+      "chuva_mm": 0.4
+    },
+    {
+      "data": "2026-01-25",
+      "temp_min": 20.58,
+      "temp_media": 25.57,
+      "temp_max": 31.33,
+      "hr_media": 79.27,
+      "chuva_mm": 29.0
+    },
+    {
+      "data": "2026-01-26",
+      "temp_min": 23.5,
+      "temp_media": 26.82,
+      "temp_max": 30.79,
+      "hr_media": 77.19,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-01-27",
+      "temp_min": 25.49,
+      "temp_media": 27.69,
+      "temp_max": 31.84,
+      "hr_media": 79.05,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-01-28",
+      "temp_min": 25.56,
+      "temp_media": 27.79,
+      "temp_max": 31.31,
+      "hr_media": 80.38,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-01-29",
+      "temp_min": 26.63,
+      "temp_media": 29.35,
+      "temp_max": 35.23,
+      "hr_media": 73.69,
+      "chuva_mm": 0.2
+    },
+    {
+      "data": "2026-01-30",
+      "temp_min": 24.21,
+      "temp_media": 27.31,
+      "temp_max": 32.92,
+      "hr_media": 73.51,
+      "chuva_mm": 3.8
+    },
+    {
+      "data": "2026-01-31",
+      "temp_min": 24.55,
+      "temp_media": 26.94,
+      "temp_max": 29.85,
+      "hr_media": 76.82,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-02-01",
+      "temp_min": 26.67,
+      "temp_media": 30.69,
+      "temp_max": 36.73,
+      "hr_media": 64.55,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-02-02",
+      "temp_min": 25.71,
+      "temp_media": 27.34,
+      "temp_max": 31.24,
+      "hr_media": 80.87,
+      "chuva_mm": 2.0
+    },
+    {
+      "data": "2026-02-03",
+      "temp_min": 25.88,
+      "temp_media": 26.8,
+      "temp_max": 29.44,
+      "hr_media": 83.15,
+      "chuva_mm": 8.8
+    },
+    {
+      "data": "2026-02-04",
+      "temp_min": 25.22,
+      "temp_media": 26.84,
+      "temp_max": 31.78,
+      "hr_media": 84.12,
+      "chuva_mm": 3.2
+    },
+    {
+      "data": "2026-02-05",
+      "temp_min": 22.66,
+      "temp_media": 25.46,
+      "temp_max": 26.97,
+      "hr_media": 88.58,
+      "chuva_mm": 52.4
+    },
+    {
+      "data": "2026-02-06",
+      "temp_min": 23.09,
+      "temp_media": 26.96,
+      "temp_max": 31.35,
+      "hr_media": 81.54,
+      "chuva_mm": 30.2
+    },
+    {
+      "data": "2026-02-07",
+      "temp_min": 24.64,
+      "temp_media": 26.12,
+      "temp_max": 28.43,
+      "hr_media": 86.13,
+      "chuva_mm": 4.6
+    },
+    {
+      "data": "2026-02-08",
+      "temp_min": 24.7,
+      "temp_media": 26.74,
+      "temp_max": 31.95,
+      "hr_media": 80.06,
+      "chuva_mm": 4.4
+    },
+    {
+      "data": "2026-02-09",
+      "temp_min": 25.09,
+      "temp_media": 26.51,
+      "temp_max": 31.07,
+      "hr_media": 78.72,
+      "chuva_mm": 0.2
+    },
+    {
+      "data": "2026-02-10",
+      "temp_min": 23.84,
+      "temp_media": 25.73,
+      "temp_max": 27.06,
+      "hr_media": 81.55,
+      "chuva_mm": 8.8
+    },
+    {
+      "data": "2026-02-11",
+      "temp_min": 25.64,
+      "temp_media": 29.0,
+      "temp_max": 35.62,
+      "hr_media": 71.94,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-02-12",
+      "temp_min": 26.72,
+      "temp_media": 30.33,
+      "temp_max": 36.07,
+      "hr_media": 67.52,
+      "chuva_mm": 3.2
+    },
+    {
+      "data": "2026-02-13",
+      "temp_min": 27.38,
+      "temp_media": 30.06,
+      "temp_max": 35.94,
+      "hr_media": 71.54,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-02-14",
+      "temp_min": 26.12,
+      "temp_media": 27.91,
+      "temp_max": 31.18,
+      "hr_media": 79.88,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-02-15",
+      "temp_min": 26.22,
+      "temp_media": 28.67,
+      "temp_max": 32.46,
+      "hr_media": 73.32,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-02-16",
+      "temp_min": 26.52,
+      "temp_media": 28.71,
+      "temp_max": 33.39,
+      "hr_media": 77.68,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-02-17",
+      "temp_min": 27.3,
+      "temp_media": 30.33,
+      "temp_max": 35.38,
+      "hr_media": 72.25,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-02-18",
+      "temp_min": 27.25,
+      "temp_media": 29.17,
+      "temp_max": 33.0,
+      "hr_media": 77.86,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-02-19",
+      "temp_min": 26.33,
+      "temp_media": 27.91,
+      "temp_max": 32.44,
+      "hr_media": 77.54,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-02-20",
+      "temp_min": 26.44,
+      "temp_media": 27.96,
+      "temp_max": 32.61,
+      "hr_media": 74.45,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-02-21",
+      "temp_min": 26.18,
+      "temp_media": 27.19,
+      "temp_max": 29.08,
+      "hr_media": 80.08,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-02-22",
+      "temp_min": 22.98,
+      "temp_media": 25.24,
+      "temp_max": 26.59,
+      "hr_media": 88.55,
+      "chuva_mm": 77.4
+    },
+    {
+      "data": "2026-02-23",
+      "temp_min": 22.77,
+      "temp_media": 26.24,
+      "temp_max": 29.53,
+      "hr_media": 84.88,
+      "chuva_mm": 19.0
+    },
+    {
+      "data": "2026-02-24",
+      "temp_min": 26.31,
+      "temp_media": 27.7,
+      "temp_max": 32.29,
+      "hr_media": 81.93,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-02-25",
+      "temp_min": 24.98,
+      "temp_media": 28.91,
+      "temp_max": 33.86,
+      "hr_media": 78.5,
+      "chuva_mm": 2.2
+    },
+    {
+      "data": "2026-02-26",
+      "temp_min": 23.56,
+      "temp_media": 25.69,
+      "temp_max": 27.27,
+      "hr_media": 86.47,
+      "chuva_mm": 36.0
+    },
+    {
+      "data": "2026-02-27",
+      "temp_min": 23.67,
+      "temp_media": 25.6,
+      "temp_max": 27.51,
+      "hr_media": 72.95,
+      "chuva_mm": 2.8
+    },
+    {
+      "data": "2026-02-28",
+      "temp_min": 22.32,
+      "temp_media": 25.3,
+      "temp_max": 28.95,
+      "hr_media": 67.76,
+      "chuva_mm": 1.0
+    },
+    {
+      "data": "2026-03-01",
+      "temp_min": 24.06,
+      "temp_media": 25.4,
+      "temp_max": 28.67,
+      "hr_media": 64.08,
+      "chuva_mm": 0.2
+    },
+    {
+      "data": "2026-03-02",
+      "temp_min": 23.2,
+      "temp_media": 25.29,
+      "temp_max": 29.08,
+      "hr_media": 69.44,
+      "chuva_mm": 0.2
+    },
+    {
+      "data": "2026-03-03",
+      "temp_min": 24.12,
+      "temp_media": 25.44,
+      "temp_max": 28.41,
+      "hr_media": 71.07,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-03-04",
+      "temp_min": 23.52,
+      "temp_media": 26.09,
+      "temp_max": 31.01,
+      "hr_media": 75.35,
+      "chuva_mm": 7.8
+    },
+    {
+      "data": "2026-03-05",
+      "temp_min": 25.13,
+      "temp_media": 26.43,
+      "temp_max": 29.44,
+      "hr_media": 76.78,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-03-06",
+      "temp_min": 25.28,
+      "temp_media": 26.48,
+      "temp_max": 29.57,
+      "hr_media": 82.05,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-03-07",
+      "temp_min": 25.92,
+      "temp_media": 27.47,
+      "temp_max": 31.61,
+      "hr_media": 81.35,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-03-08",
+      "temp_min": 24.36,
+      "temp_media": 28.0,
+      "temp_max": 34.44,
+      "hr_media": 74.87,
+      "chuva_mm": 2.2
+    },
+    {
+      "data": "2026-03-09",
+      "temp_min": 24.31,
+      "temp_media": 25.64,
+      "temp_max": 28.62,
+      "hr_media": 77.79,
+      "chuva_mm": 0.8
+    },
+    {
+      "data": "2026-03-10",
+      "temp_min": 20.48,
+      "temp_media": 22.31,
+      "temp_max": 24.87,
+      "hr_media": 90.47,
+      "chuva_mm": 48.0
+    },
+    {
+      "data": "2026-03-11",
+      "temp_min": 21.66,
+      "temp_media": 23.35,
+      "temp_max": 25.11,
+      "hr_media": 90.09,
+      "chuva_mm": 3.0
+    },
+    {
+      "data": "2026-03-12",
+      "temp_min": 21.85,
+      "temp_media": 23.48,
+      "temp_max": 24.87,
+      "hr_media": 92.63,
+      "chuva_mm": 14.4
+    },
+    {
+      "data": "2026-03-13",
+      "temp_min": 21.96,
+      "temp_media": 25.1,
+      "temp_max": 29.8,
+      "hr_media": 85.57,
+      "chuva_mm": 2.0
+    },
+    {
+      "data": "2026-03-14",
+      "temp_min": 23.86,
+      "temp_media": 26.05,
+      "temp_max": 30.45,
+      "hr_media": 81.3,
+      "chuva_mm": 0.2
+    },
+    {
+      "data": "2026-03-15",
+      "temp_min": 24.23,
+      "temp_media": 26.7,
+      "temp_max": 30.64,
+      "hr_media": 76.63,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-03-16",
+      "temp_min": 25.04,
+      "temp_media": 27.57,
+      "temp_max": 31.74,
+      "hr_media": 77.97,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-03-17",
+      "temp_min": 24.64,
+      "temp_media": 26.07,
+      "temp_max": 29.12,
+      "hr_media": 81.05,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-03-18",
+      "temp_min": 24.31,
+      "temp_media": 25.75,
+      "temp_max": 29.66,
+      "hr_media": 80.84,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-03-19",
+      "temp_min": 24.29,
+      "temp_media": 25.38,
+      "temp_max": 31.28,
+      "hr_media": 81.97,
+      "chuva_mm": 1.8
+    },
+    {
+      "data": "2026-03-20",
+      "temp_min": 23.99,
+      "temp_media": 26.87,
+      "temp_max": 32.08,
+      "hr_media": 77.08,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-03-21",
+      "temp_min": 24.53,
+      "temp_media": 26.67,
+      "temp_max": 31.76,
+      "hr_media": 79.62,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-03-22",
+      "temp_min": 24.68,
+      "temp_media": 27.18,
+      "temp_max": 33.11,
+      "hr_media": 76.6,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-03-23",
+      "temp_min": 24.18,
+      "temp_media": 25.96,
+      "temp_max": 29.96,
+      "hr_media": 78.95,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-03-24",
+      "temp_min": 23.78,
+      "temp_media": 26.11,
+      "temp_max": 32.06,
+      "hr_media": 76.83,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-03-25",
+      "temp_min": 24.74,
+      "temp_media": 27.31,
+      "temp_max": 31.76,
+      "hr_media": 77.12,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-03-26",
+      "temp_min": 24.87,
+      "temp_media": 27.1,
+      "temp_max": 31.99,
+      "hr_media": 80.01,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-03-27",
+      "temp_min": 24.74,
+      "temp_media": 26.94,
+      "temp_max": 33.06,
+      "hr_media": 81.25,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-03-28",
+      "temp_min": 24.21,
+      "temp_media": 25.41,
+      "temp_max": 28.32,
+      "hr_media": 82.36,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-03-29",
+      "temp_min": 23.97,
+      "temp_media": 25.85,
+      "temp_max": 31.99,
+      "hr_media": 79.19,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-03-30",
+      "temp_min": 23.2,
+      "temp_media": 25.68,
+      "temp_max": 29.93,
+      "hr_media": 79.15,
+      "chuva_mm": 1.8
+    },
+    {
+      "data": "2026-03-31",
+      "temp_min": 22.4,
+      "temp_media": 24.92,
+      "temp_max": 28.88,
+      "hr_media": 80.92,
+      "chuva_mm": 1.4
+    },
+    {
+      "data": "2026-04-01",
+      "temp_min": 23.35,
+      "temp_media": 25.84,
+      "temp_max": 30.66,
+      "hr_media": 78.42,
+      "chuva_mm": 0.2
+    },
+    {
+      "data": "2026-04-02",
+      "temp_min": 24.36,
+      "temp_media": 26.47,
+      "temp_max": 32.27,
+      "hr_media": 77.68,
+      "chuva_mm": 5.4
+    },
+    {
+      "data": "2026-04-03",
+      "temp_min": 25.97,
+      "temp_media": 28.08,
+      "temp_max": 31.58,
+      "hr_media": 71.82,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-04-04",
+      "temp_min": 26.07,
+      "temp_media": 29.28,
+      "temp_max": 35.06,
+      "hr_media": 65.65,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-04-05",
+      "temp_min": 24.68,
+      "temp_media": 28.09,
+      "temp_max": 31.97,
+      "hr_media": 74.19,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-04-06",
+      "temp_min": 25.47,
+      "temp_media": 26.85,
+      "temp_max": 31.31,
+      "hr_media": 83.7,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-04-07",
+      "temp_min": 24.89,
+      "temp_media": 26.39,
+      "temp_max": 29.91,
+      "hr_media": 81.7,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-04-08",
+      "temp_min": 26.76,
+      "temp_media": 30.22,
+      "temp_max": 36.58,
+      "hr_media": 62.86,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-04-09",
+      "temp_min": 24.53,
+      "temp_media": 26.98,
+      "temp_max": 30.04,
+      "hr_media": 72.58,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-04-10",
+      "temp_min": 21.46,
+      "temp_media": 24.49,
+      "temp_max": 28.35,
+      "hr_media": 69.8,
+      "chuva_mm": 5.2
+    },
+    {
+      "data": "2026-04-11",
+      "temp_min": 22.51,
+      "temp_media": 24.24,
+      "temp_max": 28.28,
+      "hr_media": 74.33,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-04-12",
+      "temp_min": 22.53,
+      "temp_media": 24.12,
+      "temp_max": 28.09,
+      "hr_media": 78.99,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-04-13",
+      "temp_min": 22.56,
+      "temp_media": 24.22,
+      "temp_max": 29.03,
+      "hr_media": 78.46,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-04-14",
+      "temp_min": 22.62,
+      "temp_media": 24.24,
+      "temp_max": 29.78,
+      "hr_media": 76.58,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-04-15",
+      "temp_min": 22.6,
+      "temp_media": 24.7,
+      "temp_max": 29.74,
+      "hr_media": 76.35,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-04-16",
+      "temp_min": 23.01,
+      "temp_media": 24.61,
+      "temp_max": 29.18,
+      "hr_media": 77.63,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-04-17",
+      "temp_min": 23.11,
+      "temp_media": 26.01,
+      "temp_max": 31.33,
+      "hr_media": 73.43,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-04-18",
+      "temp_min": 19.17,
+      "temp_media": 25.71,
+      "temp_max": 33.19,
+      "hr_media": 75.64,
+      "chuva_mm": 43.6
+    },
+    {
+      "data": "2026-04-19",
+      "temp_min": 23.71,
+      "temp_media": 25.46,
+      "temp_max": 29.83,
+      "hr_media": 79.01,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-04-20",
+      "temp_min": 23.01,
+      "temp_media": 25.27,
+      "temp_max": 30.51,
+      "hr_media": 74.51,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-04-21",
+      "temp_min": 22.86,
+      "temp_media": 24.66,
+      "temp_max": 28.41,
+      "hr_media": 74.61,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-04-22",
+      "temp_min": 22.64,
+      "temp_media": 24.82,
+      "temp_max": 28.75,
+      "hr_media": 75.34,
+      "chuva_mm": 0.2
+    },
+    {
+      "data": "2026-04-23",
+      "temp_min": 23.28,
+      "temp_media": 24.66,
+      "temp_max": 28.9,
+      "hr_media": 77.69,
+      "chuva_mm": 0.0
+    },
+    {
+      "data": "2026-04-24",
+      "temp_min": 23.31,
+      "temp_media": 23.63,
+      "temp_max": 25.52,
+      "hr_media": 80.17,
+      "chuva_mm": 0.0
+    }
+  ]
+}

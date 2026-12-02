@@ -24,7 +24,7 @@ jobs:
         run: pip install pandas openpyxl gdown
 
       - name: Puxar do Drive e gerar JSON
-        run: python scripts/atualizar_estacao.py
+        run: python atualizar_estacao.py
 
       - name: Salvar JSON atualizado no GitHub
         run: |

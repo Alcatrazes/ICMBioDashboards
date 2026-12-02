@@ -785,6 +785,7 @@ td em:hover, .gr-name:hover { color: var(--green); text-decoration: underline; }
     </div>
 
     <div class="inat-hub-toolbar">
+     <div class="inat-hub-toolbar">
       <div class="inat-hub-pills" id="inat-hub-pills">
         <div class="thr-pill on" data-taxon="" onclick="filterInatHub(this,'')">Todas</div>
         <div class="thr-pill" data-taxon="Aves" onclick="filterInatHub(this,'Aves')">Aves</div>
@@ -1744,25 +1745,25 @@ async function getInatProjectId() {
 }
 
 const MAPA_GRUPOS_INAT = {
-  'fauna': { taxon: 'Animalia' },
-  'flora': { taxon: 'Plantae' },
-  'flora terrestre': { taxon: 'Tracheophyta' },
-  'fungos': { taxon: 'Fungi' },
-  'fungos macroscópicos': { taxon: 'Fungi' },
-  'aves': { taxon: 'Aves' },
-  'peixes': { taxon: 'Actinopterygii,Elasmobranchii' },
-  'répteis': { taxon: 'Reptilia' },
-  'repteis': { taxon: 'Reptilia' },
-  'anfíbios e répteis': { taxon: 'Reptilia,Amphibia' },
-  'répteis marinhos': { taxon: 'Testudines' },
-  'mamíferos marinhos': { taxon: 'Cetacea,Pinnipedia' },
-  'algas': { taxon: 'Chromista,Rhodophyta,Chlorophyta' },
-  'invertebrados': { taxon: 'Arthropoda,Mollusca,Cnidaria,Echinodermata,Porifera,Annelida' },
+  'fauna': { taxonIds: '1' },
+  'flora': { taxonIds: '47126' },
+  'flora terrestre': { taxonIds: '211194' },
+  'fungos': { taxonIds: '47170' },
+  'fungos macroscópicos': { taxonIds: '47170' },
+  'aves': { taxonIds: '3' },
+  'peixes': { taxonIds: '47178,47273' },
+  'répteis': { taxonIds: '26036' },
+  'repteis': { taxonIds: '26036' },
+  'anfíbios e répteis': { taxonIds: '26036,20978' },
+  'répteis marinhos': { taxonIds: '39532' },
+  'mamíferos marinhos': { taxonIds: '40151' },
+  'algas': { taxonIds: '48222,57774,50863' },
+  'invertebrados': { taxonIds: '47120,47115,47534,47549,48824,47491' },
   'invertebrados marinhos': {
-    taxon: 'Cnidaria,Echinodermata,Mollusca,Porifera,Decapoda,Annelida,Ascidiacea,Bryozoa'
+    taxonIds: '47534,47549,47115,48824,47187,47491,130059,68104'
   },
   'invertebrados terrestres': {
-    taxon: 'Insecta,Arachnida,Myriapoda,Gastropoda'
+    taxonIds: '47158,47119,144128,47114'
   }
 };
 
@@ -1804,11 +1805,18 @@ async function abrirGaleriaInaturalist(termoOriginal) {
   const grupoConfig = MAPA_GRUPOS_INAT[termoLower];
   const isGrupo = Boolean(grupoConfig);
 
-  const taxonBusca = isGrupo
-    ? (grupoConfig.taxon || '')
-    : termoLimpo.replace(/\b(sp\.|spp\.|cf\.|aff\.|var\.|subsp\.).*/i, '').trim().split(/\s+/).slice(0, 2).join(' ');
+  const taxonIdsGrupo = isGrupo ? (grupoConfig.taxonIds || '') : '';
+  const taxonNomeEspecie = !isGrupo
+    ? termoLimpo.replace(/\b(sp\.|spp\.|cf\.|aff\.|var\.|subsp\.).*/i, '').trim().split(/\s+/).slice(0, 2).join(' ')
+    : '';
 
-  const queryTaxonParam = taxonBusca ? `&taxon_name=${encodeURIComponent(taxonBusca)}` : '';
+  const queryTaxonApi = isGrupo
+    ? (taxonIdsGrupo ? `&taxon_id=${encodeURIComponent(taxonIdsGrupo)}` : '')
+    : (taxonNomeEspecie ? `&taxon_name=${encodeURIComponent(taxonNomeEspecie)}` : '');
+
+  const queryTaxonWeb = isGrupo
+    ? (taxonIdsGrupo ? `&taxon_ids=${encodeURIComponent(taxonIdsGrupo)}` : '')
+    : (taxonNomeEspecie ? `&taxon_name=${encodeURIComponent(taxonNomeEspecie)}` : '');
 
   const overlay = document.getElementById('inat-modal-overlay');
   const titleEl = document.getElementById('inat-modal-title');
@@ -1821,14 +1829,14 @@ async function abrirGaleriaInaturalist(termoOriginal) {
   titleEl.textContent = termoLimpo;
   bodyEl.innerHTML = `<div class="inat-status">Buscando imagens de <strong>${termoLimpo}</strong> no iNaturalist...</div>`;
   countEl.textContent = 'Consultando iNaturalist...';
-  linkEl.href = `https://www.inaturalist.org/observations?project_id=${INAT_PROJECT_SLUG}${queryTaxonParam}&photos=true`;
+  linkEl.href = `https://www.inaturalist.org/observations?project_id=${INAT_PROJECT_SLUG}${queryTaxonWeb}&photos=true`;
 
   overlay.classList.add('open');
 
   try {
     const projectId = await getInatProjectId();
-    const urlProjeto = `https://api.inaturalist.org/v1/observations?project_id=${encodeURIComponent(projectId)}${queryTaxonParam}&photos=true&per_page=18&order_by=votes`;
-    const urlGlobal = `https://api.inaturalist.org/v1/observations?taxon_name=${encodeURIComponent(taxonBusca)}&photos=true&per_page=12&order_by=votes`;
+    const urlProjeto = `https://api.inaturalist.org/v1/observations?project_id=${encodeURIComponent(projectId)}${queryTaxonApi}&photos=true&per_page=18&order_by=votes`;
+    const urlGlobal = `https://api.inaturalist.org/v1/observations?taxon_name=${encodeURIComponent(taxonNomeEspecie)}&photos=true&per_page=12&order_by=votes`;
 
     const [resProj, resGlob] = await Promise.all([
       fetch(urlProjeto).then(r => r.json()),
@@ -1876,7 +1884,7 @@ async function abrirGaleriaInaturalist(termoOriginal) {
       : `${obsProjeto.length} no projeto • ${obsForaProjeto.length} outros registros`;
 
     if (obsProjeto.length === 0 && obsForaProjeto.length > 0) {
-      linkEl.href = `https://www.inaturalist.org/observations?taxon_name=${encodeURIComponent(taxonBusca)}&photos=true`;
+      linkEl.href = `https://www.inaturalist.org/observations?taxon_name=${encodeURIComponent(taxonNomeEspecie)}&photos=true`;
       linkEl.textContent = 'Ver espécie no iNaturalist ↗';
     } else {
       linkEl.textContent = 'Abrir projeto no iNaturalist ↗';
@@ -1936,7 +1944,7 @@ async function loadInatHub(reset = true) {
 
   const orderBy = document.getElementById('inat-hub-order')?.value || 'observed_on';
   const queryTxt = (document.getElementById('inat-hub-q')?.value || '').trim();
-  const taxonParam = _inatHubTaxon ? `&taxon_name=${encodeURIComponent(_inatHubTaxon)}` : '';
+  const taxonParam = _inatHubTaxon ? `&taxon_id=${encodeURIComponent(_inatHubTaxon)}` : '';
   const qParam = queryTxt ? `&q=${encodeURIComponent(queryTxt)}` : '';
 
   if (statusEl) statusEl.textContent = 'Carregando observações do projeto no iNaturalist…';

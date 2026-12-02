@@ -593,6 +593,7 @@ td em:hover, .gr-name:hover { color: var(--green); text-decoration: underline; }
     <button class="nav-tab" onclick="goPage('lista')">Lista de Espécies</button>
     <button class="nav-tab" onclick="goPage('referencias')">Lista de Trabalhos</button>
     <button class="nav-tab" onclick="goPage('inaturalist')">iNaturalist</button>
+    <button class="nav-tab" onclick="goPage('estacao')">Estação Meteorológica</button>
     <button class="nav-tab" onclick="goPage('sobre')">Sobre</button>
   </div>
   <button class="nav-cta" onclick="goPage('contribuir')">🌿 Colabore</button>
@@ -751,7 +752,7 @@ td em:hover, .gr-name:hover { color: var(--green); text-decoration: underline; }
   <div class="inat-hub-wrap">
     <div class="inat-hub-header">
       <div class="inat-hub-top">
-               <div>
+        <div>
           <span class="colab-inat-badge" style="margin-bottom:8px">Ciência Cidadã & Monitoramento Participativo</span>
           <h1 class="inat-hub-title">iNaturalist — Projeto Arquipélago de Alcatrazes</h1>
           <p class="inat-hub-desc">
@@ -818,6 +819,85 @@ td em:hover, .gr-name:hover { color: var(--green); text-decoration: underline; }
     <div id="inat-hub-grid" class="inat-hub-grid"></div>
     <div style="display:flex;justify-content:center;margin-top:16px">
       <button id="inat-hub-more" class="btn-dl" style="display:none;padding:8px 18px;font-size:.76rem" onclick="loadInatHub(false)">Carregar mais observações</button>
+    </div>
+  </div>
+</div>
+
+<!-- ESTAÇÃO METEOROLÓGICA -->
+<div id="page-estacao" class="page">
+  <div class="inat-hub-wrap">
+    <div class="inat-hub-header">
+      <div class="inat-hub-top">
+        <div>
+          <span class="colab-inat-badge" style="margin-bottom:8px">Monitoramento Climático • NGI Alcatrazes</span>
+          <h1 class="inat-hub-title">Estação Meteorológica — Arquipélago de Alcatrazes</h1>
+          <p class="inat-hub-desc">
+            Síntese dos registros meteorológicos coletados pela estação instalada no Arquipélago de Alcatrazes (temperatura do ar, umidade relativa e precipitação). Os dados são consolidados automaticamente a partir dos arquivos brutos armazenados no Google Drive.
+          </p>
+          <div id="est-meta" style="font-size:.72rem;color:var(--text3);margin-top:8px">Carregando metadados da estação…</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;min-width:210px">
+          <a id="est-drive-link" href="https://drive.google.com/drive/folders/1G4olW-N9WB_tEPiYpBKa28AeUfnCrS6c?usp=drive_link" target="_blank" rel="noopener" class="btn-inat-primary" style="justify-content:center">
+            Dados brutos (Google Drive) ↗
+          </a>
+          <button type="button" class="btn-dl" onclick="downloadEstacaoCSV()" style="justify-content:center;padding:9px 16px;font-size:.78rem">
+            ⬇ Baixar CSV da visão atual
+          </button>
+        </div>
+      </div>
+
+      <div class="inat-hub-kpis" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">
+        <div class="inat-kpi-box">
+          <div class="num" id="est-kpi-dias">—</div>
+          <div class="lbl">Dias com registro</div>
+        </div>
+        <div class="inat-kpi-box">
+          <div class="num" id="est-kpi-tmed" style="color:var(--fauna)">—</div>
+          <div class="lbl">Temperatura média (°C)</div>
+        </div>
+        <div class="inat-kpi-box">
+          <div class="num" id="est-kpi-tmax" style="color:var(--cr)">—</div>
+          <div class="lbl">Mínima / Máxima (°C)</div>
+        </div>
+        <div class="inat-kpi-box">
+          <div class="num" id="est-kpi-chuva" style="color:#2c6fad">—</div>
+          <div class="lbl">Chuva acumulada (mm)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="inat-hub-toolbar">
+      <div class="inat-hub-pills" id="est-mode-pills">
+        <div class="thr-pill on" onclick="setEstacaoMode(this,'mensal')">Resumo Mensal</div>
+        <div class="thr-pill" onclick="setEstacaoMode(this,'diario30')">Últimos 30 dias</div>
+        <div class="thr-pill" onclick="setEstacaoMode(this,'diario90')">Últimos 90 dias</div>
+        <div class="thr-pill" onclick="setEstacaoMode(this,'diarioAll')">Série Diária Completa</div>
+      </div>
+      <div id="est-status" style="font-size:.73rem;color:var(--text3)"></div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px;margin-bottom:14px">
+      <div class="stat-c">
+        <div class="stat-t">Temperatura (°C) — Mínima, Média e Máxima</div>
+        <div style="position:relative;height:240px"><canvas id="ch-est-temp"></canvas></div>
+      </div>
+      <div class="stat-c">
+        <div class="stat-t">Precipitação (mm) e Umidade Relativa (%)</div>
+        <div style="position:relative;height:240px"><canvas id="ch-est-chuva"></canvas></div>
+      </div>
+    </div>
+
+    <div class="tbl-wrap2">
+      <div class="tbl-head-row">
+        <span class="tbl-count-lbl" id="est-tbl-title">Tabela de Registros</span>
+        <span class="tbl-count-n" id="est-tbl-count"></span>
+      </div>
+      <div class="scroll-body" style="max-height:360px">
+        <table>
+          <thead><tr id="est-thead"></tr></thead>
+          <tbody id="est-tbody"></tbody>
+        </table>
+      </div>
     </div>
   </div>
 </div>
@@ -2160,13 +2240,14 @@ function goPage(id){
   document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
   const target=document.getElementById('page-'+id);
   if(target)target.classList.add('active');
-  const map={overview:0,lista:1,referencias:2,inaturalist:3,sobre:4};
+  const map={overview:0,lista:1,referencias:2,inaturalist:3,estacao:4,sobre:5};
   if(map[id]!==undefined&&document.querySelectorAll('.nav-tab')[map[id]]){
     document.querySelectorAll('.nav-tab')[map[id]].classList.add('active');
   }
   if(id==='lista'){buildListaSidebar();applyLista();setTimeout(()=>{const s=document.getElementById('sentinel');if(s)obs.observe(s);},100);}
   if(id==='overview')applyAll();
   if(id==='inaturalist'&&!_inatHubLoadedOnce)loadInatHub(true);
+  if(id==='estacao')loadEstacao();
   if(id==='referencias')loadZoteroRefs();
   if(id==='sobre'){const img=document.getElementById('map-img');if(img&&img.complete)positionMapDots();}
 }
@@ -2489,6 +2570,130 @@ function renderAtualizacoesListas(info) {
     ${gruposHtml}
   `;
   box.style.display = 'block';
+}
+
+/* ==========================================================================
+   ESTAÇÃO METEOROLÓGICA (dados/estacao_resumo.json)
+   ========================================================================== */
+let _estData = null;
+let _estMode = 'mensal';
+let _estRows = [];
+
+function setEstacaoMode(el, mode) {
+  document.querySelectorAll('#est-mode-pills .thr-pill').forEach(p => p.classList.remove('on'));
+  el.classList.add('on');
+  _estMode = mode;
+  renderEstacao();
+}
+
+async function loadEstacao() {
+  if (_estData) { renderEstacao(); return; }
+  const statusEl = document.getElementById('est-status');
+  const metaEl = document.getElementById('est-meta');
+  if (statusEl) statusEl.textContent = 'Carregando dados/estacao_resumo.json…';
+  try {
+    const res = await fetch('dados/estacao_resumo.json?t=' + Date.now());
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    _estData = await res.json();
+    const rg = _estData.resumo_geral || {};
+    document.getElementById('est-kpi-dias').textContent = rg.total_dias != null ? Number(rg.total_dias).toLocaleString('pt-BR') : '—';
+    document.getElementById('est-kpi-tmed').textContent = rg.temp_media != null ? `${rg.temp_media}°C` : '—';
+    document.getElementById('est-kpi-tmax').textContent = (rg.temp_min != null && rg.temp_max != null) ? `${rg.temp_min}° / ${rg.temp_max}°` : '—';
+    document.getElementById('est-kpi-chuva').textContent = rg.chuva_total_mm != null ? `${Number(rg.chuva_total_mm).toLocaleString('pt-BR')} mm` : '—';
+    if (_estData.pasta_drive_brutos) {
+      const dl = document.getElementById('est-drive-link');
+      if (dl) dl.href = _estData.pasta_drive_brutos;
+    }
+    if (metaEl) {
+      const dtAtu = _estData.atualizado_em ? new Date(_estData.atualizado_em).toLocaleString('pt-BR') : '—';
+      const nArq = Array.isArray(_estData.arquivos_processados) ? _estData.arquivos_processados.length : 0;
+      metaEl.textContent = `Período: ${rg.data_inicio || '—'} a ${rg.data_fim || '—'} • ${nArq} arquivo(s) processado(s) • Atualizado em: ${dtAtu}`;
+    }
+    renderEstacao();
+  } catch (err) {
+    console.warn('Erro ao carregar dados/estacao_resumo.json:', err);
+    if (statusEl) statusEl.textContent = 'Arquivo dados/estacao_resumo.json ainda não encontrado. Execute o workflow "Atualizar dados da estação meteorológica" na aba Actions do GitHub.';
+    if (metaEl) metaEl.textContent = 'Aguardando primeira execução do script Python no GitHub Actions.';
+  }
+}
+
+function renderEstacao() {
+  if (!_estData) return;
+  const isMensal = _estMode === 'mensal';
+  let rows = isMensal ? (_estData.mensal || []) : (_estData.diario || []);
+  if (_estMode === 'diario30') rows = rows.slice(-30);
+  else if (_estMode === 'diario90') rows = rows.slice(-90);
+  _estRows = rows;
+
+  const labelKey = isMensal ? 'mes' : 'data';
+  const labels = rows.map(r => r[labelKey]);
+  const statusEl = document.getElementById('est-status');
+  if (statusEl) statusEl.textContent = `${rows.length} registro(s) exibido(s).`;
+
+  if (charts['estTemp']) charts['estTemp'].destroy();
+  charts['estTemp'] = new Chart(document.getElementById('ch-est-temp'), {
+    type: 'line',
+    data: {
+      labels,
+      datasets: [
+        { label: 'Máxima (°C)', data: rows.map(r => r.temp_max), borderColor: '#b91c1c', backgroundColor: 'rgba(185,28,28,.08)', tension: 0.25, pointRadius: rows.length > 60 ? 0 : 2.5 },
+        { label: 'Média (°C)', data: rows.map(r => r.temp_media), borderColor: '#c97a15', backgroundColor: 'rgba(201,122,21,.12)', tension: 0.25, pointRadius: rows.length > 60 ? 0 : 2.5 },
+        { label: 'Mínima (°C)', data: rows.map(r => r.temp_min), borderColor: '#2c6fad', backgroundColor: 'rgba(44,111,173,.08)', tension: 0.25, pointRadius: rows.length > 60 ? 0 : 2.5 }
+      ]
+    },
+    options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false }, plugins: { legend: { labels: { font: { family: 'DM Sans', size: 10 }, boxWidth: 10 } } } }
+  });
+
+  if (charts['estChuva']) charts['estChuva'].destroy();
+  charts['estChuva'] = new Chart(document.getElementById('ch-est-chuva'), {
+    type: 'bar',
+    data: {
+      labels,
+      datasets: [
+        { label: 'Chuva (mm)', data: rows.map(r => r.chuva_mm), backgroundColor: 'rgba(44,111,173,.7)', yAxisID: 'y' },
+        { label: 'Umidade Média (%)', data: rows.map(r => r.hr_media), type: 'line', borderColor: '#2e7d5e', backgroundColor: 'rgba(46,125,94,.1)', tension: 0.25, pointRadius: rows.length > 60 ? 0 : 2.5, yAxisID: 'y1' }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      scales: {
+        y: { type: 'linear', position: 'left', beginAtZero: true, title: { display: true, text: 'mm' } },
+        y1: { type: 'linear', position: 'right', min: 0, max: 100, grid: { drawOnChartArea: false }, title: { display: true, text: '%' } }
+      },
+      plugins: { legend: { labels: { font: { family: 'DM Sans', size: 10 }, boxWidth: 10 } } }
+    }
+  });
+
+  const thead = document.getElementById('est-thead');
+  const tbody = document.getElementById('est-tbody');
+  document.getElementById('est-tbl-title').textContent = isMensal ? 'Resumo Mensal' : 'Registros Diários';
+  document.getElementById('est-tbl-count').textContent = `${rows.length} linha(s)`;
+
+  thead.innerHTML = `<th>${isMensal ? 'Mês' : 'Data'}</th><th>Temp. Mín (°C)</th><th>Temp. Média (°C)</th><th>Temp. Máx (°C)</th><th>Umidade Média (%)</th><th>Chuva (mm)</th>` + (isMensal ? '<th>Dias</th>' : '');
+  tbody.innerHTML = [...rows].reverse().map(r => `<tr>
+    <td><strong>${r[labelKey] || '—'}</strong></td>
+    <td>${r.temp_min ?? '—'}</td>
+    <td>${r.temp_media ?? '—'}</td>
+    <td>${r.temp_max ?? '—'}</td>
+    <td>${r.hr_media ?? '—'}</td>
+    <td>${r.chuva_mm ?? '—'}</td>
+    ${isMensal ? `<td>${r.dias_com_dados ?? '—'}</td>` : ''}
+  </tr>`).join('');
+}
+
+function downloadEstacaoCSV() {
+  if (!_estRows.length) { showToast('Nenhum dado carregado para exportar.', true); return; }
+  const isMensal = _estMode === 'mensal';
+  const k = isMensal ? 'mes' : 'data';
+  const header = isMensal ? 'Mes,Temp_Min_C,Temp_Media_C,Temp_Max_C,Umidade_Media_Pct,Chuva_mm,Dias' : 'Data,Temp_Min_C,Temp_Media_C,Temp_Max_C,Umidade_Media_Pct,Chuva_mm';
+  const lines = _estRows.map(r => [r[k], r.temp_min ?? '', r.temp_media ?? '', r.temp_max ?? '', r.hr_media ?? '', r.chuva_mm ?? '', ...(isMensal ? [r.dias_com_dados ?? ''] : [])].join(','));
+  const csv = '\uFEFF' + [header, ...lines].join('\n');
+  const a = document.createElement('a');
+  a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+  a.download = `estacao_alcatrazes_${_estMode}.csv`;
+  a.click();
 }
 
 /* ==========================================================================

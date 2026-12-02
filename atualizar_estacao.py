@@ -3,60 +3,76 @@ import json
 import os
 import shutil
 import tempfile
+import zipfile
 import gdown
 import pandas as pd
-import zipfile
 
 # Cole aqui o link da pasta pública do Google Drive
 DRIVE_FOLDER_URL = "https://drive.google.com/drive/folders/1G4olW-N9WB_tEPiYpBKa28AeUfnCrS6c?usp=drive_link"
 OUTPUT_JSON = "dados/estacao_resumo.json"
+OUTPUT_ZIP = "dados/dados_brutos_estacao.zip"
+
+
+def _carregar_df(caminho, skiprows):
+    ext = os.path.splitext(caminho)[1].lower()
+    if ext == ".csv":
+        return pd.read_csv(caminho, skiprows=skiprows, encoding="utf-8-sig")
+    if ext in [".xlsx", ".xls"]:
+        return pd.read_excel(caminho, skiprows=skiprows)
+    return None
+
+
+def _parse_data_hora(s_data):
+    if pd.api.types.is_datetime64_any_dtype(s_data):
+        return s_data
+    s_str = (
+        s_data.astype(str)
+        .str.strip()
+        .str.replace(r"(\d+)h(\d+)min(\d+)s", r"\1:\2:\3", regex=True)
+    )
+    for fmt in ("%m/%d/%y %H:%M:%S", "%d/%m/%Y %H:%M:%S", "%d/%m/%y %H:%M:%S", "%Y-%m-%d %H:%M:%S"):
+        dt = pd.to_datetime(s_str, format=fmt, errors="coerce")
+        if dt.notna().any():
+            return dt
+    return pd.to_datetime(s_str, errors="coerce", dayfirst=True)
 
 
 def ler_arquivo_estacao(caminho):
-    ext = os.path.splitext(caminho)[1].lower()
-    if ext == ".csv":
-        df = pd.read_csv(caminho, skiprows=1, encoding="utf-8-sig")
-    elif ext in [".xlsx", ".xls"]:
-        df = pd.read_excel(caminho, skiprows=1)
-    else:
+    df = None
+    col_data = None
+    for skip in (1, 0):
+        cand = _carregar_df(caminho, skip)
+        if cand is None or cand.empty:
+            continue
+        col = next(
+            (c for c in cand.columns if any(k in str(c).lower() for k in ("data hora", "data/hora", "date", "data"))),
+            None,
+        )
+        if col is not None:
+            df = cand
+            col_data = col
+            break
+
+    if df is None or not col_data:
         return None
 
-    col_data = next((c for c in df.columns if "Data Hora" in str(c)), None)
-    col_temp = next((c for c in df.columns if "Temp." in str(c)), None)
-    col_hr = next((c for c in df.columns if "HR," in str(c)), None)
+    col_temp = next((c for c in df.columns if "Temp." in str(c) or "temp" in str(c).lower()), None)
+    col_hr = next((c for c in df.columns if "HR," in str(c) or "umidade" in str(c).lower()), None)
     col_chuva_5m = next((c for c in df.columns if str(c).startswith("Chuva, mm")), None)
     col_chuva_dia = next((c for c in df.columns if "Total: Chuva Dia" in str(c)), None)
 
-    if not col_data:
-        return None
-
     out = pd.DataFrame()
-    s_data = df[col_data]
-    if pd.api.types.is_datetime64_any_dtype(s_data):
-        out["data_hora"] = s_data
-    else:
-        s_str = s_data.astype(str).str.replace(
-            r"(\d+)h(\d+)min(\d+)s", r"\1:\2:\3", regex=True
-        )
-        out["data_hora"] = pd.to_datetime(
-            s_str, format="%m/%d/%y %H:%M:%S", errors="coerce"
-        )
-
+    out["data_hora"] = _parse_data_hora(df[col_data])
     out["temp"] = pd.to_numeric(df[col_temp], errors="coerce") if col_temp else None
     out["hr"] = pd.to_numeric(df[col_hr], errors="coerce") if col_hr else None
-    out["chuva_5m"] = (
-        pd.to_numeric(df[col_chuva_5m], errors="coerce") if col_chuva_5m else None
-    )
-    out["chuva_dia_lgr"] = (
-        pd.to_numeric(df[col_chuva_dia], errors="coerce") if col_chuva_dia else None
-    )
+    out["chuva_5m"] = pd.to_numeric(df[col_chuva_5m], errors="coerce") if col_chuva_5m else None
+    out["chuva_dia_lgr"] = pd.to_numeric(df[col_chuva_dia], errors="coerce") if col_chuva_dia else None
     return out.dropna(subset=["data_hora"])
 
 
 def main():
     pasta_temp = tempfile.mkdtemp()
     try:
-        # Baixa todos os arquivos da pasta pública do Drive
         gdown.download_folder(
             url=DRIVE_FOLDER_URL, output=pasta_temp, quiet=False, use_cookies=False
         )
@@ -69,13 +85,11 @@ def main():
         if not dfs:
             raise RuntimeError("Nenhum dado válido encontrado nos arquivos do Drive.")
 
-        # Consolida e remove sobreposições de data/hora
         df_all = pd.concat(dfs, ignore_index=True)
         df_all = df_all.groupby("data_hora", as_index=False).first()
         df_all["data"] = df_all["data_hora"].dt.strftime("%Y-%m-%d")
         df_all["mes"] = df_all["data_hora"].dt.strftime("%Y-%m")
 
-        # Síntese diária
         diario = (
             df_all.groupby("data")
             .agg(
@@ -97,7 +111,6 @@ def main():
             axis=1,
         )
 
-        # Síntese mensal a partir da diária
         diario["mes"] = diario["data"].str.slice(0, 7)
         mensal = (
             diario.groupby("mes")
@@ -112,7 +125,6 @@ def main():
             .reset_index()
         )
 
-        # Arredonda valores para deixar o JSON enxuto
         for df_t in (diario, mensal):
             for col in ["temp_min", "temp_media", "temp_max", "hr_media", "chuva_mm"]:
                 df_t[col] = df_t[col].round(2)
@@ -142,12 +154,11 @@ def main():
         with open(OUTPUT_JSON, "w", encoding="utf-8") as f:
             json.dump(resumo, f, ensure_ascii=False, indent=2)
 
-                OUTPUT_ZIP = "dados/dados_brutos_estacao.zip"
         with zipfile.ZipFile(OUTPUT_ZIP, "w", zipfile.ZIP_DEFLATED) as zf:
             for arq in sorted(arquivos):
                 zf.write(arq, arcname=os.path.basename(arq))
-                
-        print(f"Sucesso! {len(diario)} dias salvos em {OUTPUT_JSON}.")
+
+        print(f"Sucesso! {len(diario)} dias salvos em {OUTPUT_JSON} e brutos em {OUTPUT_ZIP}.")
     finally:
         shutil.rmtree(pasta_temp, ignore_errors=True)
 

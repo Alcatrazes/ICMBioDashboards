@@ -777,9 +777,15 @@ td em:hover, .gr-name:hover { color: var(--green); text-decoration: underline; }
 <!-- TRABALHOS (ZOTERO) -->
 <div id="page-referencias" class="page">
   <div class="f-card" style="max-width:980px;margin:0 auto">
+    <!-- Botões de seleção das coleções do Zotero -->
+    <div class="contrib-tabs" style="margin-bottom:14px">
+      <button class="ctab active" id="btn-zot-trabalhos" onclick="switchZoteroCollection('E5XE7XPQ', this)">📚 Trabalhos Alcatrazes</button>
+      <button class="ctab" id="btn-zot-docs" onclick="switchZoteroCollection('V7BYTPZ4', this)">🏛️ Documentos Oficiais</button>
+    </div>
+
     <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">
       <div>
-        <h2 style="font-family:'Playfair Display',serif;font-size:1.35rem;color:var(--green)">Biblioteca de Trabalhos realizados na REVIS Alcatrazes e ESEC Tupinambás</h2>
+        <h2 id="zot-main-title" style="font-family:'Playfair Display',serif;font-size:1.35rem;color:var(--green)">Biblioteca de Trabalhos realizados na REVIS Alcatrazes e ESEC Tupinambás</h2>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
         <input class="fi" id="zot-search" type="text" placeholder="Buscar autor, título, ano, revista…" oninput="renderZoteroRefs()" style="width:230px;padding:6px 10px;font-size:.75rem"/>
@@ -1658,11 +1664,25 @@ document.addEventListener('click', function(e) {
 });
 
 /* ==========================================================================
-   REFERÊNCIAS E TRABALHOS - ZOTERO (GRUPO 5865594 / COLEÇÃO X6GU4YMF)
+   REFERÊNCIAS E TRABALHOS - ZOTERO (GRUPO 5865594)
    ========================================================================== */
-const ZOTERO_BASE = 'https://api.zotero.org/groups/5865594/collections/X6GU4YMF';
+const ZOTERO_GROUP_ID = '5865594';
+const ZOTERO_COLLECTIONS = {
+  'E5XE7XPQ': {
+    nome: 'Trabalhos Alcatrazes',
+    titulo: 'Biblioteca de Trabalhos realizados na REVIS Alcatrazes e ESEC Tupinambás'
+  },
+  'V7BYTPZ4': {
+    nome: 'Documentos Oficiais',
+    titulo: 'Documentos Oficiais, Planos de Manejo e Normativos — NGI Alcatrazes'
+  }
+};
+
+let _currentZoteroCol = 'E5XE7XPQ';
 let _zoteroItems = [];
 let _zoteroStyleLoaded = '';
+let _zoteroColLoaded = '';
+const _zoteroCache = {};
 
 const ITEM_TYPE_LABELS = {
   journalArticle: 'Artigo de periódico',
@@ -1674,7 +1694,10 @@ const ITEM_TYPE_LABELS = {
   webpage: 'Página / Portal web',
   dataset: 'Conjunto de dados',
   manuscript: 'Manuscrito',
-  preprint: 'Preprint'
+  preprint: 'Preprint',
+  statute: 'Legislação / Ato normativo',
+  bill: 'Projeto de lei',
+  document: 'Documento'
 };
 
 function formatItemType(type) {
@@ -1694,6 +1717,21 @@ function isPdfOrAttachment(data = {}) {
   const filename = String(data.filename || '').toLowerCase();
   if (filename.endsWith('.pdf')) return true;
   return false;
+}
+
+function switchZoteroCollection(colKey, btnEl) {
+  _currentZoteroCol = colKey;
+
+  document.querySelectorAll('#page-referencias .ctab').forEach(b => b.classList.remove('active'));
+  if (btnEl) btnEl.classList.add('active');
+
+  const titleEl = document.getElementById('zot-main-title');
+  if (titleEl && ZOTERO_COLLECTIONS[colKey]) {
+    titleEl.textContent = ZOTERO_COLLECTIONS[colKey].titulo;
+  }
+
+  resetZoteroFilters(false);
+  loadZoteroRefs();
 }
 
 function goPage(id){
@@ -1716,12 +1754,19 @@ async function loadZoteroRefs(force=false){
   const listEl=document.getElementById('zot-lista');
   if(!listEl)return;
 
-  if(_zoteroItems.length && _zoteroStyleLoaded===style && !force){
+  const cacheKey = `${_currentZoteroCol}_${style}`;
+
+  if (_zoteroCache[cacheKey] && !force) {
+    _zoteroItems = _zoteroCache[cacheKey];
+    _zoteroStyleLoaded = style;
+    _zoteroColLoaded = _currentZoteroCol;
+    populateZoteroFacets();
     renderZoteroRefs();
     return;
   }
 
-  if(statusEl)statusEl.textContent='Carregando trabalhos da coleção X6GU4YMF direto do Zotero…';
+  const colNome = ZOTERO_COLLECTIONS[_currentZoteroCol]?.nome || _currentZoteroCol;
+  if(statusEl)statusEl.textContent=`Carregando "${colNome}" direto do Zotero…`;
   listEl.innerHTML='';
 
   try{
@@ -1729,9 +1774,10 @@ async function loadZoteroRefs(force=false){
     let start=0;
     const limit=100;
     let total=Infinity;
+    const baseUrl = `https://api.zotero.org/groups/${ZOTERO_GROUP_ID}/collections/${_currentZoteroCol}`;
 
     while(start<total){
-      const url=`${ZOTERO_BASE}/items/top?include=bib,data&style=${encodeURIComponent(style)}&limit=${limit}&start=${start}&_=${Date.now()}`;
+      const url=`${baseUrl}/items/top?include=bib,data&style=${encodeURIComponent(style)}&limit=${limit}&start=${start}&_=${Date.now()}`;
       const res=await fetch(url, { cache: 'no-store' });
       if(!res.ok)throw new Error('HTTP '+res.status);
       const totHeader=res.headers.get('Total-Results');
@@ -1743,7 +1789,7 @@ async function loadZoteroRefs(force=false){
       if(all.length>=2000)break;
     }
 
-    _zoteroItems=all
+    const parsedItems = all
       .filter(it=>it && it.data && !isPdfOrAttachment(it.data))
       .map(it=>{
         const d=it.data||{};
@@ -1765,16 +1811,21 @@ async function loadZoteroRefs(force=false){
           tags,
           itemType,
           itemTypeLabel: formatItemType(itemType),
-          doi: d.DOI||''
+          doi: d.DOI||'',
+          url: d.url||''
         };
       });
 
+    _zoteroCache[cacheKey] = parsedItems;
+    _zoteroItems = parsedItems;
+    _zoteroStyleLoaded = style;
+    _zoteroColLoaded = _currentZoteroCol;
+
     populateZoteroFacets();
-    _zoteroStyleLoaded=style;
     renderZoteroRefs();
   }catch(err){
     console.error(err);
-    if(statusEl)statusEl.textContent='Não foi possível carregar direto do Zotero (verifique se o grupo 5865594 e a coleção X6GU4YMF estão públicos).';
+    if(statusEl)statusEl.textContent=`Não foi possível carregar "${colNome}" do Zotero (verifique se a coleção está pública).`;
   }
 }
 
@@ -1804,7 +1855,7 @@ function populateZoteroFacets(){
   }
 }
 
-function resetZoteroFilters(){
+function resetZoteroFilters(shouldRender = true){
   const s=document.getElementById('zot-search');
   const t=document.getElementById('zot-tag');
   const tp=document.getElementById('zot-type');
@@ -1819,7 +1870,7 @@ function resetZoteroFilters(){
   if(yf)yf.value='';
   if(yt)yt.value='';
   if(doi)doi.checked=false;
-  renderZoteroRefs();
+  if(shouldRender) renderZoteroRefs();
 }
 
 function renderZoteroRefs(){
@@ -1862,11 +1913,12 @@ function renderZoteroRefs(){
     return 0;
   });
 
+  const colNome = ZOTERO_COLLECTIONS[_currentZoteroCol]?.nome || 'Banco de dados';
   if (statusEl) {
-    statusEl.innerHTML = `${filtered.length} de ${_zoteroItems.length} trabalho(s) exibido(s) — Banco de trabalhos do NGI Alcatrazes. Tem um trabalho que não está aqui? <a href="mailto:ngi.alcatrazes@icmbio.gov.br?subject=Sugest%C3%A3o%20de%20trabalho%20-%20NGI%20Alcatrazes" style="color:var(--green);font-weight:600;text-decoration:none">Nos envie por e-mail!</a>`;
+    statusEl.innerHTML = `${filtered.length} de ${_zoteroItems.length} item(ns) exibido(s) em <strong>${colNome}</strong>. Tem um trabalho que não está aqui? <a href="mailto:ngi.alcatrazes@icmbio.gov.br?subject=Sugest%C3%A3o%20de%20trabalho%20-%20NGI%20Alcatrazes" style="color:var(--green);font-weight:600;text-decoration:none">Nos envie por e-mail!</a>`;
   }
   if(!filtered.length){
-    listEl.innerHTML='<div style="font-size:.8rem;color:var(--text3);padding:12px 0">Nenhum trabalho encontrado com os filtros selecionados.</div>';
+    listEl.innerHTML='<div style="font-size:.8rem;color:var(--text3);padding:12px 0">Nenhum item encontrado com os filtros selecionados.</div>';
     return;
   }
 
@@ -1877,6 +1929,7 @@ function renderZoteroRefs(){
         ${it.itemTypeLabel?`<span style="font-size:.64rem;background:rgba(71,85,105,.12);color:var(--text2);padding:1px 7px;border-radius:10px;font-weight:500">${it.itemTypeLabel}</span>`:''}
         ${it.year?`<span style="font-size:.64rem;background:rgba(201,122,21,.12);color:var(--fauna);padding:1px 7px;border-radius:10px;font-weight:600">${it.year}</span>`:''}
         ${it.doi?`<a href="https://doi.org/${String(it.doi).replace(/^https?:\/\/doi\.org\//i,'')}" target="_blank" rel="noopener" style="font-size:.68rem;color:var(--green);text-decoration:none;font-weight:600">DOI: ${it.doi} ↗</a>`:''}
+        ${(!it.doi && it.url)?`<a href="${it.url}" target="_blank" rel="noopener" style="font-size:.68rem;color:var(--green);text-decoration:none;font-weight:600">Acessar documento ↗</a>`:''}
       </div>
       ${it.tags.length?`<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:4px">${it.tags.map(t=>`<span style="font-size:.64rem;background:rgba(46,125,94,.1);color:var(--green);padding:1px 7px;border-radius:10px">${t}</span>`).join('')}</div>`:''}
     </div>

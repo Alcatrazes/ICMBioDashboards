@@ -1,1 +1,64 @@
-Dashboard link: https://malcatrazes.github.io/ICMBioDashboards/
+# Painel de Biodiversidade e Monitoramento — NGI Alcatrazes (ICMBio)
+
+Link| https://malcatrazes.github.io/ICMBioDashboards/
+
+Dashboard interativo para consulta da biodiversidade, produção científica, registros de ciência cidadã e dados meteorológicos do **Refúgio de Vida Silvestre do Arquipélago de Alcatrazes (REVIS Alcatrazes)** e da **Estação Ecológica Tupinambás (ESEC Tupinambás — Setores I e II)**.
+
+---
+
+## Funcionalidades do Painel (`index.html`)
+
+- **Visão Geral:** indicadores totais de espécies registradas, endêmicas, exóticas e ameaçadas; Treemap interativo por subgrupo taxonômico; gráficos de status de ameaça (**IUCN**, **MMA** e **SP**) e proporção de espécies nativas vs. exóticas.
+- **Lista de Espécies:** busca textual, filtros combinados (grupo, subgrupo, família, gênero, ilhas, status de ameaça e origem), ordenação por coluna, seleção de colunas visíveis, exportação em **CSV** e galeria fotográfica integrada ao iNaturalist ao clicar nas linhas.
+- **Lista de Trabalhos:** integração direta com a API pública do **Zotero** (coleções *Trabalhos Alcatrazes* e *Documentos Oficiais*), com busca, filtros por palavra-chave, tipo de item, ano e DOI, e formatação ABNT/APA.
+- **iNaturalist:** espelho em tempo real do projeto **Arquipélago de Alcatrazes**, com indicadores do projeto e filtros por grupo taxonômico (aves, peixes, répteis e anfíbios terrestres, répteis marinhos, mamíferos, invertebrados marinhos e terrestres, flora terrestre, algas e fungos).
+- **Estação Meteorológica:** painel climático com séries mensal e diária (temperatura mínima, média e máxima, umidade relativa e precipitação), gráficos interativos (`Chart.js`) e download em **CSV** a partir de `dados/estacao_resumo.json`.
+- **Sobre:** contextualização das Unidades de Conservação, mapa interativo das ilhas e  
+- **Colabore:** formulários para envio de novos registros, trabalhos científicos, sugestões taxonômicas e contato com a equipe do NGI Alcatrazes.
+
+---
+
+## Estrutura do Repositório
+
+```text
+├── .github/workflows/
+│   └── atualizar-estacao.yml   # Automação diária para atualizar os dados da estação meteorológica
+├── dados/
+│   └── estacao_resumo.json     # JSON consolidado gerado pelo script Python para a estação meteorológica
+├── img/                        # Imagens de fundo, mapas e miniaturas dos grupos
+├── atualizar_estacao.py        # Script de coleta e síntese dos dados do Google Drive para a estaçnao meteorológica
+├── index.html                  # Aplicação web estática (HTML + CSS + JS)
+└── README.md
+```
+
+---
+
+## Automação da Estação Meteorológica
+
+Os dados climáticos são coletados automaticamente pelo script [`atualizar_estacao.py`](atualizar_estacao.py) e publicados no arquivo `dados/estacao_resumo.json`:
+
+1. O workflow [`.github/workflows/atualizar-estacao.yml`](.github/workflows/atualizar-estacao.yml) executa diariamente às **06h00 (horário de Brasília / `0 9 * * *` UTC)** ou manualmente pelo botão **Run workflow** na aba **Actions**.
+2. O script baixa os arquivos `.csv` e `.xlsx` da pasta pública do Google Drive, remove sobreposições de data/hora, calcula os resumos **diário** e **mensal** e salva o resultado em `dados/estacao_resumo.json`.
+3. Caso haja alterações, o próprio GitHub Actions realiza o `commit` e o `push` no repositório.
+
+### Execução local (opcional)
+
+```bash
+pip install pandas openpyxl gdown
+python atualizar_estacao.py
+```
+
+---
+
+## Publicação e Tecnologias
+
+- **Hospedagem:** GitHub Pages (site estático sem necessidade de backend próprio).
+- **Fontes dinâmicas:** Google Sheets / Google Apps Script (lista de espécies), API v1 do iNaturalist, API v3 do Zotero e `dados/estacao_resumo.json`.
+- **Bibliotecas:** `Chart.js` (gráficos) no frontend; `pandas`, `openpyxl` e `gdown` no processamento Python.
+
+---
+
+## Contato
+
+**Núcleo de Gestão Integrada (NGI) ICMBio Alcatrazes**  
+E-mail: `ngi.alcatrazes@icmbio.gov.br`

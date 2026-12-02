@@ -834,6 +834,9 @@ td em:hover, .gr-name:hover { color: var(--green); text-decoration: underline; }
           <p class="inat-hub-desc">
             Síntese dos registros meteorológicos coletados pela estação instalada no Arquipélago de Alcatrazes (temperatura do ar, umidade relativa e precipitação). Os dados são consolidados automaticamente a partir dos arquivos brutos armazenados no Google Drive.
           </p>
+          <p id="est-notice" style="margin-top:10px;font-size:.78rem;line-height:1.5;background:rgba(44,111,173,0.10);border:1px solid rgba(44,111,173,0.28);border-left:3.5px solid #2c6fad;color:#1e4e79;padding:8px 12px;border-radius:7px">
+            ℹ️ <strong>Atenção:</strong> verifique a data da última aquisição de dados, pois a coleta é realizada em campo e não corresponde necessariamente ao dia atual.
+          </p>
           <div id="est-meta" style="font-size:.72rem;color:var(--text3);margin-top:8px">Carregando metadados da estação…</div>
         </div>
         <div style="display:flex;flex-direction:column;gap:8px;min-width:210px">
@@ -2618,6 +2621,12 @@ async function loadEstacao() {
       const dtAtu = _estData.atualizado_em ? new Date(_estData.atualizado_em).toLocaleString('pt-BR') : '—';
       const nArq = Array.isArray(_estData.arquivos_processados) ? _estData.arquivos_processados.length : 0;
       metaEl.textContent = `Período: ${rg.data_inicio || '—'} a ${rg.data_fim || '—'} • ${nArq} arquivo(s) processado(s) • Atualizado em: ${dtAtu}`;
+    }
+    const noticeEl = document.getElementById('est-notice');
+    if (noticeEl && rg.data_fim) {
+      const [ano, mes, dia] = String(rg.data_fim).split('-');
+      const dataFimFmt = (ano && mes && dia) ? `${dia}/${mes}/${ano}` : rg.data_fim;
+      noticeEl.innerHTML = `ℹ️ <strong>Atenção:</strong> verifique a data da última aquisição de dados (<strong>${dataFimFmt}</strong>), pois a coleta é feita periodicamente em campo e não corresponde ao dia atual.`;
     }
     renderEstacao();
   } catch (err) {

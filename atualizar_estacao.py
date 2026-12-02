@@ -1,4 +1,3 @@
-import glob
 import json
 import os
 import shutil
@@ -16,9 +15,19 @@ OUTPUT_ZIP = "dados/dados_brutos_estacao.zip"
 def _carregar_df(caminho, skiprows):
     ext = os.path.splitext(caminho)[1].lower()
     if ext == ".csv":
-        return pd.read_csv(caminho, skiprows=skiprows, encoding="utf-8-sig")
-    if ext in [".xlsx", ".xls"]:
-        return pd.read_excel(caminho, skiprows=skiprows)
+        for enc in ("utf-8-sig", "latin1", "cp1252"):
+            try:
+                return pd.read_csv(
+                    caminho, skiprows=skiprows, sep=None, engine="python", encoding=enc
+                )
+            except Exception:
+                continue
+        return None
+    if ext in {".xlsx", ".xls"}:
+        try:
+            return pd.read_excel(caminho, skiprows=skiprows)
+        except Exception:
+            return None
     return None
 
 
@@ -30,7 +39,15 @@ def _parse_data_hora(s_data):
         .str.strip()
         .str.replace(r"(\d+)h(\d+)min(\d+)s", r"\1:\2:\3", regex=True)
     )
-    for fmt in ("%m/%d/%y %H:%M:%S", "%d/%m/%Y %H:%M:%S", "%d/%m/%y %H:%M:%S", "%Y-%m-%d %H:%M:%S"):
+    for fmt in (
+        "%m/%d/%y %H:%M:%S",
+        "%m/%d/%Y %H:%M:%S",
+        "%d/%m/%Y %H:%M:%S",
+        "%d/%m/%y %H:%M:%S",
+        "%Y-%m-%d %H:%M:%S",
+        "%m/%d/%y %H:%M",
+        "%d/%m/%Y %H:%M",
+    ):
         dt = pd.to_datetime(s_str, format=fmt, errors="coerce")
         if dt.notna().any():
             return dt
@@ -40,12 +57,16 @@ def _parse_data_hora(s_data):
 def ler_arquivo_estacao(caminho):
     df = None
     col_data = None
-    for skip in (1, 0):
+    for skip in (1, 0, 2, 3):
         cand = _carregar_df(caminho, skip)
         if cand is None or cand.empty:
             continue
         col = next(
-            (c for c in cand.columns if any(k in str(c).lower() for k in ("data hora", "data/hora", "date", "data"))),
+            (
+                c
+                for c in cand.columns
+                if any(k in str(c).lower() for k in ("data hora", "data/hora", "date", "data"))
+            ),
             None,
         )
         if col is not None:
@@ -54,31 +75,62 @@ def ler_arquivo_estacao(caminho):
             break
 
     if df is None or not col_data:
+        print(f"[AVISO] Sem coluna de data em {os.path.basename(caminho)}")
         return None
 
-    col_temp = next((c for c in df.columns if "Temp." in str(c) or "temp" in str(c).lower()), None)
-    col_hr = next((c for c in df.columns if "HR," in str(c) or "umidade" in str(c).lower()), None)
-    col_chuva_5m = next((c for c in df.columns if str(c).startswith("Chuva, mm")), None)
-    col_chuva_dia = next((c for c in df.columns if "Total: Chuva Dia" in str(c)), None)
+    col_temp = next(
+        (c for c in df.columns if "Temp." in str(c) or "temp" in str(c).lower()), None
+    )
+    col_hr = next(
+        (c for c in df.columns if "HR," in str(c) or "umidade" in str(c).lower()), None
+    )
+    col_chuva_5m = next(
+        (c for c in df.columns if str(c).startswith("Chuva, mm")), None
+    )
+    col_chuva_dia = next(
+        (c for c in df.columns if "Total: Chuva Dia" in str(c)), None
+    )
 
     out = pd.DataFrame()
     out["data_hora"] = _parse_data_hora(df[col_data])
     out["temp"] = pd.to_numeric(df[col_temp], errors="coerce") if col_temp else None
     out["hr"] = pd.to_numeric(df[col_hr], errors="coerce") if col_hr else None
-    out["chuva_5m"] = pd.to_numeric(df[col_chuva_5m], errors="coerce") if col_chuva_5m else None
-    out["chuva_dia_lgr"] = pd.to_numeric(df[col_chuva_dia], errors="coerce") if col_chuva_dia else None
-    return out.dropna(subset=["data_hora"])
+    out["chuva_5m"] = (
+        pd.to_numeric(df[col_chuva_5m], errors="coerce") if col_chuva_5m else None
+    )
+    out["chuva_dia_lgr"] = (
+        pd.to_numeric(df[col_chuva_dia], errors="coerce") if col_chuva_dia else None
+    )
+    res = out.dropna(subset=["data_hora"])
+    print(
+        f"[OK] {os.path.basename(caminho)}: {len(res)} linhas | colunas={list(df.columns)[:6]}"
+    )
+    return res
 
 
 def main():
     pasta_temp = tempfile.mkdtemp()
     try:
         gdown.download_folder(
-            url=DRIVE_FOLDER_URL, output=pasta_temp, quiet=False, use_cookies=False
+            url=DRIVE_FOLDER_URL,
+            output=pasta_temp,
+            quiet=False,
+            use_cookies=False,
+            remaining_ok=True,
         )
 
-        arquivos = glob.glob(os.path.join(pasta_temp, "**", "*.csv"), recursive=True)
-        arquivos += glob.glob(os.path.join(pasta_temp, "**", "*.xlsx"), recursive=True)
+        todos_arquivos = []
+        for root, _, files in os.walk(pasta_temp):
+            for name in files:
+                todos_arquivos.append(os.path.join(root, name))
+
+        print(f"Arquivos baixados ({len(todos_arquivos)}): {[os.path.basename(p) for p in todos_arquivos]}")
+
+        arquivos = [
+            p
+            for p in todos_arquivos
+            if os.path.splitext(p)[1].lower() in {".csv", ".xlsx", ".xls"}
+        ]
 
         dfs = [ler_arquivo_estacao(f) for f in arquivos]
         dfs = [d for d in dfs if d is not None and not d.empty]

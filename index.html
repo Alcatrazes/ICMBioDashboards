@@ -782,42 +782,6 @@ td em:hover, .gr-name:hover { color: var(--green); text-decoration: underline; }
           <div class="lbl">Observadores participantes</div>
         </div>
       </div>
-    <<!-- ABA ESPELHO INATURALIST -->
-<div id="page-inaturalist" class="page">
-  <div class="inat-hub-wrap">
-    <div class="inat-hub-header">
-      <div class="inat-hub-top">
-        <div>
-          <span class="colab-inat-badge" style="margin-bottom:8px">Ciência Cidadã & Monitoramento Participativo</span>
-          <h1 class="inat-hub-title">iNaturalist — Projeto Arquipélago de Alcatrazes</h1>
-          <p class="inat-hub-desc">
-            O <strong>iNaturalist</strong> é uma rede social global e plataforma aberta de ciência cidadã (iniciativa conjunta da California Academy of Sciences e da National Geographic Society) que conecta naturalistas, pesquisadores, mergulhadores, visitantes e gestores ambientais. Ao fotografar um organismo e compartilhar o registro com data e coordenadas geográficas, a comunidade ajuda a identificar a espécie e gera dados abertos de ocorrência que apoiam a pesquisa e a conservação da biodiversidade na <strong>REVIS Alcatrazes</strong> e na <strong>ESEC Tupinambás</strong>.
-          </p>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:8px;min-width:210px">
-          <a href="https://www.inaturalist.org/projects/arquipelago-de-alcatrazes" target="_blank" rel="noopener" class="btn-inat-primary" style="justify-content:center">
-            Abrir projeto oficial ↗
-          </a>
-          <a href="https://www.inaturalist.org/observations/new?project_id=arquipelago-de-alcatrazes" target="_blank" rel="noopener" class="btn-inat-secondary" style="text-align:center">
-            + Enviar observação
-          </a>
-        </div>
-      </div>
-
-      <div class="inat-hub-kpis">
-        <div class="inat-kpi-box">
-          <div class="num" id="inat-hub-obs">—</div>
-          <div class="lbl">Observações no projeto</div>
-        </div>
-        <div class="inat-kpi-box">
-          <div class="num" id="inat-hub-spp" style="color:var(--green)">—</div>
-          <div class="lbl">Espécies identificadas</div>
-        </div>
-        <div class="inat-kpi-box">
-          <div class="num" id="inat-hub-usr" style="color:var(--fauna)">—</div>
-          <div class="lbl">Observadores participantes</div>
-        </div>
-      </div>
     </div>
 
     <div class="inat-hub-toolbar">
@@ -1377,7 +1341,7 @@ function buildTreemap(){
     const cx=x+pad,cy=y+pad,cw=w-pad*2,ch=h-pad*2;
     if(cw<10||ch<10)return'';
     const safeName=name.replace(/'/g,"\\'");
-    return`<div class="tm-cell${sel}" style="left:${cx}px;top:${cy}px;width:${cw}px;height:${ch}px;border-radius:${rx}px;background:${bg}" onclick="clickTM('${safeName}')" title="${name}: ${cnt} (clique para filtrar)">
+    return`<div class="tm-cell${sel}" style="left:${cx}px;top:${cy}px;width:${cw}px;height:${ch}px;border-radius:${rx}px;background:${bg}" onclick="clickTM('${safeName}')" title="${name}:${cnt} (clique para filtrar)">
       ${imgSrc?`<div class="tm-svg-wrap"><img src="${imgSrc}" class="tm-img" alt="${name}" loading="lazy" onerror="this.parentElement.remove()"/></div>`:''}
       <div class="tm-stripe" style="background:${sc}"></div>
       ${ch>55&&cw>85?`<button type="button" class="tm-photo-btn" onclick="event.stopPropagation();abrirGaleriaInaturalist('${safeName}')"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>Fotos</button>`:''}
@@ -1459,42 +1423,7 @@ function buildColToggle(){document.getElementById('col-tog').innerHTML=ALL_COLS.
 function toggleCol(k,el){el.classList.toggle('on');if(visibleCols.has(k))visibleCols.delete(k);else visibleCols.add(k);buildListaHeader();ltRendered=0;document.getElementById('lt-body').innerHTML='';renderMoreRows();}
 function buildSpList(q){
   const sp=[...new Set(ALL.map(r=>r.especie))].filter(s=>s&&(!q||s.toLowerCase().includes(q.toLowerCase()))).sort().slice(0,200);
-  document.getElementById('sp-list').innerHTML=sp.map(s=>`<div class="sp-item${selectedSpecies.has(s)?' sel':''}" onclick="toggleSp(this,'${s.replace(/'/g,"\\'")}')"><input type="checkbox" ${selectedSpecies.has(s)?'checked':''}/><span>${s}</span></div>`).join('');
-}
-function filterSpList(){buildSpList(document.getElementById('sp-search-q').value);}
-function toggleSp(el,sp){el.classList.toggle('sel');el.querySelector('input').checked=el.classList.contains('sel');if(selectedSpecies.has(sp))selectedSpecies.delete(sp);else selectedSpecies.add(sp);applyLista();}
-
-function applyLista(){
-  const search=(document.getElementById('lf-search')?.value||'').toLowerCase();
-  const famQ=(document.getElementById('lf-familia')?.value||'').toLowerCase();
-  const genQ=(document.getElementById('lf-genero')?.value||'').toLowerCase();
-  const nomQ=(document.getElementById('lf-nompop')?.value||'').toLowerCase();
-  const grupoChk=[...document.querySelectorAll('#lf-grupo input:checked')].map(i=>i.value);
-  const subChk=[...document.querySelectorAll('#lf-subgrupo input:checked')].map(i=>i.value);
-  const gEspChk=[...document.querySelectorAll('#lf-gesp input:checked')].map(i=>i.value);
-  const thrChk=[...document.querySelectorAll('#lf-thr input:checked')].map(i=>i.value);
-  const ilhaChk=[...document.querySelectorAll('#lf-ilhas input:checked')].map(i=>i.value);
-  const endChk=document.querySelector('#ck-end input')?.checked;
-  const exoChk=document.querySelector('#ck-exo input')?.checked;
-  const amChk=document.querySelector('#ck-am input')?.checked;
-  listFiltered=ALL.filter(r=>{
-    if(selectedSpecies.size&&!selectedSpecies.has(r.especie))return false;
-    if(grupoChk.length&&!grupoChk.includes(r.grande_grupo))return false;
-    if(subChk.length&&!subChk.includes(r.grupo))return false;
-    if(gEspChk.length&&!gEspChk.includes(r.grupo_especifico))return false;
-    if(thrChk.length){const tv=getThreatVal(r,[...activeThrListsL]);if(!thrChk.includes(tv))return false;}
-    if(famQ&&!r.familia.toLowerCase().includes(famQ))return false;
-    if(genQ&&!(r.especie||'').toLowerCase().split(' ')[0].includes(genQ))return false;
-    if(nomQ&&!r.nome_popular.toLowerCase().includes(nomQ))return false;
-    for(const ilha of ilhaChk){if(!r[ilha])return false;}
-    if(endChk&&!r.endemica)return false;
-    if(exoChk&&!r.exotica)return false;
-    if(amChk&&!isAmeacada(r))return false;
-    if(search){const h=(r.especie+' '+r.nome_popular+' '+r.familia+' '+r.grupo+' '+r.grupo_especifico).toLowerCase();if(!h.includes(search))return false;}
-    return true;
-  });
-  if(sortCol){listFiltered.sort((a,b)=>String(a[sortCol]||'').localeCompare(String(b[sortCol]||''),'pt')*sortDir);}
-  document.getElementById('lt-count').textContent=`${listFiltered.length.toLocaleString('pt-BR')} registros`;
+  document.getElementById('sp-list').innerHTML=sp.map(s=>`<div class="sp-item${selectedSpecies.has(s)?' sel':''}" onclick="toggleSp(this,'${s.replace(/'/g,"\\'")}')"><input type="checkbox" ${selectedSpecies.has(s)?'checked':''}/><span>${s}</span></div>`).join(''); } function filterSpList(){buildSpList(document.getElementById('sp-search-q').value);} function toggleSp(el,sp){el.classList.toggle('sel');el.querySelector('input').checked=el.classList.contains('sel');if(selectedSpecies.has(sp))selectedSpecies.delete(sp);else selectedSpecies.add(sp);applyLista();}  function applyLista(){ const search=(document.getElementById('lf-search')?.value\vert{}\vert{}'').toLowerCase(); const famQ=(document.getElementById('lf-familia')?.value\vert{}\vert{}'').toLowerCase(); const genQ=(document.getElementById('lf-genero')?.value\vert{}\vert{}'').toLowerCase(); const nomQ=(document.getElementById('lf-nompop')?.value\vert{}\vert{}'').toLowerCase(); const grupoChk=[...document.querySelectorAll('#lf-grupo input:checked')].map(i=>i.value); const subChk=[...document.querySelectorAll('#lf-subgrupo input:checked')].map(i=>i.value); const gEspChk=[...document.querySelectorAll('#lf-gesp input:checked')].map(i=>i.value); const thrChk=[...document.querySelectorAll('#lf-thr input:checked')].map(i=>i.value); const ilhaChk=[...document.querySelectorAll('#lf-ilhas input:checked')].map(i=>i.value); const endChk=document.querySelector('#ck-end input')?.checked; const exoChk=document.querySelector('#ck-exo input')?.checked; const amChk=document.querySelector('#ck-am input')?.checked; listFiltered=ALL.filter(r=>{ if(selectedSpecies.size&&!selectedSpecies.has(r.especie))return false; if(grupoChk.length&&!grupoChk.includes(r.grande_grupo))return false; if(subChk.length&&!subChk.includes(r.grupo))return false; if(gEspChk.length&&!gEspChk.includes(r.grupo_especifico))return false; if(thrChk.length){const tv=getThreatVal(r,[...activeThrListsL]);if(!thrChk.includes(tv))return false;} if(famQ&&!r.familia.toLowerCase().includes(famQ))return false; if(genQ&&!(r.especie\vert{}\vert{}'').toLowerCase().split(' ')[0].includes(genQ))return false; if(nomQ&&!r.nome_popular.toLowerCase().includes(nomQ))return false; for(const ilha of ilhaChk){if(!r[ilha])return false;} if(endChk&&!r.endemica)return false; if(exoChk&&!r.exotica)return false; if(amChk&&!isAmeacada(r))return false; if(search){const h=(r.especie+' '+r.nome_popular+' '+r.familia+' '+r.grupo+' '+r.grupo_especifico).toLowerCase();if(!h.includes(search))return false;} return true; }); if(sortCol){listFiltered.sort((a,b)=>String(a[sortCol]\vert{}\vert{}'').localeCompare(String(b[sortCol]\vert{}\vert{}''),'pt')*sortDir);} document.getElementById('lt-count').textContent=`${listFiltered.length.toLocaleString('pt-BR')} registros`;
   ltRendered=0;document.getElementById('lt-body').innerHTML='';buildListaHeader();renderMoreRows();
 }
 function resetLista(){
@@ -1527,16 +1456,7 @@ function renderMoreRows(){
   slice.forEach(r=>{
     const tr=document.createElement('tr');
     tr.dataset.especie = r.especie || '';
-    tr.innerHTML=cols.map(c=>`<td>${cellVal(r,c.k)}</td>`).join('');
-    tbody.appendChild(tr);
-  });
-  ltRendered+=slice.length;
-}
-const obs=new IntersectionObserver(es=>{if(es[0].isIntersecting&&ltRendered<listFiltered.length)renderMoreRows();},{rootMargin:'200px'});
-function downloadCSV(){
-  const cols=ALL_COLS.filter(c=>visibleCols.has(c.k));
-  const header=cols.map(c=>c.l).join(',');
-  const rows=listFiltered.map(r=>cols.map(c=>{let v=r[c.k];if(['alcatrazes','palmas','cabras','endemica'].includes(c.k))v=v?'Sim':'';v=String(v||'');return v.includes(',')||v.includes('"')?`"${v.replace(/"/g,'""')}"`:v;}).join(','));
+    tr.innerHTML=cols.map(c=>`<td>${cellVal(r,c.k)}</td>`).join(''); tbody.appendChild(tr); }); ltRendered+=slice.length; } const obs=new IntersectionObserver(es=>{if(es[0].isIntersecting&&ltRendered<listFiltered.length)renderMoreRows();},{rootMargin:'200px'}); function downloadCSV(){ const cols=ALL_COLS.filter(c=>visibleCols.has(c.k)); const header=cols.map(c=>c.l).join(','); const rows=listFiltered.map(r=>cols.map(c=>{let v=r[c.k];if(['alcatrazes','palmas','cabras','endemica'].includes(c.k))v=v?'Sim':'';v=String(v\vert{}\vert{}'');return v.includes(',')\vert{}\vert{}v.includes('"')?`"${v.replace(/"/g,'""')}"`:v;}).join(','));
   const csv='\uFEFF'+[header,...rows].join('\n');
   const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);a.download='especies_alcatrazes.csv';a.click();
 }
@@ -1672,72 +1592,10 @@ async function okForm(successId){
 
     const corpoEmail=[
       `Título do Trabalho: ${titulo}`,
-      `Autores / Equipe: ${autores || '—'}`,
-      `Ano / Referência / DOI: ${ref || '—'}`,
+      `Autores / Equipe: ${autores \vert{}\vert{} '—'}`, `Ano / Referência / DOI: ${ref || '—'}`,
       `Autorização para divulgação pela comunicação do NGI: ${divulgacao}`,
       `\nResultados importantes para a gestão do NGI - Alcatrazes:\n${gestao || 'Não informado'}`,
-      `\nOutras observações:\n${obs || 'Nenhuma'}`,
-      `\nEnviado por: ${nome} (${email})`
-    ].join('\n');
-
-    data={
-      'Título do Trabalho':titulo,
-      'Autores':autores,
-      'Referência / DOI':ref,
-      'Autorização Divulgação Comunicação':divulgacao,
-      'Resultados para Gestão NGI':gestao,
-      'Observações':obs,
-      'Nome do Contribuidor':nome,
-      'E-mail':email,
-      'Arquivo_Nome':arquivoNome,
-      'Arquivo_Base64':arquivoBase64,
-      'Corpo_Email':corpoEmail
-    };
-  }else if(successId==='ok-col'){
-    const gi=document.querySelector('#rb-gi .rb.on')?.textContent?.trim()||'';
-    data={'Nome_completo':document.getElementById('col-nome')?.value||'','email':document.getElementById('col-email')?.value||'','Vinculo':document.getElementById('col-inst')?.value||'','Especialidade':document.getElementById('col-espec')?.value||'','Grupo':gi,'Lattes/orcid/site':document.getElementById('col-site')?.value||'','Contribuicao_desejada':document.getElementById('col-contribuir-desc')?.value||''};
-  }else if(successId==='tx-ok'){
-    const tp=document.querySelector('#tx-tipo .rb.on')?.textContent?.trim()||'';
-    data={'Tipo':tp,'Táxon Afetado':document.getElementById('tax-taxon')?.value||'','Como está registrado':document.getElementById('tax-atual')?.value||'','Como deveria estar':document.getElementById('tax-sugerido')?.value||'','Justificativa / Referência':document.getElementById('tax-just')?.value||'','Nome':document.getElementById('tax-nome')?.value||'','E-mail':document.getElementById('tax-email')?.value||''};
-  }else if(successId==='ok-com'){
-    const tp=document.querySelector('#rb-mt .rb.on')?.textContent?.trim()||'';
-    data={'Tipo':tp,'Mensagem':document.getElementById('com-msg')?.value||'','Nome':document.getElementById('com-nome')?.value||'','E-mail':document.getElementById('com-email')?.value||''};
-  }
-
-  if(btn){btn.disabled=true;btn.textContent='Enviando…';}
-  postToSheet(action,data).then(ok=>{
-    if(btn){btn.disabled=false;btn.textContent=origBtnText;}
-    if(ok){
-      const el=document.getElementById(successId);
-      if(el){el.style.display='block';setTimeout(()=>el.style.display='none',5000);}
-      panel.querySelectorAll('input.fi,textarea.fi').forEach(i=>i.value='');
-    }else showToast('Erro ao enviar. Verifique sua conexão.',true);
-  });
-}
-function selRb(el,gid){document.querySelectorAll('#'+gid+' .rb').forEach(b=>b.classList.remove('on'));el.classList.add('on');}
-
-function toggleZoom(e){
-  const wrap=document.getElementById('map-zoom-wrap');
-  const rect=wrap.getBoundingClientRect();
-  const ox=((e.clientX-rect.left)/rect.width*100).toFixed(1)+'%';
-  const oy=((e.clientY-rect.top)/rect.height*100).toFixed(1)+'%';
-  if(!wrap.classList.contains('zoomed')){wrap.style.setProperty('--ox',ox);wrap.style.setProperty('--oy',oy);}
-  wrap.classList.toggle('zoomed');
-}
-
-function positionMapDots(){
-  ['dot-alc','dot-pal','dot-cab'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='block';});
-}
-
-const ISLAND_DATA={
-  'Alcatrazes':{title:'🏝 Alcatrazes (Ilha Principal)',coords:"24°06'S, 45°42'O",desc:'Maior ilha do arquipélago de Alcatrazes (~135 ha) com áreas tanto da REVIS Alcatrazes quanto da ESEC Tupinambás. Local onde ficam concentrados os maiores esforços de pesquisa e monitoramento.'},
-  'Cabras':{title:'🏝 Ilha das Cabras',coords:"23°31'S, 45°02'O",desc:'Ilhota rochosa - Setor II da Esec Tupinambás no arquipélago da ilha Anchieta'},
-  'Palmas':{title:'🏝 Ilha das Palmas',coords:"23°32'S, 45°01'O",desc:'Ilha das Palmas e ilhote - Setor II da ESEC Tupinambás no arquipélago da ilha Anchieta'},
-};
-function hoverIsland(name,ev){
-  const info=ISLAND_DATA[name];if(!info)return;
-  const tt=document.getElementById('island-tooltip');
-  tt.innerHTML=`<strong>${info.title}</strong><small>${info.coords}</small>${info.desc}`;
+      `\nOutras observações:\n${obs \vert{}\vert{} 'Nenhuma'}`, `\nEnviado por: ${nome} (${email})` ].join('\n');  data={ 'Título do Trabalho':titulo, 'Autores':autores, 'Referência / DOI':ref, 'Autorização Divulgação Comunicação':divulgacao, 'Resultados para Gestão NGI':gestao, 'Observações':obs, 'Nome do Contribuidor':nome, 'E-mail':email, 'Arquivo_Nome':arquivoNome, 'Arquivo_Base64':arquivoBase64, 'Corpo_Email':corpoEmail }; }else if(successId==='ok-col'){ const gi=document.querySelector('#rb-gi .rb.on')?.textContent?.trim()\vert{}\vert{}''; data={'Nome_completo':document.getElementById('col-nome')?.value\vert{}\vert{}'','email':document.getElementById('col-email')?.value\vert{}\vert{}'','Vinculo':document.getElementById('col-inst')?.value\vert{}\vert{}'','Especialidade':document.getElementById('col-espec')?.value\vert{}\vert{}'','Grupo':gi,'Lattes/orcid/site':document.getElementById('col-site')?.value\vert{}\vert{}'','Contribuicao_desejada':document.getElementById('col-contribuir-desc')?.value\vert{}\vert{}''}; }else if(successId==='tx-ok'){ const tp=document.querySelector('#tx-tipo .rb.on')?.textContent?.trim()\vert{}\vert{}''; data={'Tipo':tp,'Táxon Afetado':document.getElementById('tax-taxon')?.value\vert{}\vert{}'','Como está registrado':document.getElementById('tax-atual')?.value\vert{}\vert{}'','Como deveria estar':document.getElementById('tax-sugerido')?.value\vert{}\vert{}'','Justificativa / Referência':document.getElementById('tax-just')?.value\vert{}\vert{}'','Nome':document.getElementById('tax-nome')?.value\vert{}\vert{}'','E-mail':document.getElementById('tax-email')?.value\vert{}\vert{}''}; }else if(successId==='ok-com'){ const tp=document.querySelector('#rb-mt .rb.on')?.textContent?.trim()\vert{}\vert{}''; data={'Tipo':tp,'Mensagem':document.getElementById('com-msg')?.value\vert{}\vert{}'','Nome':document.getElementById('com-nome')?.value\vert{}\vert{}'','E-mail':document.getElementById('com-email')?.value\vert{}\vert{}''}; }  if(btn){btn.disabled=true;btn.textContent='Enviando…';} postToSheet(action,data).then(ok=>{ if(btn){btn.disabled=false;btn.textContent=origBtnText;} if(ok){ const el=document.getElementById(successId); if(el){el.style.display='block';setTimeout(()=>el.style.display='none',5000);} panel.querySelectorAll('input.fi,textarea.fi').forEach(i=>i.value=''); }else showToast('Erro ao enviar. Verifique sua conexão.',true); }); } function selRb(el,gid){document.querySelectorAll('#'+gid+' .rb').forEach(b=>b.classList.remove('on'));el.classList.add('on');}  function toggleZoom(e){ const wrap=document.getElementById('map-zoom-wrap'); const rect=wrap.getBoundingClientRect(); const ox=((e.clientX-rect.left)/rect.width*100).toFixed(1)+'\%'; const oy=((e.clientY-rect.top)/rect.height*100).toFixed(1)+'\%'; if(!wrap.classList.contains('zoomed')){wrap.style.setProperty('--ox',ox);wrap.style.setProperty('--oy',oy);} wrap.classList.toggle('zoomed'); }  function positionMapDots(){ ['dot-alc','dot-pal','dot-cab'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='block';}); }  const ISLAND_DATA={ 'Alcatrazes':{title:'🏝 Alcatrazes (Ilha Principal)',coords:"24°06'S, 45°42'O",desc:'Maior ilha do arquipélago de Alcatrazes (~135 ha) com áreas tanto da REVIS Alcatrazes quanto da ESEC Tupinambás. Local onde ficam concentrados os maiores esforços de pesquisa e monitoramento.'}, 'Cabras':{title:'🏝 Ilha das Cabras',coords:"23°31'S, 45°02'O",desc:'Ilhota rochosa - Setor II da Esec Tupinambás no arquipélago da ilha Anchieta'}, 'Palmas':{title:'🏝 Ilha das Palmas',coords:"23°32'S, 45°01'O",desc:'Ilha das Palmas e ilhote - Setor II da ESEC Tupinambás no arquipélago da ilha Anchieta'}, }; function hoverIsland(name,ev){ const info=ISLAND_DATA[name];if(!info)return; const tt=document.getElementById('island-tooltip'); tt.innerHTML=`<strong>${info.title}</strong><small>${info.coords}</small>${info.desc}`;
   tt.classList.add('show');
   const dot=ev?.currentTarget||document.activeElement;
   const cont=document.getElementById('map-container');
@@ -1765,67 +1623,13 @@ let _inatProjectIdCache = null;
 async function getInatProjectId() {
   if (_inatProjectIdCache) return _inatProjectIdCache;
   try {
-    const res = await fetch(`https://api.inaturalist.org/v1/projects/${INAT_PROJECT_SLUG}`);
-    if (res.ok) {
-      const json = await res.json();
-      if (json.results && json.results[0] && json.results[0].id) {
-        _inatProjectIdCache = json.results[0].id;
-        return _inatProjectIdCache;
-      }
-    }
-  } catch (e) {
-    console.warn('Falha ao resolver ID do projeto iNaturalist:', e);
-  }
-  return INAT_PROJECT_SLUG;
-}
-
-const MAPA_GRUPOS_INAT = {
-  'fauna': { taxonIds: '1' },
-  'flora': { taxonIds: '47126' },
-  'flora terrestre': { taxonIds: '211194' },
-  'fungos': { taxonIds: '47170' },
-  'fungos macroscópicos': { taxonIds: '47170' },
-  'aves': { taxonIds: '3' },
-  'peixes': { taxonIds: '47178,47273' },
-  'répteis': { taxonIds: '26036' },
-  'repteis': { taxonIds: '26036' },
-  'anfíbios e répteis': { taxonIds: '26036,20978' },
-  'répteis marinhos': { taxonIds: '39532' },
-  'mamíferos marinhos': { taxonIds: '40151' },
-  'algas': { taxonIds: '48222,57774,50863' },
-  'invertebrados': { taxonIds: '47120,47115,47534,47549,48824,47491' },
-  'invertebrados marinhos': {
-    taxonIds: '47534,47549,47115,48824,47187,47491,130059,68104'
-  },
-  'invertebrados terrestres': {
-    taxonIds: '47158,47119,144128,47114'
-  }
-};
-
-function fecharModalInat() {
-  const ov = document.getElementById('inat-modal-overlay');
-  if (ov) ov.classList.remove('open');
-}
-
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') fecharModalInat();
-});
-
-function renderInatCards(lista, termoFallback) {
-  return lista.map(obs => {
-    const imgUrl = obs.photos[0].url.replace('square', 'medium');
-    const nomeCientifico = obs.taxon ? obs.taxon.name : termoFallback;
-    const nomeComum = (obs.taxon && obs.taxon.preferred_common_name) ? obs.taxon.preferred_common_name : '';
-    const autor = obs.user ? (obs.user.name || obs.user.login) : 'Observador';
-    const dataObs = obs.observed_on || '';
-    const local = obs.place_guess ? ` • ${obs.place_guess}` : '';
+    const res = await fetch(`https://api.inaturalist.org/v1/projects/${INAT_PROJECT_SLUG}`); if (res.ok) { const json = await res.json(); if (json.results && json.results[0] && json.results[0].id) { _inatProjectIdCache = json.results[0].id; return _inatProjectIdCache; } } } catch (e) { console.warn('Falha ao resolver ID do projeto iNaturalist:', e); } return INAT_PROJECT_SLUG; }  const MAPA_GRUPOS_INAT = { 'fauna': { taxonIds: '1' }, 'flora': { taxonIds: '47126' }, 'flora terrestre': { taxonIds: '211194' }, 'fungos': { taxonIds: '47170' }, 'fungos macroscópicos': { taxonIds: '47170' }, 'aves': { taxonIds: '3' }, 'peixes': { taxonIds: '47178,47273' }, 'répteis': { taxonIds: '26036' }, 'repteis': { taxonIds: '26036' }, 'anfíbios e répteis': { taxonIds: '26036,20978' }, 'répteis marinhos': { taxonIds: '39532' }, 'mamíferos marinhos': { taxonIds: '40151' }, 'algas': { taxonIds: '48222,57774,50863' }, 'invertebrados': { taxonIds: '47120,47115,47534,47549,48824,47491' }, 'invertebrados marinhos': { taxonIds: '47534,47549,47115,48824,47187,47491,130059,68104' }, 'invertebrados terrestres': { taxonIds: '47158,47119,144128,47114' } };  function fecharModalInat() { const ov = document.getElementById('inat-modal-overlay'); if (ov) ov.classList.remove('open'); }  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fecharModalInat(); });  function renderInatCards(lista, termoFallback) { return lista.map(obs => { const imgUrl = obs.photos[0].url.replace('square', 'medium'); const nomeCientifico = obs.taxon ? obs.taxon.name : termoFallback; const nomeComum = (obs.taxon && obs.taxon.preferred_common_name) ? obs.taxon.preferred_common_name : ''; const autor = obs.user ? (obs.user.name \vert{}\vert{} obs.user.login) : 'Observador'; const dataObs = obs.observed_on \vert{}\vert{} ''; const local = obs.place_guess ? ` • ${obs.place_guess}` : '';
 
     return `
       <a href="${obs.uri}" target="_blank" rel="noopener" class="inat-card" title="Ver observação completa no iNaturalist">
         <img src="${imgUrl}" alt="${nomeCientifico}" loading="lazy"/>
         <div class="inat-meta">
-          <strong><i>${nomeCientifico}</i></strong>
-          ${nomeComum ? `<span>${nomeComum}</span>` : ''}
+          <strong><i>${nomeCientifico}</i></strong>${nomeComum ? `<span>${nomeComum}</span>` : ''}
           <span>${autor}${dataObs ? ' • ' + dataObs : ''}${local}</span>
         </div>
       </a>
@@ -1846,12 +1650,10 @@ async function abrirGaleriaInaturalist(termoOriginal) {
     : '';
 
   const queryTaxonApi = isGrupo
-    ? (taxonIdsGrupo ? `&taxon_id=${encodeURIComponent(taxonIdsGrupo)}` : '')
-    : (taxonNomeEspecie ? `&taxon_name=${encodeURIComponent(taxonNomeEspecie)}` : '');
+    ? (taxonIdsGrupo ? `&taxon_id=${encodeURIComponent(taxonIdsGrupo)}` : '') : (taxonNomeEspecie ? `&taxon_name=${encodeURIComponent(taxonNomeEspecie)}` : '');
 
   const queryTaxonWeb = isGrupo
-    ? (taxonIdsGrupo ? `&taxon_ids=${encodeURIComponent(taxonIdsGrupo)}` : '')
-    : (taxonNomeEspecie ? `&taxon_name=${encodeURIComponent(taxonNomeEspecie)}` : '');
+    ? (taxonIdsGrupo ? `&taxon_ids=${encodeURIComponent(taxonIdsGrupo)}` : '') : (taxonNomeEspecie ? `&taxon_name=${encodeURIComponent(taxonNomeEspecie)}` : '');
 
   const overlay = document.getElementById('inat-modal-overlay');
   const titleEl = document.getElementById('inat-modal-title');
@@ -1864,14 +1666,7 @@ async function abrirGaleriaInaturalist(termoOriginal) {
   titleEl.textContent = termoLimpo;
   bodyEl.innerHTML = `<div class="inat-status">Buscando imagens de <strong>${termoLimpo}</strong> no iNaturalist...</div>`;
   countEl.textContent = 'Consultando iNaturalist...';
-  linkEl.href = `https://www.inaturalist.org/observations?project_id=${INAT_PROJECT_SLUG}${queryTaxonWeb}&photos=true`;
-
-  overlay.classList.add('open');
-
-  try {
-    const projectId = await getInatProjectId();
-    const urlProjeto = `https://api.inaturalist.org/v1/observations?project_id=${encodeURIComponent(projectId)}${queryTaxonApi}&photos=true&per_page=18&order_by=votes`;
-    const urlGlobal = `https://api.inaturalist.org/v1/observations?taxon_name=${encodeURIComponent(taxonNomeEspecie)}&photos=true&per_page=12&order_by=votes`;
+  linkEl.href = `https://www.inaturalist.org/observations?project_id=${INAT_PROJECT_SLUG}${queryTaxonWeb}&photos=true`;  overlay.classList.add('open');  try { const projectId = await getInatProjectId(); const urlProjeto = `https://api.inaturalist.org/v1/observations?project_id=${encodeURIComponent(projectId)}${queryTaxonApi}&photos=true&per_page=18&order_by=votes`; const urlGlobal = `https://api.inaturalist.org/v1/observations?taxon_name=${encodeURIComponent(taxonNomeEspecie)}&photos=true&per_page=12&order_by=votes`;
 
     const [resProj, resGlob] = await Promise.all([
       fetch(urlProjeto).then(r => r.json()),
@@ -1915,7 +1710,7 @@ async function abrirGaleriaInaturalist(termoOriginal) {
 
     bodyEl.innerHTML = htmlFinal;
     countEl.textContent = isGrupo
-      ? `${obsProjeto.length} de ${resProj.total_results || obsProjeto.length} registro(s) no projeto`
+      ? `${obsProjeto.length} de${resProj.total_results || obsProjeto.length} registro(s) no projeto`
       : `${obsProjeto.length} no projeto • ${obsForaProjeto.length} outros registros`;
 
     if (obsProjeto.length === 0 && obsForaProjeto.length > 0) {
@@ -1950,48 +1745,9 @@ function filterInatHub(el, taxon) {
 async function loadInatHubStats(projectId) {
   try {
     const [obsRes, sppRes, usrRes] = await Promise.all([
-      fetch(`https://api.inaturalist.org/v1/observations?project_id=${encodeURIComponent(projectId)}&per_page=1`).then(r => r.json()),
-      fetch(`https://api.inaturalist.org/v1/observations/species_counts?project_id=${encodeURIComponent(projectId)}&per_page=1`).then(r => r.json()),
-      fetch(`https://api.inaturalist.org/v1/observations/observers?project_id=${encodeURIComponent(projectId)}&per_page=1`).then(r => r.json())
-    ]);
-    const elObs = document.getElementById('inat-hub-obs');
-    const elSpp = document.getElementById('inat-hub-spp');
-    const elUsr = document.getElementById('inat-hub-usr');
-    if (elObs && obsRes.total_results !== undefined) elObs.textContent = Number(obsRes.total_results).toLocaleString('pt-BR');
-    if (elSpp && sppRes.total_results !== undefined) elSpp.textContent = Number(sppRes.total_results).toLocaleString('pt-BR');
-    if (elUsr && usrRes.total_results !== undefined) elUsr.textContent = Number(usrRes.total_results).toLocaleString('pt-BR');
-  } catch (e) {
-    console.warn('Erro ao carregar estatísticas do projeto iNaturalist:', e);
-  }
-}
-
-async function loadInatHub(reset = true) {
-  const grid = document.getElementById('inat-hub-grid');
-  const statusEl = document.getElementById('inat-hub-status');
-  const moreBtn = document.getElementById('inat-hub-more');
-  if (!grid) return;
-
-  if (reset) {
-    _inatHubPage = 1;
-    grid.innerHTML = '';
-    if (moreBtn) moreBtn.style.display = 'none';
-  }
-
-  const orderBy = document.getElementById('inat-hub-order')?.value || 'observed_on';
-  const queryTxt = (document.getElementById('inat-hub-q')?.value || '').trim();
-  const taxonParam = _inatHubTaxon ? `&taxon_id=${encodeURIComponent(_inatHubTaxon)}` : '';
-  const qParam = queryTxt ? `&q=${encodeURIComponent(queryTxt)}` : '';
-
-  if (statusEl) statusEl.textContent = 'Carregando observações do projeto no iNaturalist…';
-
-  try {
-    const projectId = await getInatProjectId();
-    if (!_inatHubLoadedOnce) {
-      _inatHubLoadedOnce = true;
-      loadInatHubStats(projectId);
-    }
-
-    const url = `https://api.inaturalist.org/v1/observations?project_id=${encodeURIComponent(projectId)}${taxonParam}${qParam}&photos=true&per_page=24&page=${_inatHubPage}&order_by=${encodeURIComponent(orderBy)}`;
+      fetch(`https://api.inaturalist.org/v1/observations?project_id=${encodeURIComponent(projectId)}&per_page=1`).then(r => r.json()), fetch(`https://api.inaturalist.org/v1/observations/species_counts?project_id=${encodeURIComponent(projectId)}&per_page=1`).then(r => r.json()),
+      fetch(`https://api.inaturalist.org/v1/observations/observers?project_id=${encodeURIComponent(projectId)}&per_page=1`).then(r => r.json()) ]); const elObs = document.getElementById('inat-hub-obs'); const elSpp = document.getElementById('inat-hub-spp'); const elUsr = document.getElementById('inat-hub-usr'); if (elObs && obsRes.total_results !== undefined) elObs.textContent = Number(obsRes.total_results).toLocaleString('pt-BR'); if (elSpp && sppRes.total_results !== undefined) elSpp.textContent = Number(sppRes.total_results).toLocaleString('pt-BR'); if (elUsr && usrRes.total_results !== undefined) elUsr.textContent = Number(usrRes.total_results).toLocaleString('pt-BR'); } catch (e) { console.warn('Erro ao carregar estatísticas do projeto iNaturalist:', e); } }  async function loadInatHub(reset = true) { const grid = document.getElementById('inat-hub-grid'); const statusEl = document.getElementById('inat-hub-status'); const moreBtn = document.getElementById('inat-hub-more'); if (!grid) return;  if (reset) { _inatHubPage = 1; grid.innerHTML = ''; if (moreBtn) moreBtn.style.display = 'none'; }  const orderBy = document.getElementById('inat-hub-order')?.value \vert{}\vert{} 'observed_on'; const queryTxt = (document.getElementById('inat-hub-q')?.value \vert{}\vert{} '').trim(); const taxonParam = _inatHubTaxon ? `&taxon_id=${encodeURIComponent(_inatHubTaxon)}` : '';
+  const qParam = queryTxt ? `&q=${encodeURIComponent(queryTxt)}` : '';  if (statusEl) statusEl.textContent = 'Carregando observações do projeto no iNaturalist…';  try { const projectId = await getInatProjectId(); if (!_inatHubLoadedOnce) { _inatHubLoadedOnce = true; loadInatHubStats(projectId); }  const url = `https://api.inaturalist.org/v1/observations?project_id=${encodeURIComponent(projectId)}${taxonParam}${qParam}&photos=true&per_page=24&page=${_inatHubPage}&order_by=${encodeURIComponent(orderBy)}`;
     const res = await fetch(url);
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const json = await res.json();
@@ -2025,8 +1781,7 @@ async function loadInatHub(reset = true) {
           <img src="${imgUrl}" alt="${sciName}" loading="lazy"/>
           <div class="inat-hub-card-body">
             <span class="inat-ql-badge ${qlClass}">${qlLabel}</span>
-            <strong><i>${sciName}</i></strong>
-            ${comName ? `<span class="pop">${comName}</span>` : ''}
+            <strong><i>${sciName}</i></strong>${comName ? `<span class="pop">${comName}</span>` : ''}
             <div class="meta">
               <div>${user}${dateStr ? ' • ' + dateStr : ''}</div>
               ${placeStr ? `<div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${placeStr}</div>` : ''}
@@ -2040,7 +1795,7 @@ async function loadInatHub(reset = true) {
 
     const displayed = grid.children.length;
     if (statusEl) {
-      statusEl.textContent = `Exibindo ${displayed.toLocaleString('pt-BR')} de ${_inatHubTotal.toLocaleString('pt-BR')} observação(ões) com foto no projeto.`;
+      statusEl.textContent = `Exibindo ${displayed.toLocaleString('pt-BR')} de${_inatHubTotal.toLocaleString('pt-BR')} observação(ões) com foto no projeto.`;
     }
 
     if (moreBtn) {
@@ -2170,19 +1925,7 @@ async function loadZoteroRefs(force=false){
   const listEl=document.getElementById('zot-lista');
   if(!listEl)return;
 
-  const cacheKey = `${_currentZoteroCol}_${style}`;
-
-  if (_zoteroCache[cacheKey] && !force) {
-    _zoteroItems = _zoteroCache[cacheKey];
-    _zoteroStyleLoaded = style;
-    _zoteroColLoaded = _currentZoteroCol;
-    populateZoteroFacets();
-    renderZoteroRefs();
-    return;
-  }
-
-  const colNome = ZOTERO_COLLECTIONS[_currentZoteroCol]?.nome || _currentZoteroCol;
-  if(statusEl)statusEl.textContent=`Carregando "${colNome}" direto do Zotero…`;
+  const cacheKey = `${_currentZoteroCol}_${style}`;  if (_zoteroCache[cacheKey] && !force) { _zoteroItems = _zoteroCache[cacheKey]; _zoteroStyleLoaded = style; _zoteroColLoaded = _currentZoteroCol; populateZoteroFacets(); renderZoteroRefs(); return; }  const colNome = ZOTERO_COLLECTIONS[_currentZoteroCol]?.nome \vert{}\vert{} _currentZoteroCol; if(statusEl)statusEl.textContent=`Carregando "${colNome}" direto do Zotero…`;
   listEl.innerHTML='';
 
   try{
@@ -2190,10 +1933,7 @@ async function loadZoteroRefs(force=false){
     let start=0;
     const limit=100;
     let total=Infinity;
-    const baseUrl = `https://api.zotero.org/groups/${ZOTERO_GROUP_ID}/collections/${_currentZoteroCol}`;
-
-    while(start<total){
-      const url=`${baseUrl}/items/top?include=bib,data&style=${encodeURIComponent(style)}&limit=${limit}&start=${start}&_=${Date.now()}`;
+    const baseUrl = `https://api.zotero.org/groups/${ZOTERO_GROUP_ID}/collections/${_currentZoteroCol}`;  while(start<total){ const url=`${baseUrl}/items/top?include=bib,data&style=${encodeURIComponent(style)}&limit=${limit}&start=${start}&_=${Date.now()}`;
       const res=await fetch(url, { cache: 'no-store' });
       if(!res.ok)throw new Error('HTTP '+res.status);
       const totHeader=res.headers.get('Total-Results');
@@ -2216,7 +1956,7 @@ async function loadZoteroRefs(force=false){
         const revista=d.publicationTitle||d.bookTitle||d.proceedingsTitle||d.institution||d.university||'';
         const tags=Array.isArray(d.tags)?d.tags.map(t=>String(t.tag||'').trim()).filter(Boolean):[];
         const itemType=d.itemType||'';
-        const fallbackBib=`<strong>${autorResumo||titulo}</strong>${year?` (${year})`:''}. ${autorResumo?`${titulo}. `:''}${revista?`<em>${revista}</em>.`:''}`;
+        const fallbackBib=`<strong>${autorResumo\vert{}\vert{}titulo}</strong>${year?` (${year})`:''}. ${autorResumo?`${titulo}. `:''}${revista?`<em>${revista}</em>.`:''}`;
         return {
           bib: (it.bib && it.bib.trim()) ? it.bib : fallbackBib,
           authorSummary: autorResumo,
@@ -2266,79 +2006,10 @@ function populateZoteroFacets(){
     });
     const sortedTypes=[...typeMap.entries()].sort((a,b)=>a[1].localeCompare(b[1],'pt'));
     typeSel.innerHTML='<option value="">Todos os tipos de item</option>'+
-      sortedTypes.map(([k,lbl])=>`<option value="${k.replace(/"/g,'&quot;')}">${lbl}</option>`).join('');
-    if(typeMap.has(currentType))typeSel.value=currentType;
-  }
-}
-
-function resetZoteroFilters(shouldRender = true){
-  const s=document.getElementById('zot-search');
-  const t=document.getElementById('zot-tag');
-  const tp=document.getElementById('zot-type');
-  const so=document.getElementById('zot-sort');
-  const yf=document.getElementById('zot-year-from');
-  const yt=document.getElementById('zot-year-to');
-  const doi=document.getElementById('zot-only-doi');
-  if(s)s.value='';
-  if(t)t.value='';
-  if(tp)tp.value='';
-  if(so)so.value='year-desc';
-  if(yf)yf.value='';
-  if(yt)yt.value='';
-  if(doi)doi.checked=false;
-  if(shouldRender) renderZoteroRefs();
-}
-
-function renderZoteroRefs(){
-  const q=(document.getElementById('zot-search')?.value||'').toLowerCase().trim();
-  const tagSel=(document.getElementById('zot-tag')?.value||'').trim();
-  const typeSel=(document.getElementById('zot-type')?.value||'').trim();
-  const sortMode=document.getElementById('zot-sort')?.value||'year-desc';
-  const yearFromRaw=document.getElementById('zot-year-from')?.value;
-  const yearToRaw=document.getElementById('zot-year-to')?.value;
-  const onlyDoi=Boolean(document.getElementById('zot-only-doi')?.checked);
-  const yearFrom=yearFromRaw?parseInt(yearFromRaw,10):null;
-  const yearTo=yearToRaw?parseInt(yearToRaw,10):null;
-
-  const statusEl=document.getElementById('zot-status');
-  const listEl=document.getElementById('zot-lista');
-  if(!listEl)return;
-
-  const filtered=_zoteroItems.filter(it=>{
-    if(tagSel && !it.tags.includes(tagSel))return false;
-    if(typeSel && it.itemType!==typeSel)return false;
-    if(onlyDoi && !it.doi)return false;
-    if(yearFrom!==null && (!it.year || it.year < yearFrom))return false;
-    if(yearTo!==null && (!it.year || it.year > yearTo))return false;
-    if(!q)return true;
-    const plainBib=it.bib.replace(/<[^>]+>/g,' ').toLowerCase();
-    const tagsText=it.tags.join(' ').toLowerCase();
-    return plainBib.includes(q)||
-      it.title.toLowerCase().includes(q)||
-      it.authorSummary.toLowerCase().includes(q)||
-      it.publication.toLowerCase().includes(q)||
-      it.date.toLowerCase().includes(q)||
-      tagsText.includes(q);
-  });
-
-  filtered.sort((a,b)=>{
-    if(sortMode==='year-desc')return (b.year||0)-(a.year||0)||a.title.localeCompare(b.title,'pt');
-    if(sortMode==='year-asc')return (a.year||9999)-(b.year||9999)||a.title.localeCompare(b.title,'pt');
-    if(sortMode==='title-asc')return a.title.localeCompare(b.title,'pt');
-    if(sortMode==='author-asc')return (a.authorSummary||a.title).localeCompare(b.authorSummary||b.title,'pt');
-    return 0;
-  });
-
-  const colNome = ZOTERO_COLLECTIONS[_currentZoteroCol]?.nome || 'Banco de dados';
-  if (statusEl) {
-    statusEl.innerHTML = `${filtered.length} de ${_zoteroItems.length} item(ns) exibido(s) em <strong>${colNome}</strong>. Tem um trabalho que não está aqui? <a href="mailto:ngi.alcatrazes@icmbio.gov.br?subject=Sugest%C3%A3o%20de%20trabalho%20-%20NGI%20Alcatrazes" style="color:var(--green);font-weight:600;text-decoration:none">Nos envie por e-mail!</a>`;
+      sortedTypes.map(([k,lbl])=>`<option value="${k.replace(/"/g,'&quot;')}">${lbl}</option>`).join(''); if(typeMap.has(currentType))typeSel.value=currentType; } }  function resetZoteroFilters(shouldRender = true){ const s=document.getElementById('zot-search'); const t=document.getElementById('zot-tag'); const tp=document.getElementById('zot-type'); const so=document.getElementById('zot-sort'); const yf=document.getElementById('zot-year-from'); const yt=document.getElementById('zot-year-to'); const doi=document.getElementById('zot-only-doi'); if(s)s.value=''; if(t)t.value=''; if(tp)tp.value=''; if(so)so.value='year-desc'; if(yf)yf.value=''; if(yt)yt.value=''; if(doi)doi.checked=false; if(shouldRender) renderZoteroRefs(); }  function renderZoteroRefs(){ const q=(document.getElementById('zot-search')?.value\vert{}\vert{}'').toLowerCase().trim(); const tagSel=(document.getElementById('zot-tag')?.value\vert{}\vert{}'').trim(); const typeSel=(document.getElementById('zot-type')?.value\vert{}\vert{}'').trim(); const sortMode=document.getElementById('zot-sort')?.value\vert{}\vert{}'year-desc'; const yearFromRaw=document.getElementById('zot-year-from')?.value; const yearToRaw=document.getElementById('zot-year-to')?.value; const onlyDoi=Boolean(document.getElementById('zot-only-doi')?.checked); const yearFrom=yearFromRaw?parseInt(yearFromRaw,10):null; const yearTo=yearToRaw?parseInt(yearToRaw,10):null;  const statusEl=document.getElementById('zot-status'); const listEl=document.getElementById('zot-lista'); if(!listEl)return;  const filtered=_zoteroItems.filter(it=>{ if(tagSel && !it.tags.includes(tagSel))return false; if(typeSel && it.itemType!==typeSel)return false; if(onlyDoi && !it.doi)return false; if(yearFrom!==null && (!it.year \vert{}\vert{} it.year < yearFrom))return false; if(yearTo!==null && (!it.year \vert{}\vert{} it.year > yearTo))return false; if(!q)return true; const plainBib=it.bib.replace(/<[^>]+>/g,' ').toLowerCase(); const tagsText=it.tags.join(' ').toLowerCase(); return plainBib.includes(q)\vert{}\vert{} it.title.toLowerCase().includes(q)\vert{}\vert{} it.authorSummary.toLowerCase().includes(q)\vert{}\vert{} it.publication.toLowerCase().includes(q)\vert{}\vert{} it.date.toLowerCase().includes(q)\vert{}\vert{} tagsText.includes(q); });  filtered.sort((a,b)=>{ if(sortMode==='year-desc')return (b.year\vert{}\vert{}0)-(a.year\vert{}\vert{}0)\vert{}\vert{}a.title.localeCompare(b.title,'pt'); if(sortMode==='year-asc')return (a.year\vert{}\vert{}9999)-(b.year\vert{}\vert{}9999)\vert{}\vert{}a.title.localeCompare(b.title,'pt'); if(sortMode==='title-asc')return a.title.localeCompare(b.title,'pt'); if(sortMode==='author-asc')return (a.authorSummary\vert{}\vert{}a.title).localeCompare(b.authorSummary\vert{}\vert{}b.title,'pt'); return 0; });  const colNome = ZOTERO_COLLECTIONS[_currentZoteroCol]?.nome \vert{}\vert{} 'Banco de dados'; if (statusEl) { statusEl.innerHTML = `${filtered.length} de ${_zoteroItems.length} item(ns) exibido(s) em <strong>${colNome}</strong>. Tem um trabalho que não está aqui? <a href="mailto:ngi.alcatrazes@icmbio.gov.br?subject=Sugest%C3%A3o%20de%20trabalho%20-%20NGI%20Alcatrazes" style="color:var(--green);font-weight:600;text-decoration:none">Nos envie por e-mail!</a>`;
   }
   if(!filtered.length){
-    listEl.innerHTML='<div style="font-size:.8rem;color:var(--text3);padding:12px 0">Nenhum item encontrado com os filtros selecionados.</div>';
-    return;
-  }
-
-  listEl.innerHTML=filtered.map(it=>`
+    listEl.innerHTML=filtered.map(it=>`
     <div style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:10px 14px;font-size:.8rem;line-height:1.5;color:var(--text)">
       ${it.bib}
       <div style="margin-top:6px;display:flex;flex-wrap:wrap;align-items:center;gap:6px">

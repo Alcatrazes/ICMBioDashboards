@@ -91,8 +91,35 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:0 24px
 .tm-n{font-family:'Playfair Display',serif;font-weight:700;color:#fff;line-height:1;text-shadow:0 1px 4px rgba(0,0,0,.6)}
 .tm-l{color:rgba(255,255,255,.88);font-weight:500;letter-spacing:.03em;text-shadow:0 1px 3px rgba(0,0,0,.6);margin-top:1px}
 .tm-stripe{position:absolute;top:0;left:0;right:0;height:3px}
-.tm-photo-btn{position:absolute;top:8px;right:8px;z-index:5;background:rgba(15,23,42,.62);backdrop-filter:blur(4px);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:3px 8px;font-size:.63rem;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:4px;transition:all .15s}
-.tm-photo-btn:hover{background:var(--green);border-color:#fff;transform:scale(1.05)}
+.tm-photo-btn{
+  position:absolute;
+  top:8px;
+  right:8px;
+  z-index:5;
+  background:rgba(255,255,255,0.22);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  color:rgba(255,255,255,0.92);
+  border:1px solid rgba(255,255,255,0.35);
+  border-radius:6px;
+  padding:3px 8px;
+  font-family:'DM Sans',sans-serif;
+  font-size:.61rem;
+  font-weight:500;
+  letter-spacing:.04em;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  opacity:0.78;
+  transition:all .18s ease;
+}
+.tm-photo-btn:hover{
+  background:rgba(255,255,255,0.38);
+  border-color:rgba(255,255,255,0.75);
+  color:#fff;
+  opacity:1;
+}
 /* STATS */
 .ov-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
 .stat-c{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 16px;box-shadow:var(--sh);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);}
@@ -313,15 +340,6 @@ textarea.fi{resize:vertical;min-height:72px}
 .inat-ext-btn:hover { background: var(--green2); }
 #lt-body tr { cursor: pointer; transition: background-color .15s ease; }
 #lt-body tr:hover { background-color: rgba(46, 125, 94, .08) !important; }
-#lt-body tr td em::after {
-  content: " 📷";
-  font-style: normal;
-  font-size: .72rem;
-  opacity: .45;
-  margin-left: 3px;
-  transition: opacity .15s ease;
-}
-#lt-body tr:hover td em::after { opacity: 1; }
 td em, .gr-name, .tm-l { cursor: pointer; }
 td em:hover, .gr-name:hover { color: var(--green); text-decoration: underline; }
 .inat-table-hint {
@@ -332,6 +350,144 @@ td em:hover, .gr-name:hover { color: var(--green); text-decoration: underline; }
   border-radius: 12px;
   font-weight: 500;
 }
+/* ABA ESPELHO INATURALIST */
+.inat-hub-wrap { max-width: 1120px; margin: 0 auto; }
+.inat-hub-header {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px 24px;
+  box-shadow: var(--sh);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  margin-bottom: 14px;
+}
+.inat-hub-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.inat-hub-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.45rem;
+  color: var(--green);
+  margin-bottom: 6px;
+}
+.inat-hub-desc {
+  font-size: .83rem;
+  color: var(--text2);
+  line-height: 1.65;
+  max-width: 760px;
+}
+.inat-hub-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.inat-kpi-box {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+.inat-kpi-box .num {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.1;
+}
+.inat-kpi-box .lbl {
+  font-size: .62rem;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--text3);
+  margin-top: 3px;
+}
+.inat-hub-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  box-shadow: var(--sh);
+  margin-bottom: 14px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.inat-hub-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+.inat-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+  gap: 14px;
+}
+.inat-hub-card {
+  background: rgba(255,255,255,0.92);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--sh);
+  transition: transform .16s ease, box-shadow .16s ease;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+}
+.inat-hub-card:hover { transform: translateY(-3px); box-shadow: var(--sh2); }
+.inat-hub-card img {
+  width: 100%;
+  height: 185px;
+  object-fit: cover;
+  display: block;
+  background: var(--bg3);
+}
+.inat-hub-card-body {
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+}
+.inat-hub-card-body strong {
+  font-size: .8rem;
+  color: var(--text);
+  line-height: 1.3;
+}
+.inat-hub-card-body .pop {
+  font-size: .71rem;
+  color: var(--green);
+  font-weight: 500;
+}
+.inat-hub-card-body .meta {
+  font-size: .65rem;
+  color: var(--text3);
+  margin-top: auto;
+  padding-top: 6px;
+}
+.inat-ql-badge {
+  display: inline-block;
+  font-size: .58rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  padding: 2px 6px;
+  border-radius: 4px;
+  width: fit-content;
+  margin-bottom: 2px;
+}
+.inat-ql-research { background: rgba(46,125,94,.12); color: var(--green); }
+.inat-ql-needs_id { background: rgba(201,122,21,.12); color: var(--fauna); }
+.inat-ql-casual { background: rgba(71,85,105,.12); color: var(--text2); }
+
 /* CARD COLABORE - INATURALIST */
 .colab-inat-card {
   background: var(--card);
@@ -340,7 +496,7 @@ td em:hover, .gr-name:hover { color: var(--green); text-decoration: underline; }
   padding: 22px 24px;
   box-shadow: var(--sh);
   backdrop-filter: blur(8px);
-  -webkit-backdrop-filter:blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -435,6 +591,7 @@ td em:hover, .gr-name:hover { color: var(--green); text-decoration: underline; }
   <div class="nav-tabs">
     <button class="nav-tab active" onclick="goPage('overview')">Visão Geral</button>
     <button class="nav-tab" onclick="goPage('lista')">Lista de Espécies</button>
+    <button class="nav-tab" onclick="goPage('inaturalist')">iNaturalist</button>
     <button class="nav-tab" onclick="goPage('referencias')">Lista de Trabalhos</button>
     <button class="nav-tab" onclick="goPage('sobre')">Sobre</button>
   </div>
@@ -500,7 +657,7 @@ td em:hover, .gr-name:hover { color: var(--green); text-decoration: underline; }
     <button class="btn-clr2" onclick="resetAll()">↺ Limpar tudo</button>
   </div>
   <div class="tm-sect">
-    <div class="sect-lbl">Espécies por Subgrupo — clique para filtrar ou em "📷 Fotos" para ver registros no iNaturalist</div>
+    <div class="sect-lbl">Espécies por Subgrupo — clique para filtrar ou em "Fotos" para ver registros no iNaturalist</div>
     <div id="tm-grid" style="height:370px"></div>
   </div>
   <div class="ov-stats">
@@ -585,6 +742,77 @@ td em:hover, .gr-name:hover { color: var(--green); text-decoration: underline; }
       </div>
 
       <div id="lista-atualizacoes-box" style="margin-top:12px;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 16px;box-shadow:var(--sh);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:none"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ABA ESPELHO INATURALIST -->
+<div id="page-inaturalist" class="page">
+  <div class="inat-hub-wrap">
+    <div class="inat-hub-header">
+      <div class="inat-hub-top">
+        <div>
+          <span class="colab-inat-badge" style="margin-bottom:8px">Ciência Cidadã & Monitoramento Participativo</span>
+          <h1 class="inat-hub-title">iNaturalist — Projeto Arquipélago de Alcatrazes</h1>
+          <p class="inat-hub-desc">
+            O <strong>iNaturalist</strong> é uma rede social global e plataforma aberta de ciência cidadã (iniciativa conjunta da California Academy of Sciences e da National Geographic Society) que conecta naturalistas, pesquisadores, mergulhadores, visitantes e gestores ambientais. Ao fotografar um organismo e compartilhar o registro com data e coordenadas geográficas, a comunidade ajuda a identificar a espécie e gera dados abertos de ocorrência que apoiam a pesquisa e a conservação da biodiversidade na <strong>REVIS Alcatrazes</strong> e na <strong>ESEC Tupinambás</strong>.
+          </p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;min-width:210px">
+          <a href="https://www.inaturalist.org/projects/arquipelago-de-alcatrazes" target="_blank" rel="noopener" class="btn-inat-primary" style="justify-content:center">
+            Abrir projeto oficial ↗
+          </a>
+          <a href="https://www.inaturalist.org/observations/new?project_id=arquipelago-de-alcatrazes" target="_blank" rel="noopener" class="btn-inat-secondary" style="text-align:center">
+            + Enviar observação
+          </a>
+        </div>
+      </div>
+
+      <div class="inat-hub-kpis">
+        <div class="inat-kpi-box">
+          <div class="num" id="inat-hub-obs">—</div>
+          <div class="lbl">Observações no projeto</div>
+        </div>
+        <div class="inat-kpi-box">
+          <div class="num" id="inat-hub-spp" style="color:var(--green)">—</div>
+          <div class="lbl">Espécies identificadas</div>
+        </div>
+        <div class="inat-kpi-box">
+          <div class="num" id="inat-hub-usr" style="color:var(--fauna)">—</div>
+          <div class="lbl">Observadores participantes</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="inat-hub-toolbar">
+      <div class="inat-hub-pills" id="inat-hub-pills">
+        <div class="thr-pill on" data-taxon="" onclick="filterInatHub(this,'')">Todas</div>
+        <div class="thr-pill" data-taxon="Aves" onclick="filterInatHub(this,'Aves')">Aves</div>
+        <div class="thr-pill" data-taxon="Actinopterygii,Elasmobranchii" onclick="filterInatHub(this,'Actinopterygii,Elasmobranchii')">Peixes</div>
+        <div class="thr-pill" data-taxon="Reptilia,Amphibia" onclick="filterInatHub(this,'Reptilia,Amphibia')">Répteis e Anfíbios</div>
+        <div class="thr-pill" data-taxon="Cetacea,Pinnipedia" onclick="filterInatHub(this,'Cetacea,Pinnipedia')">Mamíferos marinhos</div>
+        <div class="thr-pill" data-taxon="Cnidaria,Echinodermata,Mollusca,Porifera,Decapoda,Annelida,Ascidiacea,Bryozoa" onclick="filterInatHub(this,'Cnidaria,Echinodermata,Mollusca,Porifera,Decapoda,Annelida,Ascidiacea,Bryozoa')">Invertebrados marinhos</div>
+        <div class="thr-pill" data-taxon="Insecta,Arachnida,Myriapoda,Gastropoda" onclick="filterInatHub(this,'Insecta,Arachnida,Myriapoda,Gastropoda')">Invertebrados terrestres</div>
+        <div class="thr-pill" data-taxon="Plantae" onclick="filterInatHub(this,'Plantae')">Flora</div>
+        <div class="thr-pill" data-taxon="Fungi" onclick="filterInatHub(this,'Fungi')">Fungos</div>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center">
+        <select class="fi" id="inat-hub-order" onchange="loadInatHub(true)" style="width:auto;padding:5px 9px;font-size:.73rem;background:var(--bg3)">
+          <option value="observed_on">Mais recentes</option>
+          <option value="votes">Mais votadas</option>
+          <option value="created_at">Últimas enviadas</option>
+        </select>
+        <div class="s-wrap">
+          <input type="text" id="inat-hub-q" placeholder="filtrar espécie…" onkeydown="if(event.key==='Enter')loadInatHub(true)"/>
+        </div>
+        <button class="btn-clr2" type="button" onclick="loadInatHub(true)">Buscar</button>
+      </div>
+    </div>
+
+    <div id="inat-hub-status" style="font-size:.74rem;color:var(--text3);margin-bottom:10px"></div>
+    <div id="inat-hub-grid" class="inat-hub-grid"></div>
+    <div style="display:flex;justify-content:center;margin-top:16px">
+      <button id="inat-hub-more" class="btn-dl" style="display:none;padding:8px 18px;font-size:.76rem" onclick="loadInatHub(false)">Carregar mais observações</button>
     </div>
   </div>
 </div>
@@ -1116,7 +1344,7 @@ function buildTreemap(){
     return`<div class="tm-cell${sel}" style="left:${cx}px;top:${cy}px;width:${cw}px;height:${ch}px;border-radius:${rx}px;background:${bg}" onclick="clickTM('${safeName}')" title="${name}: ${cnt} (clique para filtrar)">
       ${imgSrc?`<div class="tm-svg-wrap"><img src="${imgSrc}" class="tm-img" alt="${name}" loading="lazy" onerror="this.parentElement.remove()"/></div>`:''}
       <div class="tm-stripe" style="background:${sc}"></div>
-      ${ch>55&&cw>85?`<button type="button" class="tm-photo-btn" onclick="event.stopPropagation();abrirGaleriaInaturalist('${safeName}')">📷 Fotos</button>`:''}
+      ${ch>55&&cw>85?`<button type="button" class="tm-photo-btn" onclick="event.stopPropagation();abrirGaleriaInaturalist('${safeName}')"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>Fotos</button>`:''}
       <div class="tm-ovl">
         ${ch>44?`<div class="tm-n" style="font-size:${nSize}px">${cnt.toLocaleString('pt-BR')}</div>`:''}
         ${ch>32&&cw>60?`<div class="tm-l" style="font-size:${lSize}px" onclick="event.stopPropagation();abrirGaleriaInaturalist('${safeName}')">${name}</div>`:''}
@@ -1496,6 +1724,24 @@ document.addEventListener('click',e=>{
    INTEGRAÇÃO GALERIA INATURALIST - PROJETO: arquipelago-de-alcatrazes
    ========================================================================== */
 const INAT_PROJECT_SLUG = 'arquipelago-de-alcatrazes';
+let _inatProjectIdCache = null;
+
+async function getInatProjectId() {
+  if (_inatProjectIdCache) return _inatProjectIdCache;
+  try {
+    const res = await fetch(`https://api.inaturalist.org/v1/projects/${INAT_PROJECT_SLUG}`);
+    if (res.ok) {
+      const json = await res.json();
+      if (json.results && json.results[0] && json.results[0].id) {
+        _inatProjectIdCache = json.results[0].id;
+        return _inatProjectIdCache;
+      }
+    }
+  } catch (e) {
+    console.warn('Falha ao resolver ID do projeto iNaturalist:', e);
+  }
+  return INAT_PROJECT_SLUG;
+}
 
 const MAPA_GRUPOS_INAT = {
   'fauna': { taxon: 'Animalia' },
@@ -1511,7 +1757,7 @@ const MAPA_GRUPOS_INAT = {
   'répteis marinhos': { taxon: 'Testudines' },
   'mamíferos marinhos': { taxon: 'Cetacea,Pinnipedia' },
   'algas': { taxon: 'Chromista,Rhodophyta,Chlorophyta' },
-  'invertebrados': { withoutTaxon: 'Vertebrata' },
+  'invertebrados': { taxon: 'Arthropoda,Mollusca,Cnidaria,Echinodermata,Porifera,Annelida' },
   'invertebrados marinhos': {
     taxon: 'Cnidaria,Echinodermata,Mollusca,Porifera,Decapoda,Annelida,Ascidiacea,Bryozoa'
   },
@@ -1544,7 +1790,7 @@ function renderInatCards(lista, termoFallback) {
         <div class="inat-meta">
           <strong><i>${nomeCientifico}</i></strong>
           ${nomeComum ? `<span>${nomeComum}</span>` : ''}
-          <span>📷 ${autor}${dataObs ? ' • ' + dataObs : ''}${local}</span>
+          <span>${autor}${dataObs ? ' • ' + dataObs : ''}${local}</span>
         </div>
       </a>
     `;
@@ -1558,10 +1804,11 @@ async function abrirGaleriaInaturalist(termoOriginal) {
   const grupoConfig = MAPA_GRUPOS_INAT[termoLower];
   const isGrupo = Boolean(grupoConfig);
 
-  const taxonBusca = isGrupo ? (grupoConfig.taxon || '') : termoLimpo;
-  const nomeTaxon = isGrupo ? taxonBusca : taxonBusca.trim().split(/\s+/).slice(0, 2).join(' ');
-  const queryTaxonParam = nomeTaxon ? `&taxon_name=${encodeURIComponent(nomeTaxon)}` : '';
-  const queryWithoutParam = (isGrupo && grupoConfig.withoutTaxon) ? `&without_taxon_name=${encodeURIComponent(grupoConfig.withoutTaxon)}` : '';
+  const taxonBusca = isGrupo
+    ? (grupoConfig.taxon || '')
+    : termoLimpo.replace(/\b(sp\.|spp\.|cf\.|aff\.|var\.|subsp\.).*/i, '').trim().split(/\s+/).slice(0, 2).join(' ');
+
+  const queryTaxonParam = taxonBusca ? `&taxon_name=${encodeURIComponent(taxonBusca)}` : '';
 
   const overlay = document.getElementById('inat-modal-overlay');
   const titleEl = document.getElementById('inat-modal-title');
@@ -1572,24 +1819,25 @@ async function abrirGaleriaInaturalist(termoOriginal) {
   if (!overlay) return;
 
   titleEl.textContent = termoLimpo;
-  bodyEl.innerHTML = `<div class="inat-status">⏳ Buscando imagens de <strong>${termoLimpo}</strong> no iNaturalist...</div>`;
-  countEl.textContent = 'Consultando API do iNaturalist...';
-  linkEl.href = `https://www.inaturalist.org/observations?project_id=${INAT_PROJECT_SLUG}${queryTaxonParam}${queryWithoutParam}&photos=true`;
+  bodyEl.innerHTML = `<div class="inat-status">Buscando imagens de <strong>${termoLimpo}</strong> no iNaturalist...</div>`;
+  countEl.textContent = 'Consultando iNaturalist...';
+  linkEl.href = `https://www.inaturalist.org/observations?project_id=${INAT_PROJECT_SLUG}${queryTaxonParam}&photos=true`;
 
   overlay.classList.add('open');
 
   try {
-    const urlProjeto = `https://api.inaturalist.org/v1/observations?project_id=${INAT_PROJECT_SLUG}${queryTaxonParam}${queryWithoutParam}&photos=true&per_page=18&order_by=votes`;
-    const urlGlobal = `https://api.inaturalist.org/v1/observations?taxon_name=${encodeURIComponent(nomeTaxon)}&photos=true&per_page=12&order_by=votes`;
+    const projectId = await getInatProjectId();
+    const urlProjeto = `https://api.inaturalist.org/v1/observations?project_id=${encodeURIComponent(projectId)}${queryTaxonParam}&photos=true&per_page=18&order_by=votes`;
+    const urlGlobal = `https://api.inaturalist.org/v1/observations?taxon_name=${encodeURIComponent(taxonBusca)}&photos=true&per_page=12&order_by=votes`;
 
     const [resProj, resGlob] = await Promise.all([
       fetch(urlProjeto).then(r => r.json()),
       isGrupo ? Promise.resolve({ results: [] }) : fetch(urlGlobal).then(r => r.json())
     ]);
 
-    const obsProjeto = resProj.results || [];
+    const obsProjeto = (resProj.results || []).filter(o => o.photos && o.photos.length > 0);
     const idsProjeto = new Set(obsProjeto.map(o => o.id));
-    const obsForaProjeto = (resGlob.results || []).filter(o => !idsProjeto.has(o.id));
+    const obsForaProjeto = (resGlob.results || []).filter(o => !idsProjeto.has(o.id) && o.photos && o.photos.length > 0);
 
     if (obsProjeto.length === 0 && obsForaProjeto.length === 0) {
       bodyEl.innerHTML = `
@@ -1603,7 +1851,7 @@ async function abrirGaleriaInaturalist(termoOriginal) {
 
     let htmlFinal = `
       <div class="inat-sec-title">
-        <span>📍 No Projeto Arquipélago de Alcatrazes</span>
+        <span>No Projeto Arquipélago de Alcatrazes</span>
         <span style="font-weight:500;font-size:.66rem">${resProj.total_results || obsProjeto.length} registro(s)</span>
       </div>`;
 
@@ -1616,7 +1864,7 @@ async function abrirGaleriaInaturalist(termoOriginal) {
     if (!isGrupo && obsForaProjeto.length > 0) {
       htmlFinal += `
         <div class="inat-sec-title ext">
-          <span>🌎 Outros registros da espécie no iNaturalist (fora do projeto ou coordenadas ocultas)</span>
+          <span>Outros registros da espécie no iNaturalist (fora do projeto ou coordenadas ocultas)</span>
           <span style="font-weight:500;font-size:.66rem">${obsForaProjeto.length} exibido(s)</span>
         </div>
         <div class="inat-grid">${renderInatCards(obsForaProjeto, termoLimpo)}</div>`;
@@ -1628,7 +1876,7 @@ async function abrirGaleriaInaturalist(termoOriginal) {
       : `${obsProjeto.length} no projeto • ${obsForaProjeto.length} outros registros`;
 
     if (obsProjeto.length === 0 && obsForaProjeto.length > 0) {
-      linkEl.href = `https://www.inaturalist.org/observations?taxon_name=${encodeURIComponent(nomeTaxon)}&photos=true`;
+      linkEl.href = `https://www.inaturalist.org/observations?taxon_name=${encodeURIComponent(taxonBusca)}&photos=true`;
       linkEl.textContent = 'Ver espécie no iNaturalist ↗';
     } else {
       linkEl.textContent = 'Abrir projeto no iNaturalist ↗';
@@ -1636,8 +1884,129 @@ async function abrirGaleriaInaturalist(termoOriginal) {
 
   } catch (err) {
     console.error('Erro ao buscar no iNaturalist:', err);
-    bodyEl.innerHTML = `<div class="inat-status">⚠️ Não foi possível conectar ao iNaturalist no momento. Tente abrir pelo botão abaixo.</div>`;
+    bodyEl.innerHTML = `<div class="inat-status">Não foi possível conectar ao iNaturalist no momento. Tente abrir pelo botão abaixo.</div>`;
     countEl.textContent = 'Erro de conexão';
+  }
+}
+
+/* ==========================================================================
+   ABA DEDICADA ESPELHO INATURALIST (PROJETO ARQUIPÉLAGO DE ALCATRAZES)
+   ========================================================================== */
+let _inatHubPage = 1;
+let _inatHubTaxon = '';
+let _inatHubLoadedOnce = false;
+let _inatHubTotal = 0;
+
+function filterInatHub(el, taxon) {
+  document.querySelectorAll('#inat-hub-pills .thr-pill').forEach(p => p.classList.remove('on'));
+  el.classList.add('on');
+  _inatHubTaxon = taxon;
+  loadInatHub(true);
+}
+
+async function loadInatHubStats(projectId) {
+  try {
+    const [obsRes, sppRes, usrRes] = await Promise.all([
+      fetch(`https://api.inaturalist.org/v1/observations?project_id=${encodeURIComponent(projectId)}&per_page=1`).then(r => r.json()),
+      fetch(`https://api.inaturalist.org/v1/observations/species_counts?project_id=${encodeURIComponent(projectId)}&per_page=1`).then(r => r.json()),
+      fetch(`https://api.inaturalist.org/v1/observations/observers?project_id=${encodeURIComponent(projectId)}&per_page=1`).then(r => r.json())
+    ]);
+    const elObs = document.getElementById('inat-hub-obs');
+    const elSpp = document.getElementById('inat-hub-spp');
+    const elUsr = document.getElementById('inat-hub-usr');
+    if (elObs && obsRes.total_results !== undefined) elObs.textContent = Number(obsRes.total_results).toLocaleString('pt-BR');
+    if (elSpp && sppRes.total_results !== undefined) elSpp.textContent = Number(sppRes.total_results).toLocaleString('pt-BR');
+    if (elUsr && usrRes.total_results !== undefined) elUsr.textContent = Number(usrRes.total_results).toLocaleString('pt-BR');
+  } catch (e) {
+    console.warn('Erro ao carregar estatísticas do projeto iNaturalist:', e);
+  }
+}
+
+async function loadInatHub(reset = true) {
+  const grid = document.getElementById('inat-hub-grid');
+  const statusEl = document.getElementById('inat-hub-status');
+  const moreBtn = document.getElementById('inat-hub-more');
+  if (!grid) return;
+
+  if (reset) {
+    _inatHubPage = 1;
+    grid.innerHTML = '';
+    if (moreBtn) moreBtn.style.display = 'none';
+  }
+
+  const orderBy = document.getElementById('inat-hub-order')?.value || 'observed_on';
+  const queryTxt = (document.getElementById('inat-hub-q')?.value || '').trim();
+  const taxonParam = _inatHubTaxon ? `&taxon_name=${encodeURIComponent(_inatHubTaxon)}` : '';
+  const qParam = queryTxt ? `&q=${encodeURIComponent(queryTxt)}` : '';
+
+  if (statusEl) statusEl.textContent = 'Carregando observações do projeto no iNaturalist…';
+
+  try {
+    const projectId = await getInatProjectId();
+    if (!_inatHubLoadedOnce) {
+      _inatHubLoadedOnce = true;
+      loadInatHubStats(projectId);
+    }
+
+    const url = `https://api.inaturalist.org/v1/observations?project_id=${encodeURIComponent(projectId)}${taxonParam}${qParam}&photos=true&per_page=24&page=${_inatHubPage}&order_by=${encodeURIComponent(orderBy)}`;
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const json = await res.json();
+
+    _inatHubTotal = json.total_results || 0;
+    const results = (json.results || []).filter(o => o.photos && o.photos.length > 0);
+
+    if (reset && results.length === 0) {
+      grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:30px;color:var(--text3);font-size:.84rem">Nenhuma observação com foto encontrada para este filtro.</div>';
+      if (statusEl) statusEl.textContent = '0 observações encontradas.';
+      return;
+    }
+
+    const qlMap = {
+      research: ['Grau de pesquisa', 'inat-ql-research'],
+      needs_id: ['Precisa de ID', 'inat-ql-needs_id'],
+      casual: ['Casual', 'inat-ql-casual']
+    };
+
+    const cardsHtml = results.map(obs => {
+      const imgUrl = obs.photos[0].url.replace('square', 'medium');
+      const sciName = obs.taxon ? obs.taxon.name : 'Organismo não identificado';
+      const comName = (obs.taxon && obs.taxon.preferred_common_name) ? obs.taxon.preferred_common_name : '';
+      const user = obs.user ? (obs.user.name || obs.user.login) : 'Observador';
+      const dateStr = obs.observed_on || '';
+      const placeStr = obs.place_guess || '';
+      const [qlLabel, qlClass] = qlMap[obs.quality_grade] || ['Observação', 'inat-ql-casual'];
+
+      return `
+        <a href="${obs.uri}" target="_blank" rel="noopener" class="inat-hub-card" title="Abrir observação no iNaturalist">
+          <img src="${imgUrl}" alt="${sciName}" loading="lazy"/>
+          <div class="inat-hub-card-body">
+            <span class="inat-ql-badge ${qlClass}">${qlLabel}</span>
+            <strong><i>${sciName}</i></strong>
+            ${comName ? `<span class="pop">${comName}</span>` : ''}
+            <div class="meta">
+              <div>${user}${dateStr ? ' • ' + dateStr : ''}</div>
+              ${placeStr ? `<div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${placeStr}</div>` : ''}
+            </div>
+          </div>
+        </a>
+      `;
+    }).join('');
+
+    grid.insertAdjacentHTML('beforeend', cardsHtml);
+
+    const displayed = grid.children.length;
+    if (statusEl) {
+      statusEl.textContent = `Exibindo ${displayed.toLocaleString('pt-BR')} de ${_inatHubTotal.toLocaleString('pt-BR')} observação(ões) com foto no projeto.`;
+    }
+
+    if (moreBtn) {
+      moreBtn.style.display = (_inatHubPage * 24 < _inatHubTotal) ? 'inline-flex' : 'none';
+    }
+    _inatHubPage += 1;
+  } catch (err) {
+    console.error('Erro ao espelhar projeto iNaturalist:', err);
+    if (statusEl) statusEl.textContent = 'Não foi possível carregar as observações do iNaturalist no momento.';
   }
 }
 
@@ -1742,12 +2111,13 @@ function goPage(id){
   document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
   const target=document.getElementById('page-'+id);
   if(target)target.classList.add('active');
-  const map={overview:0,lista:1,referencias:2,sobre:3};
+  const map={overview:0,lista:1,inaturalist:2,referencias:3,sobre:4};
   if(map[id]!==undefined&&document.querySelectorAll('.nav-tab')[map[id]]){
     document.querySelectorAll('.nav-tab')[map[id]].classList.add('active');
   }
   if(id==='lista'){buildListaSidebar();applyLista();setTimeout(()=>{const s=document.getElementById('sentinel');if(s)obs.observe(s);},100);}
   if(id==='overview')applyAll();
+  if(id==='inaturalist'&&!_inatHubLoadedOnce)loadInatHub(true);
   if(id==='referencias')loadZoteroRefs();
 }
 
@@ -2083,7 +2453,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (headRow && !headRow.querySelector('.inat-table-hint')) {
       const hint = document.createElement('span');
       hint.className = 'inat-table-hint';
-      hint.textContent = '📷 Clique em qualquer linha para ver fotos';
+      hint.textContent = 'Clique em qualquer linha para ver fotos';
       const actions = headRow.querySelector('.tbl-actions');
       actions ? headRow.insertBefore(hint, actions) : headRow.appendChild(hint);
     }

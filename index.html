@@ -782,20 +782,55 @@ td em:hover, .gr-name:hover { color: var(--green); text-decoration: underline; }
           <div class="lbl">Observadores participantes</div>
         </div>
       </div>
+    <<!-- ABA ESPELHO INATURALIST -->
+<div id="page-inaturalist" class="page">
+  <div class="inat-hub-wrap">
+    <div class="inat-hub-header">
+      <div class="inat-hub-top">
+        <div>
+          <span class="colab-inat-badge" style="margin-bottom:8px">Ciência Cidadã & Monitoramento Participativo</span>
+          <h1 class="inat-hub-title">iNaturalist — Projeto Arquipélago de Alcatrazes</h1>
+          <p class="inat-hub-desc">
+            O <strong>iNaturalist</strong> é uma rede social global e plataforma aberta de ciência cidadã (iniciativa conjunta da California Academy of Sciences e da National Geographic Society) que conecta naturalistas, pesquisadores, mergulhadores, visitantes e gestores ambientais. Ao fotografar um organismo e compartilhar o registro com data e coordenadas geográficas, a comunidade ajuda a identificar a espécie e gera dados abertos de ocorrência que apoiam a pesquisa e a conservação da biodiversidade na <strong>REVIS Alcatrazes</strong> e na <strong>ESEC Tupinambás</strong>.
+          </p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;min-width:210px">
+          <a href="https://www.inaturalist.org/projects/arquipelago-de-alcatrazes" target="_blank" rel="noopener" class="btn-inat-primary" style="justify-content:center">
+            Abrir projeto oficial ↗
+          </a>
+          <a href="https://www.inaturalist.org/observations/new?project_id=arquipelago-de-alcatrazes" target="_blank" rel="noopener" class="btn-inat-secondary" style="text-align:center">
+            + Enviar observação
+          </a>
+        </div>
+      </div>
+
+      <div class="inat-hub-kpis">
+        <div class="inat-kpi-box">
+          <div class="num" id="inat-hub-obs">—</div>
+          <div class="lbl">Observações no projeto</div>
+        </div>
+        <div class="inat-kpi-box">
+          <div class="num" id="inat-hub-spp" style="color:var(--green)">—</div>
+          <div class="lbl">Espécies identificadas</div>
+        </div>
+        <div class="inat-kpi-box">
+          <div class="num" id="inat-hub-usr" style="color:var(--fauna)">—</div>
+          <div class="lbl">Observadores participantes</div>
+        </div>
+      </div>
     </div>
 
     <div class="inat-hub-toolbar">
-     <div class="inat-hub-toolbar">
       <div class="inat-hub-pills" id="inat-hub-pills">
         <div class="thr-pill on" data-taxon="" onclick="filterInatHub(this,'')">Todas</div>
-        <div class="thr-pill" data-taxon="Aves" onclick="filterInatHub(this,'Aves')">Aves</div>
-        <div class="thr-pill" data-taxon="Actinopterygii,Elasmobranchii" onclick="filterInatHub(this,'Actinopterygii,Elasmobranchii')">Peixes</div>
-        <div class="thr-pill" data-taxon="Reptilia,Amphibia" onclick="filterInatHub(this,'Reptilia,Amphibia')">Répteis e Anfíbios</div>
-        <div class="thr-pill" data-taxon="Cetacea,Pinnipedia" onclick="filterInatHub(this,'Cetacea,Pinnipedia')">Mamíferos marinhos</div>
-        <div class="thr-pill" data-taxon="Cnidaria,Echinodermata,Mollusca,Porifera,Decapoda,Annelida,Ascidiacea,Bryozoa" onclick="filterInatHub(this,'Cnidaria,Echinodermata,Mollusca,Porifera,Decapoda,Annelida,Ascidiacea,Bryozoa')">Invertebrados marinhos</div>
-        <div class="thr-pill" data-taxon="Insecta,Arachnida,Myriapoda,Gastropoda" onclick="filterInatHub(this,'Insecta,Arachnida,Myriapoda,Gastropoda')">Invertebrados terrestres</div>
-        <div class="thr-pill" data-taxon="Plantae" onclick="filterInatHub(this,'Plantae')">Flora</div>
-        <div class="thr-pill" data-taxon="Fungi" onclick="filterInatHub(this,'Fungi')">Fungos</div>
+        <div class="thr-pill" data-taxon="3" onclick="filterInatHub(this,'3')">Aves</div>
+        <div class="thr-pill" data-taxon="47178,47273" onclick="filterInatHub(this,'47178,47273')">Peixes</div>
+        <div class="thr-pill" data-taxon="26036,20978" onclick="filterInatHub(this,'26036,20978')">Répteis e Anfíbios</div>
+        <div class="thr-pill" data-taxon="40151" onclick="filterInatHub(this,'40151')">Mamíferos</div>
+        <div class="thr-pill" data-taxon="47534,47549,47115,48824,47187,47491,130059,68104" onclick="filterInatHub(this,'47534,47549,47115,48824,47187,47491,130059,68104')">Invertebrados marinhos</div>
+        <div class="thr-pill" data-taxon="47158,47119,144128,47114" onclick="filterInatHub(this,'47158,47119,144128,47114')">Invertebrados terrestres</div>
+        <div class="thr-pill" data-taxon="47126" onclick="filterInatHub(this,'47126')">Flora</div>
+        <div class="thr-pill" data-taxon="47170" onclick="filterInatHub(this,'47170')">Fungos</div>
       </div>
       <div style="display:flex;gap:6px;align-items:center">
         <select class="fi" id="inat-hub-order" onchange="loadInatHub(true)" style="width:auto;padding:5px 9px;font-size:.73rem;background:var(--bg3)">
@@ -2119,7 +2154,7 @@ function goPage(id){
   document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
   const target=document.getElementById('page-'+id);
   if(target)target.classList.add('active');
-  const map={overview:0,lista:1,inaturalist:2,referencias:3,sobre:4};
+  const map={overview:0,lista:1,referencias:2,inaturalist:3,sobre:4};
   if(map[id]!==undefined&&document.querySelectorAll('.nav-tab')[map[id]]){
     document.querySelectorAll('.nav-tab')[map[id]].classList.add('active');
   }

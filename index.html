@@ -837,8 +837,8 @@ td em:hover, .gr-name:hover { color: var(--green); text-decoration: underline; }
           <div id="est-meta" style="font-size:.72rem;color:var(--text3);margin-top:8px">Carregando metadados da estação…</div>
         </div>
         <div style="display:flex;flex-direction:column;gap:8px;min-width:210px">
-          <a id="est-drive-link" href="https://drive.google.com/drive/folders/1G4olW-N9WB_tEPiYpBKa28AeUfnCrS6c?usp=drive_link" target="_blank" rel="noopener" class="btn-inat-primary" style="justify-content:center">
-            Dados brutos (Google Drive) ↗
+          <a id="est-zip-link" href="dados/dados_brutos_estacao.zip" download="dados_brutos_estacao.zip" class="btn-inat-primary" style="justify-content:center">
+            ⬇ Baixar dados brutos (.zip)
           </a>
           <button type="button" class="btn-dl" onclick="downloadEstacaoCSV()" style="justify-content:center;padding:9px 16px;font-size:.78rem">
             ⬇ Baixar CSV da visão atual
@@ -866,14 +866,28 @@ td em:hover, .gr-name:hover { color: var(--green); text-decoration: underline; }
       </div>
     </div>
 
-    <div class="inat-hub-toolbar">
+    <div class="inat-hub-toolbar" style="gap:10px">
       <div class="inat-hub-pills" id="est-mode-pills">
         <div class="thr-pill on" onclick="setEstacaoMode(this,'mensal')">Resumo Mensal</div>
         <div class="thr-pill" onclick="setEstacaoMode(this,'diario30')">Últimos 30 dias</div>
         <div class="thr-pill" onclick="setEstacaoMode(this,'diario90')">Últimos 90 dias</div>
         <div class="thr-pill" onclick="setEstacaoMode(this,'diarioAll')">Série Diária Completa</div>
       </div>
-      <div id="est-status" style="font-size:.73rem;color:var(--text3)"></div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.72rem;color:var(--text2)">
+        <span>De:</span>
+        <input type="date" id="est-de" class="fi" onchange="renderEstacao()" style="width:auto;padding:4px 8px;font-size:.72rem;background:var(--bg3)"/>
+        <span>Até:</span>
+        <input type="date" id="est-ate" class="fi" onchange="renderEstacao()" style="width:auto;padding:4px 8px;font-size:.72rem;background:var(--bg3)"/>
+        <select id="est-season" class="fi" onchange="renderEstacao()" style="width:auto;padding:4px 8px;font-size:.72rem;background:var(--bg3)">
+          <option value="">Todas as estações</option>
+          <option value="verao">Verão (Dez–Fev)</option>
+          <option value="outono">Outono (Mar–Mai)</option>
+          <option value="inverno">Inverno (Jun–Ago)</option>
+          <option value="primavera">Primavera (Set–Nov)</option>
+        </select>
+        <button type="button" class="btn-clr2" onclick="resetEstacaoFiltros()">↺ Limpar</button>
+      </div>
+      <div id="est-status" style="font-size:.73rem;color:var(--text3);width:100%"></div>
     </div>
 
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px;margin-bottom:14px">
@@ -2600,10 +2614,6 @@ async function loadEstacao() {
     document.getElementById('est-kpi-tmed').textContent = rg.temp_media != null ? `${rg.temp_media}°C` : '—';
     document.getElementById('est-kpi-tmax').textContent = (rg.temp_min != null && rg.temp_max != null) ? `${rg.temp_min}° / ${rg.temp_max}°` : '—';
     document.getElementById('est-kpi-chuva').textContent = rg.chuva_total_mm != null ? `${Number(rg.chuva_total_mm).toLocaleString('pt-BR')} mm` : '—';
-    if (_estData.pasta_drive_brutos) {
-      const dl = document.getElementById('est-drive-link');
-      if (dl) dl.href = _estData.pasta_drive_brutos;
-    }
     if (metaEl) {
       const dtAtu = _estData.atualizado_em ? new Date(_estData.atualizado_em).toLocaleString('pt-BR') : '—';
       const nArq = Array.isArray(_estData.arquivos_processados) ? _estData.arquivos_processados.length : 0;
@@ -2617,15 +2627,50 @@ async function loadEstacao() {
   }
 }
 
+function getEstacaoAno(dateStr) {
+  const m = parseInt(String(dateStr || '').slice(5, 7), 10);
+  if (!m) return '';
+  if (m === 12 || m <= 2) return 'verao';
+  if (m <= 5) return 'outono';
+  if (m <= 8) return 'inverno';
+  return 'primavera';
+}
+
+function resetEstacaoFiltros() {
+  const de = document.getElementById('est-de');
+  const ate = document.getElementById('est-ate');
+  const sea = document.getElementById('est-season');
+  if (de) de.value = '';
+  if (ate) ate.value = '';
+  if (sea) sea.value = '';
+  renderEstacao();
+}
+
 function renderEstacao() {
   if (!_estData) return;
   const isMensal = _estMode === 'mensal';
   let rows = isMensal ? (_estData.mensal || []) : (_estData.diario || []);
   if (_estMode === 'diario30') rows = rows.slice(-30);
   else if (_estMode === 'diario90') rows = rows.slice(-90);
-  _estRows = rows;
 
   const labelKey = isMensal ? 'mes' : 'data';
+  const deVal = document.getElementById('est-de')?.value || '';
+  const ateVal = document.getElementById('est-ate')?.value || '';
+  const seasonVal = document.getElementById('est-season')?.value || '';
+
+  if (deVal) {
+    const cmpDe = isMensal ? deVal.slice(0, 7) : deVal;
+    rows = rows.filter(r => String(r[labelKey] || '') >= cmpDe);
+  }
+  if (ateVal) {
+    const cmpAte = isMensal ? ateVal.slice(0, 7) : ateVal;
+    rows = rows.filter(r => String(r[labelKey] || '') <= cmpAte);
+  }
+  if (seasonVal) {
+    rows = rows.filter(r => getEstacaoAno(r[labelKey]) === seasonVal);
+  }
+
+  _estRows = rows;
   const labels = rows.map(r => r[labelKey]);
   const statusEl = document.getElementById('est-status');
   if (statusEl) statusEl.textContent = `${rows.length} registro(s) exibido(s).`;

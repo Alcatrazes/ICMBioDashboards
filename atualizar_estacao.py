@@ -5,6 +5,7 @@ import shutil
 import tempfile
 import gdown
 import pandas as pd
+import zipfile
 
 # Cole aqui o link da pasta pública do Google Drive
 DRIVE_FOLDER_URL = "https://drive.google.com/drive/folders/1G4olW-N9WB_tEPiYpBKa28AeUfnCrS6c?usp=drive_link"
@@ -141,6 +142,11 @@ def main():
         with open(OUTPUT_JSON, "w", encoding="utf-8") as f:
             json.dump(resumo, f, ensure_ascii=False, indent=2)
 
+                OUTPUT_ZIP = "dados/dados_brutos_estacao.zip"
+        with zipfile.ZipFile(OUTPUT_ZIP, "w", zipfile.ZIP_DEFLATED) as zf:
+            for arq in sorted(arquivos):
+                zf.write(arq, arcname=os.path.basename(arq))
+                
         print(f"Sucesso! {len(diario)} dias salvos em {OUTPUT_JSON}.")
     finally:
         shutil.rmtree(pasta_temp, ignore_errors=True)

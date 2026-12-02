@@ -359,7 +359,7 @@ td em:hover, .gr-name:hover { color: var(--green); text-decoration: underline; }
   padding: 22px 24px;
   box-shadow: var(--sh);
   backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  -webkit-backdrop-filter:blur(8px);
   margin-bottom: 14px;
 }
 .inat-hub-top {
@@ -757,9 +757,6 @@ td em:hover, .gr-name:hover { color: var(--green); text-decoration: underline; }
           <p class="inat-hub-desc">
             O <strong>iNaturalist</strong> é uma rede social global e plataforma aberta de ciência cidadã (iniciativa conjunta da California Academy of Sciences e da National Geographic Society) que conecta naturalistas, pesquisadores, mergulhadores, visitantes e gestores ambientais. Ao fotografar um organismo e compartilhar o registro com data e coordenadas geográficas, a comunidade ajuda a identificar a espécie e gera dados abertos de ocorrência que apoiam a pesquisa e a conservação da biodiversidade na <strong>REVIS Alcatrazes</strong> e na <strong>ESEC Tupinambás</strong>.
           </p>
-          <p class="inat-hub-desc">
-            <strong>Uso das fotos e licenças:</strong> ao publicar na plataforma, cada autor mantém os direitos autorais de suas imagens e escolhe a licença de compartilhamento — via <strong>Creative Commons</strong> (por padrão, <em>CC BY-NC</em>, que permite uso educativo e científico sem fins comerciais mediante crédito) ou <em>Todos os direitos reservados</em>. Todas as imagens exibidas aqui respeitam a licença definida por cada fotógrafo, sempre com crédito e vínculo ao registro original.
-          </p>
         </div>
         <div style="display:flex;flex-direction:column;gap:8px;min-width:210px">
           <a href="https://www.inaturalist.org/projects/arquipelago-de-alcatrazes" target="_blank" rel="noopener" class="btn-inat-primary" style="justify-content:center">
@@ -791,12 +788,14 @@ td em:hover, .gr-name:hover { color: var(--green); text-decoration: underline; }
       <div class="inat-hub-pills" id="inat-hub-pills">
         <div class="thr-pill on" data-taxon="" onclick="filterInatHub(this,'')">Todas</div>
         <div class="thr-pill" data-taxon="3" onclick="filterInatHub(this,'3')">Aves</div>
-        <div class="thr-pill" data-taxon="47178,47273" onclick="filterInatHub(this,'47178,47273')">Peixes</div>
-        <div class="thr-pill" data-taxon="26036,20978" onclick="filterInatHub(this,'26036,20978')">Répteis e Anfíbios</div>
+        <div class="thr-pill" data-taxon="355675" data-without-taxon="3,26036,20978,40151" onclick="filterInatHub(this,'355675','3,26036,20978,40151')">Peixes</div>
+        <div class="thr-pill" data-taxon="26036,20978" data-without-taxon="372234" onclick="filterInatHub(this,'26036,20978','372234')">Répteis e Anfíbios terrestres</div>
+        <div class="thr-pill" data-taxon="372234" onclick="filterInatHub(this,'372234')">Répteis marinhos</div>
         <div class="thr-pill" data-taxon="40151" onclick="filterInatHub(this,'40151')">Mamíferos</div>
-        <div class="thr-pill" data-taxon="47534,47549,47115,48824,47187,47491,130059,68104" onclick="filterInatHub(this,'47534,47549,47115,48824,47187,47491,130059,68104')">Invertebrados marinhos</div>
-        <div class="thr-pill" data-taxon="47158,47119,144128,47114" onclick="filterInatHub(this,'47158,47119,144128,47114')">Invertebrados terrestres</div>
-        <div class="thr-pill" data-taxon="47126" onclick="filterInatHub(this,'47126')">Flora</div>
+        <div class="thr-pill" data-taxon="47534,47549,47115,48824,47187,144117,47491,47811,68104,52319" data-without-taxon="47485" onclick="filterInatHub(this,'47534,47549,47115,48824,47187,144117,47491,47811,68104,52319','47485')">Invertebrados marinhos</div>
+        <div class="thr-pill" data-taxon="372739,47119,144128,47485" onclick="filterInatHub(this,'372739,47119,144128,47485')">Invertebrados terrestres</div>
+        <div class="thr-pill" data-taxon="211194,311249" onclick="filterInatHub(this,'211194,311249')">Flora terrestre</div>
+        <div class="thr-pill" data-taxon="48222,57774,50863" onclick="filterInatHub(this,'48222,57774,50863')">Algas</div>
         <div class="thr-pill" data-taxon="47170" onclick="filterInatHub(this,'47170')">Fungos</div>
       </div>
       <div style="display:flex;gap:6px;align-items:center">
@@ -1779,23 +1778,24 @@ async function getInatProjectId() {
 const MAPA_GRUPOS_INAT = {
   'fauna': { taxonIds: '1' },
   'flora': { taxonIds: '47126' },
-  'flora terrestre': { taxonIds: '211194' },
+  'flora terrestre': { taxonIds: '211194,311249' },
   'fungos': { taxonIds: '47170' },
   'fungos macroscópicos': { taxonIds: '47170' },
   'aves': { taxonIds: '3' },
-  'peixes': { taxonIds: '47178,47273' },
+  'peixes': { taxonIds: '355675', withoutTaxonIds: '3,26036,20978,40151' },
   'répteis': { taxonIds: '26036' },
   'repteis': { taxonIds: '26036' },
-  'anfíbios e répteis': { taxonIds: '26036,20978' },
-  'répteis marinhos': { taxonIds: '39532' },
+  'anfíbios e répteis': { taxonIds: '26036,20978', withoutTaxonIds: '372234' },
+  'répteis marinhos': { taxonIds: '372234' },
   'mamíferos marinhos': { taxonIds: '40151' },
   'algas': { taxonIds: '48222,57774,50863' },
   'invertebrados': { taxonIds: '47120,47115,47534,47549,48824,47491' },
   'invertebrados marinhos': {
-    taxonIds: '47534,47549,47115,48824,47187,47491,130059,68104'
+    taxonIds: '47534,47549,47115,48824,47187,144117,47491,47811,68104,52319',
+    withoutTaxonIds: '47485'
   },
   'invertebrados terrestres': {
-    taxonIds: '47158,47119,144128,47114'
+    taxonIds: '372739,47119,144128,47485'
   }
 };
 
@@ -1838,16 +1838,19 @@ async function abrirGaleriaInaturalist(termoOriginal) {
   const isGrupo = Boolean(grupoConfig);
 
   const taxonIdsGrupo = isGrupo ? (grupoConfig.taxonIds || '') : '';
+  const withoutTaxonGrupo = isGrupo ? (grupoConfig.withoutTaxonIds || '') : '';
   const taxonNomeEspecie = !isGrupo
     ? termoLimpo.replace(/\b(sp\.|spp\.|cf\.|aff\.|var\.|subsp\.).*/i, '').trim().split(/\s+/).slice(0, 2).join(' ')
     : '';
 
   const queryTaxonApi = isGrupo
-    ? (taxonIdsGrupo ? `&taxon_id=${encodeURIComponent(taxonIdsGrupo)}` : '')
+    ? (taxonIdsGrupo ? `&taxon_id=${encodeURIComponent(taxonIdsGrupo)}` : '') +
+      (withoutTaxonGrupo ? `&without_taxon_id=${encodeURIComponent(withoutTaxonGrupo)}` : '')
     : (taxonNomeEspecie ? `&taxon_name=${encodeURIComponent(taxonNomeEspecie)}` : '');
 
   const queryTaxonWeb = isGrupo
-    ? (taxonIdsGrupo ? `&taxon_ids=${encodeURIComponent(taxonIdsGrupo)}` : '')
+    ? (taxonIdsGrupo ? `&taxon_ids=${encodeURIComponent(taxonIdsGrupo)}` : '') +
+      (withoutTaxonGrupo ? `&without_taxon_id=${encodeURIComponent(withoutTaxonGrupo)}` : '')
     : (taxonNomeEspecie ? `&taxon_name=${encodeURIComponent(taxonNomeEspecie)}` : '');
 
   const overlay = document.getElementById('inat-modal-overlay');
@@ -1934,13 +1937,15 @@ async function abrirGaleriaInaturalist(termoOriginal) {
    ========================================================================== */
 let _inatHubPage = 1;
 let _inatHubTaxon = '';
+let _inatHubWithoutTaxon = '';
 let _inatHubLoadedOnce = false;
 let _inatHubTotal = 0;
 
-function filterInatHub(el, taxon) {
+function filterInatHub(el, taxon, withoutTaxon = '') {
   document.querySelectorAll('#inat-hub-pills .thr-pill').forEach(p => p.classList.remove('on'));
   el.classList.add('on');
   _inatHubTaxon = taxon;
+  _inatHubWithoutTaxon = withoutTaxon || el.dataset.withoutTaxon || '';
   loadInatHub(true);
 }
 
@@ -1977,6 +1982,7 @@ async function loadInatHub(reset = true) {
   const orderBy = document.getElementById('inat-hub-order')?.value || 'observed_on';
   const queryTxt = (document.getElementById('inat-hub-q')?.value || '').trim();
   const taxonParam = _inatHubTaxon ? `&taxon_id=${encodeURIComponent(_inatHubTaxon)}` : '';
+  const withoutParam = _inatHubWithoutTaxon ? `&without_taxon_id=${encodeURIComponent(_inatHubWithoutTaxon)}` : '';
   const qParam = queryTxt ? `&q=${encodeURIComponent(queryTxt)}` : '';
 
   if (statusEl) statusEl.textContent = 'Carregando observações do projeto no iNaturalist…';
@@ -1988,7 +1994,7 @@ async function loadInatHub(reset = true) {
       loadInatHubStats(projectId);
     }
 
-    const url = `https://api.inaturalist.org/v1/observations?project_id=${encodeURIComponent(projectId)}${taxonParam}${qParam}&photos=true&per_page=24&page=${_inatHubPage}&order_by=${encodeURIComponent(orderBy)}`;
+    const url = `https://api.inaturalist.org/v1/observations?project_id=${encodeURIComponent(projectId)}${taxonParam}${withoutParam}${qParam}&photos=true&per_page=24&page=${_inatHubPage}&order_by=${encodeURIComponent(orderBy)}`;
     const res = await fetch(url);
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const json = await res.json();

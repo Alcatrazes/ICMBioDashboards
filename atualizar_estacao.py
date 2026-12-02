@@ -40,6 +40,8 @@ def _parse_data_hora(s_data):
         .str.replace(r"(\d+)h(\d+)min(\d+)s", r"\1:\2:\3", regex=True)
     )
     for fmt in (
+        "%m/%d/%y %I:%M:%S %p",
+        "%m/%d/%Y %I:%M:%S %p",
         "%m/%d/%y %H:%M:%S",
         "%m/%d/%Y %H:%M:%S",
         "%d/%m/%Y %H:%M:%S",
@@ -116,7 +118,6 @@ def main():
             output=pasta_temp,
             quiet=False,
             use_cookies=False,
-            remaining_ok=True,
         )
 
         todos_arquivos = []
@@ -124,7 +125,10 @@ def main():
             for name in files:
                 todos_arquivos.append(os.path.join(root, name))
 
-        print(f"Arquivos baixados ({len(todos_arquivos)}): {[os.path.basename(p) for p in todos_arquivos]}")
+        print(
+            f"Arquivos baixados ({len(todos_arquivos)}): "
+            f"{[os.path.basename(p) for p in todos_arquivos]}"
+        )
 
         arquivos = [
             p
@@ -210,7 +214,9 @@ def main():
             for arq in sorted(arquivos):
                 zf.write(arq, arcname=os.path.basename(arq))
 
-        print(f"Sucesso! {len(diario)} dias salvos em {OUTPUT_JSON} e brutos em {OUTPUT_ZIP}.")
+        print(
+            f"Sucesso! {len(diario)} dias salvos em {OUTPUT_JSON} e brutos em {OUTPUT_ZIP}."
+        )
     finally:
         shutil.rmtree(pasta_temp, ignore_errors=True)
 

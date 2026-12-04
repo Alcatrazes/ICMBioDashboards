@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-04T03:57:30.274734-03:00",
+  "atualizado_em": "2026-12-04T09:58:06.406816-03:00",
   "pasta_drive_brutos": "https://drive.google.com/drive/folders/1G4olW-N9WB_tEPiYpBKa28AeUfnCrS6c?usp=drive_link",
   "arquivos_processados": [
     "Estacao_meteorologica_dez2026.xlsx",
@@ -9,12 +9,12 @@
   ],
   "resumo_geral": {
     "data_inicio": "2024-07-03",
-    "data_fim": "2026-06-16",
-    "total_dias": 401,
-    "temp_media": 25.63,
-    "temp_min": -888.88,
-    "temp_max": 128.83,
-    "chuva_total_mm": -88520.9
+    "data_fim": "2026-06-09",
+    "total_dias": 394,
+    "temp_media": 23.65,
+    "temp_min": 13.31,
+    "temp_max": 40.14,
+    "chuva_total_mm": 1195.2
   },
   "mensal": [
     {
@@ -145,12 +145,12 @@
     },
     {
       "mes": "2026-06",
-      "temp_min": -888.88,
-      "temp_media": 72.09,
-      "temp_max": 128.83,
-      "hr_media": 85.8,
-      "chuva_mm": -89714.48,
-      "dias_com_dados": 16
+      "temp_min": 19.3,
+      "temp_media": 21.69,
+      "temp_max": 27.66,
+      "hr_media": 74.26,
+      "chuva_mm": 1.6,
+      "dias_com_dados": 9
     }
   ],
   "diario": [
@@ -3301,66 +3301,10 @@
     {
       "data": "2026-06-09",
       "temp_min": 20.9,
-      "temp_media": 108.88,
-      "temp_max": 128.83,
-      "hr_media": 93.03,
+      "temp_media": 22.43,
+      "temp_max": 23.69,
+      "hr_media": 62.82,
       "chuva_mm": 0.2
-    },
-    {
-      "data": "2026-06-10",
-      "temp_min": 128.83,
-      "temp_media": 128.83,
-      "temp_max": 128.83,
-      "hr_media": 100.0,
-      "chuva_mm": 4.2
-    },
-    {
-      "data": "2026-06-11",
-      "temp_min": 128.83,
-      "temp_media": 128.83,
-      "temp_max": 128.83,
-      "hr_media": 100.0,
-      "chuva_mm": 6.8
-    },
-    {
-      "data": "2026-06-12",
-      "temp_min": 128.83,
-      "temp_media": 128.83,
-      "temp_max": 128.83,
-      "hr_media": 100.0,
-      "chuva_mm": 5.0
-    },
-    {
-      "data": "2026-06-13",
-      "temp_min": 128.83,
-      "temp_media": 128.83,
-      "temp_max": 128.83,
-      "hr_media": 100.0,
-      "chuva_mm": 19.0
-    },
-    {
-      "data": "2026-06-14",
-      "temp_min": 128.83,
-      "temp_media": 128.83,
-      "temp_max": 128.83,
-      "hr_media": 100.0,
-      "chuva_mm": 22.2
-    },
-    {
-      "data": "2026-06-15",
-      "temp_min": -888.88,
-      "temp_media": 125.3,
-      "temp_max": 128.83,
-      "hr_media": 100.0,
-      "chuva_mm": 3.6
-    },
-    {
-      "data": "2026-06-16",
-      "temp_min": -888.88,
-      "temp_media": 102.4,
-      "temp_max": 128.83,
-      "hr_media": 74.31,
-      "chuva_mm": -89776.88
     }
   ]
 }

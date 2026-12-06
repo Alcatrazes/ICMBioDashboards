@@ -215,6 +215,10 @@ tbody tr:last-child td{border-bottom:none}
 .ctab.active{background:var(--green);color:#fff;border-color:var(--green);font-weight:600}
 .ctab-panel{display:none}
 .ctab-panel.active-panel{display:block;animation:fi .2s ease}
+.mon-panel{display:none}
+.mon-panel.active-panel{display:block;animation:fi .2s ease}
+.cc-panel{display:none}
+.cc-panel.active-panel{display:block;animation:fi .2s ease}
 /* FORMS */
 .pg-sub{font-size:.8rem;color:var(--text2);margin-bottom:18px;line-height:1.5}
 .f-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:20px;box-shadow:var(--sh);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);}
@@ -611,8 +615,8 @@ td em:hover, .gr-name:hover { color: var(--green); text-decoration: underline; }
     <button class="nav-tab active" onclick="goPage('overview')">Visão Geral</button>
     <button class="nav-tab" onclick="goPage('lista')">Lista de Espécies</button>
     <button class="nav-tab" onclick="goPage('referencias')">Lista de Trabalhos</button>
-    <button class="nav-tab" onclick="goPage('inaturalist')">iNaturalist</button>
-    <button class="nav-tab" onclick="goPage('estacao')">Estação Meteorológica</button>
+    <button class="nav-tab" onclick="goPage('ciencia-cidada')">Ciência Cidadã</button>
+    <button class="nav-tab" onclick="goPage('monitoramento')">Monitoramento</button>
     <button class="nav-tab" onclick="goPage('sobre')">Sobre</button>
   </div>
   <button class="nav-cta" onclick="goPage('contribuir')">🌿 Colabore</button>
@@ -766,10 +770,21 @@ td em:hover, .gr-name:hover { color: var(--green); text-decoration: underline; }
   </div>
 </div>
 
-<!-- ABA ESPELHO INATURALIST -->
+<!-- ABA CIÊNCIA CIDADÃ (MODULAR: INATURALIST + FUTURAS INICIATIVAS) -->
 <div id="page-inaturalist" class="page">
   <div class="inat-hub-wrap">
-    <div class="inat-hub-header">
+    <!-- Barra modular de sub-abas: para adicionar novas iniciativas (ex: eBird, Avistamentos),
+         basta duplicar um botão abaixo e criar o respectivo <div id="cc-..." class="cc-panel"> -->
+    <div class="contrib-tabs" id="cc-tabs" style="margin-bottom:14px">
+      <button type="button" class="ctab active" onclick="showCcTab('cc-inaturalist',this)">📷 iNaturalist</button>
+      <!-- Exemplos prontos para ativar no futuro:
+      <button type="button" class="ctab" onclick="showCcTab('cc-ebird',this)">🦜 eBird / WikiAves</button>
+      <button type="button" class="ctab" onclick="showCcTab('cc-avistamentos',this)">🐋 Avistamentos</button>
+      -->
+    </div>
+
+    <div id="cc-inaturalist" class="cc-panel active-panel">
+      <div class="inat-hub-header">
       <div class="inat-hub-top">
         <div>
           <span class="colab-inat-badge" style="margin-bottom:8px">Ciência Cidadã & Monitoramento Participativo</span>
@@ -839,13 +854,33 @@ td em:hover, .gr-name:hover { color: var(--green); text-decoration: underline; }
     <div style="display:flex;justify-content:center;margin-top:16px">
       <button id="inat-hub-more" class="btn-dl" style="display:none;padding:8px 18px;font-size:.76rem" onclick="loadInatHub(false)">Carregar mais observações</button>
     </div>
+    </div><!-- fim #cc-inaturalist -->
+
+    <!-- Espaço para futuras sub-abas de Ciência Cidadã:
+    <div id="cc-avistamentos" class="cc-panel">
+      ...conteúdo da sub-aba...
+    </div>
+    -->
   </div>
 </div>
 
-<!-- ESTAÇÃO METEOROLÓGICA -->
-<div id="page-estacao" class="page">
+<!-- MONITORAMENTO (ESTRUTURA MODULAR PARA MÚLTIPLAS SUB-ABAS) -->
+<div id="page-monitoramento" class="page">
   <div class="inat-hub-wrap">
-    <div class="inat-hub-header">
+    <!-- Barra modular de sub-abas: para adicionar novas frentes (ex: TidbiT, Disco de Secchi, Ictiofauna),
+         basta duplicar um botão abaixo e criar o respectivo <div id="mon-..." class="mon-panel"> -->
+    <div class="contrib-tabs" id="mon-tabs" style="margin-bottom:14px">
+      <button type="button" class="ctab active" onclick="showMonTab('mon-estacao',this)">🌤️ Estação Meteorológica</button>
+      <!-- Exemplos prontos para ativar no futuro:
+      <button type="button" class="ctab" onclick="showMonTab('mon-tidbit',this)">🌡️ Temperatura (TidbiT)</button>
+      <button type="button" class="ctab" onclick="showMonTab('mon-secchi',this)">🌊 Disco de Secchi</button>
+      <button type="button" class="ctab" onclick="showMonTab('mon-ictiofauna',this)">🐠 Ictiofauna</button>
+      -->
+    </div>
+
+    <!-- SUB-ABA 1: ESTAÇÃO METEOROLÓGICA -->
+    <div id="mon-estacao" class="mon-panel active-panel">
+      <div class="inat-hub-header">
       <div class="inat-hub-top">
         <div>
           <span class="colab-inat-badge" style="margin-bottom:8px">Monitoramento Climático • NGI Alcatrazes</span>
@@ -935,6 +970,13 @@ td em:hover, .gr-name:hover { color: var(--green); text-decoration: underline; }
         </table>
       </div>
     </div>
+    </div><!-- fim #mon-estacao -->
+
+    <!-- Espaço para futuras sub-abas:
+    <div id="mon-ictiofauna" class="mon-panel">
+      ...conteúdo da sub-aba...
+    </div>
+    -->
   </div>
 </div>
 
@@ -1242,17 +1284,17 @@ td em:hover, .gr-name:hover { color: var(--green); text-decoration: underline; }
       </div>
 
       <div class="sobre-section">
-        <div class="sobre-h2">🌐 Ciência Cidadã e Monitoramento Climático</div>
+        <div class="sobre-h2">🌐 Ciência Cidadã e Monitoramento</div>
         <div class="sobre-mini-grid">
           <div class="sobre-meta-box">
-            <strong>📷 iNaturalist</strong>
-            Espelho do projeto <em>Arquipélago de Alcatrazes</em> com registros fotográficos georreferenciados enviados por visitantes, mergulhadores e pesquisadores.
-            <div class="sobre-actions"><button type="button" class="sobre-btn" onclick="goPage('inaturalist')">Ver registros →</button></div>
+            <strong>📷 Ciência Cidadã</strong>
+            Espelho do projeto <em>Arquipélago de Alcatrazes</em> no iNaturalist e espaço preparado para futuras frentes participativas com visitantes, mergulhadores e pesquisadores.
+            <div class="sobre-actions"><button type="button" class="sobre-btn" onclick="goPage('ciencia-cidada')">Ver Ciência Cidadã →</button></div>
           </div>
           <div class="sobre-meta-box">
-            <strong>🌤️ Estação Meteorológica</strong>
-            Séries históricas de temperatura, umidade relativa e precipitação processadas automaticamente a partir dos dados da estação instalada em Alcatrazes.
-            <div class="sobre-actions"><button type="button" class="sobre-btn" onclick="goPage('estacao')">Ver dados climáticos →</button></div>
+            <strong>📊 Monitoramento</strong>
+            Dados climáticos da estação meteorológica e estrutura modular para futuras frentes de monitoramento ambiental e biológico (como TidbiT, Disco de Secchi e ictiofauna).
+            <div class="sobre-actions"><button type="button" class="sobre-btn" onclick="goPage('monitoramento')">Ver Monitoramento →</button></div>
           </div>
         </div>
       </div>
@@ -2333,19 +2375,30 @@ function switchZoteroCollection(colKey, btnEl) {
   loadZoteroRefs();
 }
 
+function showCcTab(id, btn) {
+  document.querySelectorAll('#page-inaturalist .cc-panel').forEach(p => p.classList.remove('active-panel'));
+  document.querySelectorAll('#cc-tabs .ctab').forEach(b => b.classList.remove('active'));
+  const p = document.getElementById(id);
+  if (p) p.classList.add('active-panel');
+  if (btn) btn.classList.add('active');
+  if (id === 'cc-inaturalist' && !_inatHubLoadedOnce) loadInatHub(true);
+}
+
 function goPage(id){
+  if(id==='estacao')id='monitoramento';
+  if(id==='ciencia-cidada')id='inaturalist';
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
   const target=document.getElementById('page-'+id);
   if(target)target.classList.add('active');
-  const map={overview:0,lista:1,referencias:2,inaturalist:3,estacao:4,sobre:5};
+  const map={overview:0,lista:1,referencias:2,inaturalist:3,monitoramento:4,sobre:5};
   if(map[id]!==undefined&&document.querySelectorAll('.nav-tab')[map[id]]){
     document.querySelectorAll('.nav-tab')[map[id]].classList.add('active');
   }
   if(id==='lista'){buildListaSidebar();applyLista();setTimeout(()=>{const s=document.getElementById('sentinel');if(s)obs.observe(s);},100);}
   if(id==='overview')applyAll();
   if(id==='inaturalist'&&!_inatHubLoadedOnce)loadInatHub(true);
-  if(id==='estacao')loadEstacao();
+  if(id==='monitoramento')loadEstacao();
   if(id==='referencias')loadZoteroRefs();
   if(id==='sobre'){const img=document.getElementById('map-img');if(img&&img.complete)positionMapDots();}
 }
@@ -2671,8 +2724,17 @@ function renderAtualizacoesListas(info) {
 }
 
 /* ==========================================================================
-   ESTAÇÃO METEOROLÓGICA (dados/estacao_resumo.json)
+   MONITORAMENTO (SUB-ABAS MODULARES + ESTAÇÃO METEOROLÓGICA)
    ========================================================================== */
+function showMonTab(id, btn) {
+  document.querySelectorAll('#page-monitoramento .mon-panel').forEach(p => p.classList.remove('active-panel'));
+  document.querySelectorAll('#mon-tabs .ctab').forEach(b => b.classList.remove('active'));
+  const p = document.getElementById(id);
+  if (p) p.classList.add('active-panel');
+  if (btn) btn.classList.add('active');
+  if (id === 'mon-estacao') loadEstacao();
+}
+
 let _estData = null;
 let _estMode = 'mensal';
 let _estRows = [];

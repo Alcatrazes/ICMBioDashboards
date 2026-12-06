@@ -26,11 +26,20 @@ body {
 }
 nav{display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:54px;background:rgba(255,255,255,0.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(213,221,232,0.45);position:sticky;top:0;z-index:200;box-shadow:var(--sh)}
 .nav-brand{display:flex;align-items:center;gap:10px;text-decoration:none;cursor:pointer}
-.nav-brand-badge{background:var(--green);border-radius:8px;padding:4px 6px;height:40px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 1px 4px rgba(46,125,94,.25)}
-.nav-brand-badge img{height:32px;width:auto;display:block}
+.nav-brand img{height:40px;width:auto;display:block;object-fit:contain;flex-shrink:0}
 .nav-logo{font-family:'Playfair Display',serif;font-size:.98rem;color:var(--green);line-height:1.1}
 .sobre-logos{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--border)}
 .sobre-logos img{height:68px;width:auto;display:block;object-fit:contain}
+.sobre-meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin-top:12px}
+.sobre-meta-box{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:.76rem;color:var(--text2);line-height:1.45}
+.sobre-meta-box strong{display:block;font-size:.66rem;text-transform:uppercase;letter-spacing:.06em;color:var(--green);margin-bottom:3px}
+.sobre-list{margin:8px 0 12px 18px;font-size:.82rem;color:var(--text2);line-height:1.65}
+.sobre-list li{margin-bottom:4px}
+.sobre-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.sobre-btn{background:rgba(46,125,94,.09);border:1px solid rgba(46,125,94,.3);color:var(--green);font-family:'DM Sans',sans-serif;font-size:.74rem;font-weight:600;padding:6px 12px;border-radius:7px;cursor:pointer;transition:all .15s}
+.sobre-btn:hover{background:var(--green);color:#fff;border-color:var(--green)}
+.sobre-mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:700px){.sobre-mini-grid{grid-template-columns:1fr}}
 .nav-logo small{display:block;font-family:'DM Sans',sans-serif;font-size:.62rem;font-weight:300;color:var(--text3);letter-spacing:.06em;text-transform:uppercase}
 .nav-tabs{display:flex;gap:2px}
 .nav-tab{background:none;border:none;color:var(--text2);font-family:'DM Sans',sans-serif;font-size:.76rem;font-weight:500;padding:6px 12px;border-radius:6px;cursor:pointer;transition:all .18s}
@@ -594,10 +603,8 @@ td em:hover, .gr-name:hover { color: var(--green); text-decoration: underline; }
 </head>
 <body>
 <nav>
-  <div class="nav-brand" onclick="goPage('overview')" title="Ir para Visão Geral">
-    <span class="nav-brand-badge">
-      <img src="img/logo-ngi-branco.png" alt="Logo NGI Alcatrazes"/>
-    </span>
+  <div class="nav-brand" onclick="goPage('sobre')" title="Sobre o NGI Alcatrazes">
+    <img src="img/logo-ngi.png" alt="Logo NGI Alcatrazes"/>
     <div class="nav-logo">NGI Alcatrazes<small>Núcleo de Gestão Integrada ICMBio — Lista de Espécies</small></div>
   </div>
   <div class="nav-tabs">
@@ -1186,11 +1193,68 @@ td em:hover, .gr-name:hover { color: var(--green); text-decoration: underline; }
           <img src="img/logo-icmbio.png" alt="Logo ICMBio - MMA"/>
           <img src="img/logo-ngi.png" alt="Logo NGI Alcatrazes ICMBio-MMA"/>
         </div>
-        <div class="sobre-h1">Arquipélago de Alcatrazes e Estação Ecológica Tupinambás</div>
-        <div class="sobre-h2">A Lista de Espécies</div>
-        <div class="sobre-p">A lista de espécies consolidada aqui reúne registros de ocorrência de organismos em duas unidades de conservação: o Refúgio de Vida Silvestre do Arquipélago de Alcatrazes e a Estação Ecológica Tupinambás (Setor I e II).</div>
-        <div class="sobre-p">Essas áreas correspondem ao Arquipélago de Alcatrazes, suas ilhas, ilhotas, lajes e parcéis (REVIS Alcatrazes e Setor I da ESEC Tupinambás — São Sebastião) bem como as Ilhas de Cabras e Palmas (Setor II da ESEC Tupinambás — Ubatuba). Os dados apresentados aqui correspondem a informações compiladas a partir de décadas de pesquisa científica, levantamentos de campo e informações históricas de coleções científicas.</div>
-        <div class="sobre-p">Os registros englobam Flora terrestre, Fauna (aves, répteis, peixes, mamíferos marinhos, invertebrados marinhos e terrestres), Fungos macroscópicos e Algas. Cada espécie é classificada quanto à sua categoria de ameaça segundo as listas da <strong>IUCN</strong>, <strong>MMA</strong> e <strong>Estado de São Paulo</strong>, e também quanto ao seu status de endemismo e origem (nativa ou exótica).</div>
+        <div class="sobre-h1">Núcleo de Gestão Integrada (NGI) ICMBio Alcatrazes</div>
+        <div class="sobre-h2">Quem somos e as Unidades de Conservação</div>
+        <div class="sobre-p">O <strong>NGI Alcatrazes</strong> é a unidade do Instituto Chico Mendes de Conservação da Biodiversidade (ICMBio) responsável pela gestão integrada de duas Unidades de Conservação federais do litoral norte paulista: o <strong>Refúgio de Vida Silvestre do Arquipélago de Alcatrazes (REVIS Alcatrazes)</strong> e a <strong>Estação Ecológica Tupinambás (ESEC Tupinambás — Setores I e II)</strong>.</div>
+        <div class="sobre-p">Essas áreas abrangem o Arquipélago de Alcatrazes, suas ilhas, ilhotas, lajes e parcéis (REVIS Alcatrazes e Setor I da ESEC Tupinambás — São Sebastião), bem como as Ilhas das Palmas e das Cabras (Setor II da ESEC Tupinambás — Ubatuba). A atuação do NGI integra proteção ambiental, fiscalização, ordenamento da visitação pública, pesquisa científica e monitoramento contínuo da biodiversidade marinha e insular.</div>
+        <div class="sobre-meta-grid">
+          <div class="sobre-meta-box">
+            <strong>Unidades Geridas</strong>
+            REVIS Arquipélago de Alcatrazes &amp; ESEC Tupinambás (Setores I e II)
+          </div>
+          <div class="sobre-meta-box">
+            <strong>Municípios</strong>
+            São Sebastião e Ubatuba — Litoral Norte de São Paulo
+          </div>
+          <div class="sobre-meta-box">
+            <strong>Contato Oficial</strong>
+            <a href="mailto:ngi.alcatrazes@icmbio.gov.br" style="color:var(--text2);text-decoration:underline;text-decoration-color:rgba(46,125,94,.4)">ngi.alcatrazes@icmbio.gov.br</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="sobre-section">
+        <div class="sobre-h2">🦎 A Lista de Espécies</div>
+        <div class="sobre-p">A lista consolidada neste painel reúne registros de ocorrência de organismos nas duas Unidades de Conservação, compilados a partir de décadas de pesquisa científica, levantamentos de campo e informações históricas de coleções biológicas.</div>
+        <ul class="sobre-list">
+          <li><strong>Abrangência taxonômica:</strong> Flora terrestre, Algas, Fauna (aves, répteis, anfíbios, peixes, mamíferos marinhos, invertebrados marinhos e terrestres) e Fungos macroscópicos.</li>
+          <li><strong>Classificação e status:</strong> cada táxon é classificado segundo as listas de ameaça da <strong>IUCN</strong>, <strong>MMA</strong> e <strong>Estado de São Paulo (SP)</strong>, além de endemismo, ocorrência por ilha e origem (nativa, não nativa ou exótica invasora).</li>
+          <li><strong>Base viva e colaborativa:</strong> os dados são atualizados continuamente pela equipe e abertos a novos registros e revisões taxonômicas enviadas por pesquisadores e colaboradores.</li>
+        </ul>
+        <div class="sobre-actions">
+          <button type="button" class="sobre-btn" onclick="goPage('lista')">Explorar Lista de Espécies →</button>
+          <button type="button" class="sobre-btn" onclick="goPage('contribuir')">🌿 Sugerir registro ou correção</button>
+        </div>
+      </div>
+
+      <div class="sobre-section">
+        <div class="sobre-h2">📚 A Lista de Trabalhos</div>
+        <div class="sobre-p">O painel também disponibiliza um acervo bibliográfico integrado em tempo real à biblioteca pública do NGI no <strong>Zotero</strong>, reunindo a produção científica e os documentos institucionais ligados ao território.</div>
+        <ul class="sobre-list">
+          <li><strong>Trabalhos Alcatrazes:</strong> artigos científicos, teses, dissertações, livros, relatórios técnicos e conjuntos de dados realizados na REVIS Alcatrazes e na ESEC Tupinambás.</li>
+          <li><strong>Documentos Oficiais:</strong> planos de manejo, portarias, normativos e publicações de gestão do ICMBio.</li>
+          <li><strong>Consulta facilitada:</strong> filtros por palavra-chave, tipo de item, ano, presença de DOI e exportação visual em formato <strong>ABNT</strong> ou <strong>APA</strong>.</li>
+        </ul>
+        <div class="sobre-actions">
+          <button type="button" class="sobre-btn" onclick="goPage('referencias')">Abrir Lista de Trabalhos →</button>
+          <button type="button" class="sobre-btn" onclick="goPage('contribuir');showCtab('ct-pesquisa',document.querySelectorAll('#page-contribuir .ctab')[1])">📄 Compartilhar nova pesquisa</button>
+        </div>
+      </div>
+
+      <div class="sobre-section">
+        <div class="sobre-h2">🌐 Ciência Cidadã e Monitoramento Climático</div>
+        <div class="sobre-mini-grid">
+          <div class="sobre-meta-box">
+            <strong>📷 iNaturalist</strong>
+            Espelho do projeto <em>Arquipélago de Alcatrazes</em> com registros fotográficos georreferenciados enviados por visitantes, mergulhadores e pesquisadores.
+            <div class="sobre-actions"><button type="button" class="sobre-btn" onclick="goPage('inaturalist')">Ver registros →</button></div>
+          </div>
+          <div class="sobre-meta-box">
+            <strong>🌤️ Estação Meteorológica</strong>
+            Séries históricas de temperatura, umidade relativa e precipitação processadas automaticamente a partir dos dados da estação instalada em Alcatrazes.
+            <div class="sobre-actions"><button type="button" class="sobre-btn" onclick="goPage('estacao')">Ver dados climáticos →</button></div>
+          </div>
+        </div>
       </div>
 
       <div class="sobre-section" style="padding:16px 18px">
@@ -1228,6 +1292,7 @@ td em:hover, .gr-name:hover { color: var(--green); text-decoration: underline; }
           <div class="concept-item"><div class="concept-term">Categorias de Ameaça (IUCN)</div><div class="concept-def"><strong>CR</strong> Criticamente em Perigo · <strong>EN</strong> Em Perigo · <strong>VU</strong> Vulnerável · <strong>NT</strong> Quase Ameaçada · <strong>LC</strong> Pouco Preocupante · <strong>DD</strong> Dados Insuficientes · <strong>EX</strong> Extinta</div></div>
           <div class="concept-item"><div class="concept-term">Menor Nível Taxonômico</div><div class="concept-def">O nível taxonômico mais específico para o qual o organismo foi identificado — pode ser espécie, subespécie ou variedade.</div></div>
           <div class="concept-item"><div class="concept-term">MMA e SP</div><div class="concept-def">Listas de espécies ameaçadas publicadas pelo Ministério do Meio Ambiente (MMA) e pelo Estado de São Paulo (SP), com categorias análogas às da IUCN.</div></div>
+          <div class="concept-item"><div class="concept-term">REVIS vs. ESEC</div><div class="concept-def"><strong>ESEC (Estação Ecológica):</strong> proteção integral voltada à preservação e pesquisa científica (sem visitação pública aberta). <strong>REVIS (Refúgio de Vida Silvestre):</strong> protege ambientes naturais e permite visitação pública ordenada conforme plano de manejo.</div></div>
         </div>
       </div>
     </div>

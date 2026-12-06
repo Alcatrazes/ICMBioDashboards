@@ -25,7 +25,12 @@ body {
               var(--bg) url('img/alcatrazes-bg.jpg') center/cover no-repeat fixed;
 }
 nav{display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:54px;background:rgba(255,255,255,0.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(213,221,232,0.45);position:sticky;top:0;z-index:200;box-shadow:var(--sh)}
+.nav-brand{display:flex;align-items:center;gap:10px;text-decoration:none;cursor:pointer}
+.nav-brand-badge{background:var(--green);border-radius:8px;padding:4px 6px;height:40px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 1px 4px rgba(46,125,94,.25)}
+.nav-brand-badge img{height:32px;width:auto;display:block}
 .nav-logo{font-family:'Playfair Display',serif;font-size:.98rem;color:var(--green);line-height:1.1}
+.sobre-logos{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.sobre-logos img{height:68px;width:auto;display:block;object-fit:contain}
 .nav-logo small{display:block;font-family:'DM Sans',sans-serif;font-size:.62rem;font-weight:300;color:var(--text3);letter-spacing:.06em;text-transform:uppercase}
 .nav-tabs{display:flex;gap:2px}
 .nav-tab{background:none;border:none;color:var(--text2);font-family:'DM Sans',sans-serif;font-size:.76rem;font-weight:500;padding:6px 12px;border-radius:6px;cursor:pointer;transition:all .18s}
@@ -190,8 +195,8 @@ tbody tr:last-child td{border-bottom:none}
 .b-sim{background:rgba(46,125,94,.1);color:var(--green);border-color:rgba(46,125,94,.2)}
 .b-inv{background:rgba(185,28,28,.1);color:var(--cr);border-color:rgba(185,28,28,.2)}
 .b-nn{background:rgba(201,122,21,.1);color:var(--fauna);border-color:rgba(201,122,21,.2)}
-.i-dot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:2px;vertical-align:middle}
-.i-alc{background:#2c6fad}.i-pal{background:var(--green)}.i-cab{background:var(--fauna)}
+.i-dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:3px;vertical-align:middle}
+.i-alc{background:#0072B2}.i-pal{background:#E69F00}.i-cab{background:#882255}
 .island-legend{display:flex;gap:10px;margin-top:4px;flex-wrap:wrap}
 .il-item{display:flex;align-items:center;gap:4px;font-size:.65rem;color:var(--text2)}
 /* CONTRIBUIR */
@@ -240,9 +245,11 @@ textarea.fi{resize:vertical;min-height:72px}
 .island-tooltip strong{font-size:.8rem;color:#77d9ac;display:block;margin-bottom:3px}
 .island-tooltip small{font-size:.63rem;color:rgba(255,255,255,.55);display:block;margin-bottom:4px;font-family:monospace}
 .map-zoom-hint{font-size:.6rem;color:var(--text3);text-align:center;margin-bottom:10px;letter-spacing:.04em}
-::-webkit-scrollbar{width:5px;height:5px}
-::-webkit-scrollbar-track{background:var(--bg3)}
-::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+*{scrollbar-width:auto;scrollbar-color:#64748b rgba(203,213,225,0.6)}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-track{background:rgba(203,213,225,0.6);border-radius:5px}
+::-webkit-scrollbar-thumb{background:#64748b;border-radius:5px;border:2px solid transparent;background-clip:content-box}
+::-webkit-scrollbar-thumb:hover{background:#475569;border:2px solid transparent;background-clip:content-box}
 .sobre-layout {
   display: grid;
   grid-template-columns: 1fr 340px; 
@@ -587,7 +594,12 @@ td em:hover, .gr-name:hover { color: var(--green); text-decoration: underline; }
 </head>
 <body>
 <nav>
-  <div class="nav-logo">NGI Alcatrazes<small>Núcleo de Gestão Integrada ICMBio — Lista de Espécies</small></div>
+  <div class="nav-brand" onclick="goPage('overview')" title="Ir para Visão Geral">
+    <span class="nav-brand-badge">
+      <img src="img/logo-ngi-branco.png" alt="Logo NGI Alcatrazes"/>
+    </span>
+    <div class="nav-logo">NGI Alcatrazes<small>Núcleo de Gestão Integrada ICMBio — Lista de Espécies</small></div>
+  </div>
   <div class="nav-tabs">
     <button class="nav-tab active" onclick="goPage('overview')">Visão Geral</button>
     <button class="nav-tab" onclick="goPage('lista')">Lista de Espécies</button>
@@ -1170,6 +1182,10 @@ td em:hover, .gr-name:hover { color: var(--green); text-decoration: underline; }
 
     <div class="sobre-text-col">
       <div class="sobre-section">
+        <div class="sobre-logos">
+          <img src="img/logo-icmbio.png" alt="Logo ICMBio - MMA"/>
+          <img src="img/logo-ngi.png" alt="Logo NGI Alcatrazes ICMBio-MMA"/>
+        </div>
         <div class="sobre-h1">Arquipélago de Alcatrazes e Estação Ecológica Tupinambás</div>
         <div class="sobre-h2">A Lista de Espécies</div>
         <div class="sobre-p">A lista de espécies consolidada aqui reúne registros de ocorrência de organismos em duas unidades de conservação: o Refúgio de Vida Silvestre do Arquipélago de Alcatrazes e a Estação Ecológica Tupinambás (Setor I e II).</div>
@@ -1183,13 +1199,13 @@ td em:hover, .gr-name:hover { color: var(--green); text-decoration: underline; }
           <div class="map-container" id="map-container">
             <img src="img/mapaESECREVIS.png" alt="Mapa ESEC REVIS Alcatrazes" id="map-img" style="width:100%;display:block" onload="positionMapDots()"/>
             <div class="island-dot-wrap" id="dot-alc" style="top:75.0%;left:29.2%;display:none" onclick="selectIsland('Alcatrazes',this,event);event.stopPropagation()" onmouseenter="hoverIsland('Alcatrazes',event)">
-              <div class="idot" style="background:#2c6fad"></div>
+              <div class="idot" style="background:#0072B2"></div>
             </div>
             <div class="island-dot-wrap" id="dot-pal" style="top:11%;left:77.5%;display:none" onclick="selectIsland('Palmas',this,event);event.stopPropagation()" onmouseenter="hoverIsland('Palmas',event)">
-              <div class="idot" style="background:#2e7d5e"></div>
+              <div class="idot" style="background:#E69F00"></div>
             </div>
             <div class="island-dot-wrap" id="dot-cab" style="top:14.5%;left:78%;display:none" onclick="selectIsland('Cabras',this,event);event.stopPropagation()" onmouseenter="hoverIsland('Cabras',event)">
-              <div class="idot" style="background:#c97a15"></div>
+              <div class="idot" style="background:#882255"></div>
             </div>
             <div class="island-tooltip" id="island-tooltip"></div>
           </div>

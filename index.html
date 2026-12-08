@@ -603,6 +603,145 @@ td em:hover, .gr-name:hover { color: var(--green); text-decoration: underline; }
   border-color: var(--green);
   color: var(--green);
 }
+/* ZOTERO TAXONOMY FILTERS */
+.zot-tax-box{
+  position:relative;
+  z-index:20;
+  padding:10px 12px;
+  background:var(--bg3);
+  border:1px solid var(--border);
+  border-radius:8px;
+  margin-bottom:10px;
+}
+.zot-tax-head{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+  margin-bottom:8px;
+}
+.zot-tax-title{
+  font-size:.64rem;
+  text-transform:uppercase;
+  letter-spacing:.07em;
+  color:var(--text2);
+  font-weight:600;
+}
+.zot-tax-hint{
+  font-size:.66rem;
+  color:var(--text3);
+}
+.zot-tax-grid{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  align-items:center;
+}
+.zot-cat-dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  flex-shrink:0;
+}
+.zot-tax-grid .ms-btn{
+  background:#fff;
+  font-size:.72rem;
+  padding:4px 9px;
+}
+.zot-tax-grid .ms-btn.has-sel{
+  background:rgba(46,125,94,.09);
+  border-color:var(--green);
+  color:var(--green);
+}
+.zot-tax-grid .ms-drop{
+  min-width:240px;
+  max-width:320px;
+  max-height:290px;
+  background:rgba(255,255,255,.98);
+}
+.zot-drop-search-wrap{
+  position:sticky;
+  top:0;
+  background:#fff;
+  padding:6px 8px;
+  border-bottom:1px solid var(--border);
+  z-index:2;
+}
+.zot-drop-search{
+  width:100%;
+  border:1px solid var(--border);
+  border-radius:5px;
+  padding:4px 8px;
+  font-size:.72rem;
+  font-family:'DM Sans',sans-serif;
+  color:var(--text);
+  background:var(--bg3);
+  outline:none;
+}
+.zot-drop-search:focus{
+  border-color:var(--green);
+  background:#fff;
+}
+.zot-opt-lbl{
+  flex:1;
+  line-height:1.25;
+}
+.zot-opt-cnt{
+  font-size:.64rem;
+  color:var(--text3);
+  margin-left:6px;
+  flex-shrink:0;
+}
+.zot-active-chips{
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+  align-items:center;
+  margin-top:8px;
+  padding-top:8px;
+  border-top:1px dashed var(--border);
+}
+.zot-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-size:.68rem;
+  padding:2px 8px;
+  border-radius:12px;
+  background:rgba(46,125,94,.1);
+  border:1px solid rgba(46,125,94,.28);
+  color:var(--green2);
+  cursor:pointer;
+  transition:all .12s;
+}
+.zot-chip:hover{
+  background:rgba(185,28,28,.09);
+  border-color:rgba(185,28,28,.3);
+  color:#991b1b;
+}
+.zot-chip strong{
+  font-weight:600;
+}
+.zot-tag-pill{
+  font-size:.64rem;
+  padding:1px 8px;
+  border-radius:10px;
+  border:1px solid transparent;
+  cursor:pointer;
+  transition:all .12s;
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+}
+.zot-tag-pill:hover{
+  filter:brightness(.94);
+  transform:translateY(-1px);
+}
+.zot-tag-pill.is-active{
+  outline:1.5px solid var(--green);
+  font-weight:600;
+}
 </style>
 </head>
 <body>
@@ -1189,11 +1328,7 @@ td em:hover, .gr-name:hover { color: var(--green); text-decoration: underline; }
       </div>
     </div>
 
-    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;margin-bottom:10px">
-      <select class="fi" id="zot-tag" onchange="renderZoteroRefs()" style="width:auto;min-width:170px;padding:5px 9px;font-size:.73rem;background:#fff">
-        <option value="">Todas as palavras-chave</option>
-      </select>
-
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;margin-bottom:8px">
       <select class="fi" id="zot-type" onchange="renderZoteroRefs()" style="width:auto;min-width:155px;padding:5px 9px;font-size:.73rem;background:#fff">
         <option value="">Todos os tipos de item</option>
       </select>
@@ -1218,6 +1353,15 @@ td em:hover, .gr-name:hover { color: var(--green); text-decoration: underline; }
       </label>
 
       <button class="btn-clr2" type="button" onclick="resetZoteroFilters()" style="background:#fff">↺ Limpar filtros</button>
+    </div>
+
+    <div class="zot-tax-box" id="zot-tax-box">
+      <div class="zot-tax-head">
+        <span class="zot-tax-title">Palavras-chave por categoria</span>
+        <span class="zot-tax-hint">Mesma categoria = OU · Categorias diferentes = E</span>
+      </div>
+      <div class="zot-tax-grid" id="zot-tag-filters"></div>
+      <div class="zot-active-chips" id="zot-active-chips" style="display:none"></div>
     </div>
 
     <div id="zot-status" style="font-size:.72rem;color:var(--text3);margin-bottom:10px"></div>
@@ -2325,6 +2469,274 @@ let _zoteroStyleLoaded = '';
 let _zoteroColLoaded = '';
 const _zoteroCache = {};
 
+const ZOT_TAGS_SHEET_ID = '1C6hBEC93vkaMs_bqhycmO7BxfWRzr8GRiM1T0xfV7kw';
+const ZOT_TAGS_GID = '1659609128';
+
+const ZOT_COLECAO_HEADER_ALIASES = ['colecao', 'coleção'];
+const ZOT_COLECAO_DEFAULT_TAGS = ['trabalhos alcatrazes', 'trabalhos relacionados', 'documentos oficiais'];
+
+const ZOT_TAXONOMY_FALLBACK = [
+  {
+    key: 'ambiente',
+    label: 'Ambiente',
+    aliases: ['ambiente'],
+    dot: '#0284c7',
+    bg: 'rgba(2,132,199,.10)',
+    fg: '#0369a1',
+    bd: 'rgba(2,132,199,.22)',
+    tags: ['marinho', 'terrestre']
+  },
+  {
+    key: 'escala_espacial',
+    label: 'Escala espacial',
+    aliases: ['escala espacial', 'escala_espacial'],
+    dot: '#2563eb',
+    bg: 'rgba(37,99,235,.09)',
+    fg: '#1d4ed8',
+    bd: 'rgba(37,99,235,.22)',
+    tags: [
+      'alcatrazes', 'revis alcatrazes', 'esec tupinambas', 'litoral de sao paulo',
+      'regiao de sao sebastiao e ilhabela', 'regiao de ubatuba', 'sudeste',
+      'atlantico sudoeste', 'global', 'ex situ'
+    ]
+  },
+  {
+    key: 'grandes_areas',
+    label: 'Grandes áreas',
+    aliases: ['grandes areas', 'grandes áreas', 'grandes_areas'],
+    dot: '#2e7d5e',
+    bg: 'rgba(46,125,94,.11)',
+    fg: '#1b5e45',
+    bd: 'rgba(46,125,94,.24)',
+    tags: [
+      'ecologia e biologia de organismos', 'gestao e sustentabilidade',
+      'genetica, microbiologia e saude ambiental', 'oceanografia e geociencias',
+      'comunicacao, educacao e uso publico', 'politicas e direito ambiental'
+    ]
+  },
+  {
+    key: 'especies_importantes',
+    label: 'Espécies importantes',
+    aliases: ['especies importantes', 'espécies importantes', 'especies_importantes'],
+    dot: '#d97706',
+    bg: 'rgba(217,119,6,.11)',
+    fg: '#b45309',
+    bd: 'rgba(217,119,6,.25)',
+    tags: ['especies exoticas', 'especies ameacadas', 'especies endemicas', 'novas especies']
+  },
+  {
+    key: 'ameaca_oportunidade',
+    label: 'Ameaça / Oportunidade',
+    aliases: ['ameaca/oportunidade', 'ameaça/oportunidade', 'ameaca_oportunidade'],
+    dot: '#dc2626',
+    bg: 'rgba(220,38,38,.09)',
+    fg: '#b91c1c',
+    bd: 'rgba(220,38,38,.22)',
+    tags: [
+      'especies exoticas', 'ameacas a biodiversidade', 'pesca', 'poluicao',
+      'mudancas climaticas', 'bioprospeccao', 'turismo e uso publico'
+    ]
+  },
+  {
+    key: 'grupo_biodiversidade',
+    label: 'Grupo biodiversidade',
+    aliases: ['grupo_biodiversidade', 'grupo biodiversidade'],
+    dot: '#0d9488',
+    bg: 'rgba(13,148,136,.10)',
+    fg: '#0f766e',
+    bd: 'rgba(13,148,136,.24)',
+    tags: [
+      'invertebrados marinhos', 'peixes', 'aves', 'repteis', 'anfibios',
+      'cetaceos', 'flora terrestre', 'algas', 'fungos e microrganismos',
+      'invertebrados terrestres', 'tunicados'
+    ]
+  },
+  {
+    key: 'especies_e_grupos_alvo',
+    label: 'Espécies e grupos-alvo',
+    aliases: ['especies e grupos alvo', 'espécies e grupos alvo', 'especies_e_grupos_alvo', 'grupos especificos'],
+    dot: '#7c3aed',
+    bg: 'rgba(124,58,237,.09)',
+    fg: '#6d28d9',
+    bd: 'rgba(124,58,237,.22)',
+    tags: [
+      'coral-sol', 'corais e cnidarios', 'peixes recifais', 'mexilhao-verde',
+      'flora endemica e rupicola', 'elasmobranquios', 'jararaca-de-alcatrazes',
+      'bromelias e orquideas', 'moluscos e bivalves', 'bacterias e actinobacterias',
+      'crustaceos', 'fungos e endofiticos', 'perereca-de-alcatrazes', 'aves marinhas',
+      'bentos e fauna criptica', 'fragata', 'ascidias e tunicados', 'mamiferos marinhos',
+      'briofitas', 'ra-de-alcatrazes', 'tubarao-mangona', 'mexilhao-marrom',
+      'jararaca-ilhoa', 'equinodermos', 'macroalgas', 'invertebrados terrestres',
+      'ophiothela mirabilis', 'repteis terrestres', 'parasitos e helmintos',
+      'plancton', 'poliquetas', 'tartarugas marinhas'
+    ]
+  },
+  {
+    key: 'classificacao_trabalho',
+    label: 'Classificação',
+    aliases: ['classificacao trabalhos', 'classificacao trabalho', 'classificacao_trabalho'],
+    dot: '#475569',
+    bg: 'rgba(71,85,105,.10)',
+    fg: '#334155',
+    bd: 'rgba(71,85,105,.22)',
+    tags: [
+      'Artigo original', 'Revisão', 'Tese de doutorado', 'Dissertação de mestrado',
+      'Trabalho de Conclusão de Curso', 'Relatório', 'Descrição de espécie',
+      'Checklist', 'Resumo', 'Nota', 'Guia de identificação', 'Livro',
+      'Estudo de caso', 'Artigo metodológico', 'Ensaio acadêmico', 'Outro'
+    ]
+  },
+  {
+    key: 'subareas',
+    label: 'Subáreas',
+    aliases: ['subareas', 'subareas (exemplos)', 'subareas  (exemplos)', 'subáreas'],
+    dot: '#15803d',
+    bg: 'rgba(21,128,61,.09)',
+    fg: '#166534',
+    bd: 'rgba(21,128,61,.22)',
+    tags: [
+      'ecologia', 'conservacao', 'gestao ambiental', 'bioinvasao', 'zoologia',
+      'taxonomia', 'distribuicao de especies', 'biodiversidade', 'impactos ambientais',
+      'biogeografia', 'evolucao', 'areas marinhas protegidas', 'genetica', 'microbiologia',
+      'comportamento animal', 'biologia molecular', 'uso publico', 'bioprospeccao',
+      'bioquimica', 'plano de manejo', 'historia de vida', 'poluicao e qualidade ambiental',
+      'monitoramento', 'oceanografia biologica', 'branqueamento de corais',
+      'ecologia alimentar', 'fisiologia', 'genetica populacional', 'biotecnologia',
+      'morfologia', 'mergulho autonomo', 'participacao social', 'epidemiologia',
+      'ecologia espacial', 'edna e barcoding', 'impactos cumulativos', 'ecotoxicologia',
+      'ecologia historica', 'oceanografia', 'oceanografia fisica', 'direito ambiental',
+      'manejo de especies invasoras', 'sensoriamento remoto', 'etnoecologia', 'geologia',
+      'sedimento', 'climatologia', 'hidrodinamismo', 'acustica', 'biogeoquimica',
+      'temperatura oceanica', 'circulacao oceanica', 'oceanografia quimica',
+      'comunicacao ambiental', 'sedimentacao', 'virologia'
+    ]
+  }
+];
+
+const ZOT_OUTRAS_STYLE = {
+  key: 'outras',
+  label: 'Outras palavras-chave',
+  dot: '#64748b',
+  bg: 'rgba(100,116,139,.10)',
+  fg: '#475569',
+  bd: 'rgba(100,116,139,.22)'
+};
+
+let _zotTaxonomy = ZOT_TAXONOMY_FALLBACK.map(g => ({ ...g, tags: [...g.tags] }));
+let _zotTaxonomyLoaded = false;
+let _zotColecaoNormSet = new Set(ZOT_COLECAO_DEFAULT_TAGS.map(t => normZotTag(t)));
+let _zotTagLookup = new Map();
+const _zotSelectedTags = {};
+
+function normZotTag(str) {
+  return String(str || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function escapeZotHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function isZotInternalTag(tag) {
+  return String(tag || '').trim().startsWith('_');
+}
+
+function isZotColecaoTag(tag) {
+  return _zotColecaoNormSet.has(normZotTag(tag));
+}
+
+function rebuildZotTagLookup() {
+  _zotTagLookup = new Map();
+  _zotTaxonomy.forEach(group => {
+    group.tags.forEach(tag => {
+      const n = normZotTag(tag);
+      if (!n) return;
+      if (!_zotTagLookup.has(n)) {
+        _zotTagLookup.set(n, { group, label: tag });
+      }
+    });
+  });
+}
+rebuildZotTagLookup();
+
+async function loadZoteroTagTaxonomy() {
+  if (_zotTaxonomyLoaded) return;
+  _zotTaxonomyLoaded = true;
+  try {
+    const url = `https://docs.google.com/spreadsheets/d/${ZOT_TAGS_SHEET_ID}/gviz/tq?tqx=out:json&gid=${ZOT_TAGS_GID}&headers=1&t=${Date.now()}`;
+    const res = await fetch(url);
+    if (!res.ok) return;
+    const text = await res.text();
+    const json = JSON.parse(text.substring(text.indexOf('{'), text.lastIndexOf('}') + 1));
+    const cols = json?.table?.cols || [];
+    const rows = json?.table?.rows || [];
+    if (!cols.length || !rows.length) return;
+
+    const colToGroup = {};
+    let colecaoColIdx = -1;
+    cols.forEach((col, idx) => {
+      const hNorm = normZotTag(col?.label || '');
+      if (!hNorm) return;
+      if (ZOT_COLECAO_HEADER_ALIASES.some(a => normZotTag(a) === hNorm)) {
+        colecaoColIdx = idx;
+        return;
+      }
+      const matchGroup = _zotTaxonomy.find(g => g.aliases.some(a => normZotTag(a) === hNorm));
+      if (matchGroup) colToGroup[idx] = matchGroup;
+    });
+
+    const seenByGroup = {};
+    _zotTaxonomy.forEach(g => { seenByGroup[g.key] = new Set(); });
+    const parsedByGroup = {};
+    _zotTaxonomy.forEach(g => { parsedByGroup[g.key] = []; });
+    const colTags = new Set(ZOT_COLECAO_DEFAULT_TAGS.map(normZotTag));
+
+    rows.forEach(r => {
+      const cells = r.c || [];
+      if (colecaoColIdx >= 0 && cells[colecaoColIdx]?.v != null) {
+        const cv = String(cells[colecaoColIdx].v).trim();
+        if (cv) colTags.add(normZotTag(cv));
+      }
+      Object.entries(colToGroup).forEach(([idxStr, group]) => {
+        const cell = cells[Number(idxStr)];
+        const val = cell?.v != null ? String(cell.v).trim() : '';
+        if (!val || isZotInternalTag(val)) return;
+        const n = normZotTag(val);
+        if (n && !seenByGroup[group.key].has(n)) {
+          seenByGroup[group.key].add(n);
+          parsedByGroup[group.key].push(val);
+        }
+      });
+    });
+
+    let updated = false;
+    _zotTaxonomy.forEach(g => {
+      if (parsedByGroup[g.key].length > 0) {
+        g.tags = parsedByGroup[g.key];
+        updated = true;
+      }
+    });
+    _zotColecaoNormSet = colTags;
+    if (updated) {
+      rebuildZotTagLookup();
+      if (_zoteroItems.length) {
+        populateZoteroFacets();
+        renderZoteroRefs();
+      }
+    }
+  } catch (err) {
+    console.warn('Uso de taxonomia local de palavras-chave (fallback):', err);
+  }
+}
+
 const ITEM_TYPE_LABELS = {
   journalArticle: 'Artigo de periódico',
   book: 'Livro',
@@ -2404,6 +2816,7 @@ function goPage(id){
 }
 
 async function loadZoteroRefs(force=false){
+  loadZoteroTagTaxonomy();
   const style=document.getElementById('zot-style')?.value||'associacao-brasileira-de-normas-tecnicas';
   const statusEl=document.getElementById('zot-status');
   const listEl=document.getElementById('zot-lista');
@@ -2484,87 +2897,269 @@ async function loadZoteroRefs(force=false){
   }
 }
 
-function populateZoteroFacets(){
-  const tagSel=document.getElementById('zot-tag');
-  if(tagSel){
-    const current=tagSel.value;
-    const tagSet=new Set();
-    _zoteroItems.forEach(it=>it.tags.forEach(t=>tagSet.add(t)));
-    const sorted=[...tagSet].sort((a,b)=>a.localeCompare(b,'pt'));
-    tagSel.innerHTML='<option value="">Todas as palavras-chave</option>'+
-      sorted.map(t=>`<option value="${t.replace(/"/g,'&quot;')}">${t}</option>`).join('');
-    if(sorted.includes(current))tagSel.value=current;
+function toggleZotDrop(id) {
+  toggleDrop(id);
+  const wrap = document.getElementById(id);
+  const drop = wrap?.querySelector('.ms-drop');
+  if (drop && drop.classList.contains('show')) {
+    const inp = drop.querySelector('.zot-drop-search');
+    if (inp) {
+      inp.value = '';
+      filterZotDropOpts(inp);
+      setTimeout(() => inp.focus(), 20);
+    }
   }
+}
 
-  const typeSel=document.getElementById('zot-type');
-  if(typeSel){
-    const currentType=typeSel.value;
-    const typeMap=new Map();
-    _zoteroItems.forEach(it=>{
-      if(it.itemType)typeMap.set(it.itemType,it.itemTypeLabel||it.itemType);
+function filterZotDropOpts(inp) {
+  const q = normZotTag(inp.value);
+  const drop = inp.closest('.ms-drop');
+  if (!drop) return;
+  drop.querySelectorAll('.ms-opt').forEach(opt => {
+    const lbl = normZotTag(opt.dataset.tagLabel || opt.textContent);
+    opt.style.display = (!q || lbl.includes(q)) ? 'flex' : 'none';
+  });
+}
+
+function toggleZotTag(groupKey, normTag) {
+  if (!_zotSelectedTags[groupKey]) _zotSelectedTags[groupKey] = new Set();
+  const set = _zotSelectedTags[groupKey];
+  if (set.has(normTag)) set.delete(normTag);
+  else set.add(normTag);
+  populateZoteroFacets();
+  renderZoteroRefs();
+}
+
+function clearZotCategory(groupKey, ev) {
+  if (ev) ev.stopPropagation();
+  if (_zotSelectedTags[groupKey]) _zotSelectedTags[groupKey].clear();
+  populateZoteroFacets();
+  renderZoteroRefs();
+}
+
+function toggleZoteroTagFromCard(groupKey, normTag) {
+  toggleZotTag(groupKey, normTag);
+}
+
+function renderZotActiveChips() {
+  const chipsEl = document.getElementById('zot-active-chips');
+  if (!chipsEl) return;
+  const chips = [];
+  const allGroups = [..._zotTaxonomy, ZOT_OUTRAS_STYLE];
+
+  allGroups.forEach(group => {
+    const set = _zotSelectedTags[group.key];
+    if (!set || !set.size) return;
+    set.forEach(nt => {
+      const info = _zotTagLookup.get(nt);
+      const displayLbl = info ? info.label : nt;
+      chips.push(
+        `<span class="zot-chip" onclick="toggleZotTag('${group.key}','${nt.replace(/'/g, "\\'")}')">` +
+          `<span class="zot-cat-dot" style="background:${group.dot}"></span>` +
+          `<strong>${escapeZotHtml(group.label)}:</strong> ${escapeZotHtml(displayLbl)} <span>×</span>` +
+        `</span>`
+      );
     });
-    const sortedTypes=[...typeMap.entries()].sort((a,b)=>a[1].localeCompare(b[1],'pt'));
-    typeSel.innerHTML='<option value="">Todos os tipos de item</option>'+
-      sortedTypes.map(([k,lbl])=>`<option value="${k.replace(/"/g,'&quot;')}">${lbl}</option>`).join('');
-    if(typeMap.has(currentType))typeSel.value=currentType;
-  }
-}
-
-function resetZoteroFilters(shouldRender = true){
-  const s=document.getElementById('zot-search');
-  const t=document.getElementById('zot-tag');
-  const tp=document.getElementById('zot-type');
-  const so=document.getElementById('zot-sort');
-  const yf=document.getElementById('zot-year-from');
-  const yt=document.getElementById('zot-year-to');
-  const doi=document.getElementById('zot-only-doi');
-  if(s)s.value='';
-  if(t)t.value='';
-  if(tp)tp.value='';
-  if(so)so.value='year-desc';
-  if(yf)yf.value='';
-  if(yt)yt.value='';
-  if(doi)doi.checked=false;
-  if(shouldRender) renderZoteroRefs();
-}
-
-function renderZoteroRefs(){
-  const q=(document.getElementById('zot-search')?.value||'').toLowerCase().trim();
-  const tagSel=(document.getElementById('zot-tag')?.value||'').trim();
-  const typeSel=(document.getElementById('zot-type')?.value||'').trim();
-  const sortMode=document.getElementById('zot-sort')?.value||'year-desc';
-  const yearFromRaw=document.getElementById('zot-year-from')?.value;
-  const yearToRaw=document.getElementById('zot-year-to')?.value;
-  const onlyDoi=Boolean(document.getElementById('zot-only-doi')?.checked);
-  const yearFrom=yearFromRaw?parseInt(yearFromRaw,10):null;
-  const yearTo=yearToRaw?parseInt(yearToRaw,10):null;
-
-  const statusEl=document.getElementById('zot-status');
-  const listEl=document.getElementById('zot-lista');
-  if(!listEl)return;
-
-  const filtered=_zoteroItems.filter(it=>{
-    if(tagSel && !it.tags.includes(tagSel))return false;
-    if(typeSel && it.itemType!==typeSel)return false;
-    if(onlyDoi && !it.doi)return false;
-    if(yearFrom!==null && (!it.year || it.year < yearFrom))return false;
-    if(yearTo!==null && (!it.year || it.year > yearTo))return false;
-    if(!q)return true;
-    const plainBib=it.bib.replace(/<[^>]+>/g,' ').toLowerCase();
-    const tagsText=it.tags.join(' ').toLowerCase();
-    return plainBib.includes(q)||
-      it.title.toLowerCase().includes(q)||
-      it.authorSummary.toLowerCase().includes(q)||
-      it.publication.toLowerCase().includes(q)||
-      it.date.toLowerCase().includes(q)||
-      tagsText.includes(q);
   });
 
-  filtered.sort((a,b)=>{
-    if(sortMode==='year-desc')return (b.year||0)-(a.year||0)||a.title.localeCompare(b.title,'pt');
-    if(sortMode==='year-asc')return (a.year||9999)-(b.year||9999)||a.title.localeCompare(b.title,'pt');
-    if(sortMode==='title-asc')return a.title.localeCompare(b.title,'pt');
-    if(sortMode==='author-asc')return (a.authorSummary||a.title).localeCompare(b.authorSummary||b.title,'pt');
+  if (!chips.length) {
+    chipsEl.style.display = 'none';
+    chipsEl.innerHTML = '';
+    return;
+  }
+
+  chipsEl.style.display = 'flex';
+  chipsEl.innerHTML = chips.join('') +
+    `<button class="btn-clr2" type="button" onclick="resetZoteroKeywordFilters()" style="font-size:.66rem;padding:2px 8px;background:#fff">Limpar palavras-chave</button>`;
+}
+
+function populateZoteroFacets() {
+  const typeSel = document.getElementById('zot-type');
+  if (typeSel) {
+    const currentType = typeSel.value;
+    const typeMap = new Map();
+    _zoteroItems.forEach(it => {
+      if (it.itemType) typeMap.set(it.itemType, it.itemTypeLabel || it.itemType);
+    });
+    const sortedTypes = [...typeMap.entries()].sort((a, b) => a[1].localeCompare(b[1], 'pt'));
+    typeSel.innerHTML = '<option value="">Todos os tipos de item</option>' +
+      sortedTypes.map(([k, lbl]) => `<option value="${escapeZotHtml(k)}">${escapeZotHtml(lbl)}</option>`).join('');
+    if (typeMap.has(currentType)) typeSel.value = currentType;
+  }
+
+  const container = document.getElementById('zot-tag-filters');
+  if (!container) return;
+
+  const prevOpenGroup = container.querySelector('.ms-drop.show')?.closest('.ms-wrap')?.id || '';
+
+  // Count occurrences per normalized public tag in the current Zotero collection
+  const normCounts = new Map();
+  const normRawLabel = new Map();
+  _zoteroItems.forEach(it => {
+    const seenInItem = new Set();
+    it.tags.forEach(t => {
+      if (!t || isZotInternalTag(t) || isZotColecaoTag(t)) return;
+      const nt = normZotTag(t);
+      if (!nt || seenInItem.has(nt)) return;
+      seenInItem.add(nt);
+      normCounts.set(nt, (normCounts.get(nt) || 0) + 1);
+      if (!normRawLabel.has(nt)) normRawLabel.set(nt, t);
+    });
+  });
+
+  // Identify uncategorized public tags (only shown if any exist)
+  const knownNorms = new Set();
+  _zotTaxonomy.forEach(g => g.tags.forEach(t => knownNorms.add(normZotTag(t))));
+  const otherTags = [];
+  normCounts.forEach((cnt, nt) => {
+    if (!knownNorms.has(nt)) {
+      otherTags.push(normRawLabel.get(nt) || nt);
+    }
+  });
+
+  const groupsToRender = [..._zotTaxonomy];
+  if (otherTags.length) {
+    groupsToRender.push({ ...ZOT_OUTRAS_STYLE, tags: otherTags });
+  }
+
+  const htmlParts = [];
+  groupsToRender.forEach(group => {
+    const selSet = _zotSelectedTags[group.key] || new Set();
+    const seenGroupNorms = new Set();
+    const opts = [];
+
+    group.tags.forEach(tag => {
+      const nt = normZotTag(tag);
+      if (!nt || seenGroupNorms.has(nt)) return;
+      seenGroupNorms.add(nt);
+      const count = normCounts.get(nt) || 0;
+      if (count > 0 || selSet.has(nt)) {
+        opts.push({ label: tag, norm: nt, count, isSel: selSet.has(nt) });
+      }
+    });
+
+    if (!opts.length) return;
+
+    opts.sort((a, b) => (b.count - a.count) || a.label.localeCompare(b.label, 'pt'));
+
+    const wrapId = `zot-ms-${group.key}`;
+    const isOpen = prevOpenGroup === wrapId;
+    const selCount = selSet.size;
+    const hasSearch = opts.length > 8;
+
+    const optsHtml = opts.map(o => `
+      <div class="ms-opt${o.isSel ? ' sel' : ''}" data-tag-label="${escapeZotHtml(o.label)}" onclick="event.stopPropagation();toggleZotTag('${group.key}','${o.norm.replace(/'/g, "\\'")}')">
+        <div class="ck">${o.isSel ? '✓' : ''}</div>
+        <span class="zot-opt-lbl">${escapeZotHtml(o.label)}</span>
+        <span class="zot-opt-cnt">${o.count}</span>
+      </div>
+    `).join('');
+
+    htmlParts.push(`
+      <div class="ms-wrap" id="${wrapId}">
+        <div class="ms-btn${selCount ? ' has-sel' : ''}${isOpen ? ' open' : ''}" onclick="toggleZotDrop('${wrapId}')">
+          <span class="zot-cat-dot" style="background:${group.dot}"></span>
+          <span>${escapeZotHtml(group.label)}${selCount ? ` (${selCount})` : ''}</span>
+          <span class="arr">▾</span>
+        </div>
+        <div class="ms-drop${isOpen ? ' show' : ''}" onclick="event.stopPropagation()">
+          ${hasSearch ? `<div class="zot-drop-search-wrap"><input class="zot-drop-search" type="text" placeholder="Filtrar ${escapeZotHtml(group.label.toLowerCase())}…" oninput="filterZotDropOpts(this)"/></div>` : ''}
+          ${optsHtml}
+          <div class="ms-clr" onclick="clearZotCategory('${group.key}', event)">↺ Limpar ${escapeZotHtml(group.label.toLowerCase())}</div>
+        </div>
+      </div>
+    `);
+  });
+
+  container.innerHTML = htmlParts.length
+    ? htmlParts.join('')
+    : '<span style="font-size:.72rem;color:var(--text3)">Carregando categorias de palavras-chave…</span>';
+
+  renderZotActiveChips();
+}
+
+function resetZoteroKeywordFilters(shouldRender = true) {
+  Object.keys(_zotSelectedTags).forEach(k => _zotSelectedTags[k].clear());
+  populateZoteroFacets();
+  if (shouldRender) renderZoteroRefs();
+}
+
+function resetZoteroFilters(shouldRender = true) {
+  const s = document.getElementById('zot-search');
+  const tp = document.getElementById('zot-type');
+  const so = document.getElementById('zot-sort');
+  const yf = document.getElementById('zot-year-from');
+  const yt = document.getElementById('zot-year-to');
+  const doi = document.getElementById('zot-only-doi');
+  if (s) s.value = '';
+  if (tp) tp.value = '';
+  if (so) so.value = 'year-desc';
+  if (yf) yf.value = '';
+  if (yt) yt.value = '';
+  if (doi) doi.checked = false;
+  resetZoteroKeywordFilters(false);
+  if (shouldRender) renderZoteroRefs();
+}
+
+function renderZoteroRefs() {
+  const qRaw = (document.getElementById('zot-search')?.value || '').trim();
+  const q = qRaw.toLowerCase();
+  const qNorm = normZotTag(qRaw);
+  const typeSel = (document.getElementById('zot-type')?.value || '').trim();
+  const sortMode = document.getElementById('zot-sort')?.value || 'year-desc';
+  const yearFromRaw = document.getElementById('zot-year-from')?.value;
+  const yearToRaw = document.getElementById('zot-year-to')?.value;
+  const onlyDoi = Boolean(document.getElementById('zot-only-doi')?.checked);
+  const yearFrom = yearFromRaw ? parseInt(yearFromRaw, 10) : null;
+  const yearTo = yearToRaw ? parseInt(yearToRaw, 10) : null;
+
+  const activeCategorySets = Object.entries(_zotSelectedTags)
+    .filter(([, set]) => set && set.size > 0);
+
+  const statusEl = document.getElementById('zot-status');
+  const listEl = document.getElementById('zot-lista');
+  if (!listEl) return;
+
+  const filtered = _zoteroItems.filter(it => {
+    const itemNormTags = new Set(
+      it.tags.filter(t => t && !isZotInternalTag(t)).map(normZotTag)
+    );
+    // OR within each category, AND across active categories
+    for (const [, selSet] of activeCategorySets) {
+      let matchedGroup = false;
+      for (const nt of selSet) {
+        if (itemNormTags.has(nt)) {
+          matchedGroup = true;
+          break;
+        }
+      }
+      if (!matchedGroup) return false;
+    }
+
+    if (typeSel && it.itemType !== typeSel) return false;
+    if (onlyDoi && !it.doi) return false;
+    if (yearFrom !== null && (!it.year || it.year < yearFrom)) return false;
+    if (yearTo !== null && (!it.year || it.year > yearTo)) return false;
+    if (!q) return true;
+
+    const plainBib = it.bib.replace(/<[^>]+>/g, ' ').toLowerCase();
+    const publicTags = it.tags.filter(t => t && !isZotInternalTag(t));
+    const tagsText = publicTags.join(' ').toLowerCase();
+    const combinedNorm = normZotTag(`${plainBib} ${it.title} ${it.authorSummary} ${it.publication} ${it.date} ${tagsText}`);
+    return plainBib.includes(q) ||
+      it.title.toLowerCase().includes(q) ||
+      it.authorSummary.toLowerCase().includes(q) ||
+      it.publication.toLowerCase().includes(q) ||
+      it.date.toLowerCase().includes(q) ||
+      tagsText.includes(q) ||
+      (qNorm && combinedNorm.includes(qNorm));
+  });
+
+  filtered.sort((a, b) => {
+    if (sortMode === 'year-desc') return (b.year || 0) - (a.year || 0) || a.title.localeCompare(b.title, 'pt');
+    if (sortMode === 'year-asc') return (a.year || 9999) - (b.year || 9999) || a.title.localeCompare(b.title, 'pt');
+    if (sortMode === 'title-asc') return a.title.localeCompare(b.title, 'pt');
+    if (sortMode === 'author-asc') return (a.authorSummary || a.title).localeCompare(b.authorSummary || b.title, 'pt');
     return 0;
   });
 
@@ -2572,23 +3167,60 @@ function renderZoteroRefs(){
   if (statusEl) {
     statusEl.innerHTML = `${filtered.length} de ${_zoteroItems.length} item(ns) exibido(s) em <strong>${colNome}</strong>. Tem um trabalho que não está aqui? <a href="mailto:ngi.alcatrazes@icmbio.gov.br?subject=Sugest%C3%A3o%20de%20trabalho%20-%20NGI%20Alcatrazes" style="color:var(--green);font-weight:600;text-decoration:none">Nos envie por e-mail!</a>`;
   }
-  if(!filtered.length){
-    listEl.innerHTML='<div style="font-size:.8rem;color:var(--text3);padding:12px 0">Nenhum item encontrado com os filtros selecionados.</div>';
+  if (!filtered.length) {
+    listEl.innerHTML = '<div style="font-size:.8rem;color:var(--text3);padding:12px 0">Nenhum item encontrado com os filtros selecionados.</div>';
     return;
   }
 
-  listEl.innerHTML=filtered.map(it=>`
-    <div style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:10px 14px;font-size:.8rem;line-height:1.5;color:var(--text)">
-      ${it.bib}
-      <div style="margin-top:6px;display:flex;flex-wrap:wrap;align-items:center;gap:6px">
-        ${it.itemTypeLabel?`<span style="font-size:.64rem;background:rgba(71,85,105,.12);color:var(--text2);padding:1px 7px;border-radius:10px;font-weight:500">${it.itemTypeLabel}</span>`:''}
-        ${it.year?`<span style="font-size:.64rem;background:rgba(201,122,21,.12);color:var(--fauna);padding:1px 7px;border-radius:10px;font-weight:600">${it.year}</span>`:''}
-        ${it.doi?`<a href="https://doi.org/${String(it.doi).replace(/^https?:\/\/doi\.org\//i,'')}" target="_blank" rel="noopener" style="font-size:.68rem;color:var(--green);text-decoration:none;font-weight:600">DOI: ${it.doi} ↗</a>`:''}
-        ${(!it.doi && it.url)?`<a href="${it.url}" target="_blank" rel="noopener" style="font-size:.68rem;color:var(--green);text-decoration:none;font-weight:600">Acessar documento ↗</a>`:''}
+  const groupOrder = new Map(_zotTaxonomy.map((g, i) => [g.key, i]));
+  const allSelectedNorms = new Set();
+  activeCategorySets.forEach(([, s]) => s.forEach(nt => allSelectedNorms.add(nt)));
+
+  listEl.innerHTML = filtered.map(it => {
+    const seenCardTags = new Set();
+    const cardBadges = [];
+    it.tags.forEach(t => {
+      if (!t || isZotInternalTag(t) || isZotColecaoTag(t)) return;
+      const nt = normZotTag(t);
+      if (!nt || seenCardTags.has(nt)) return;
+      seenCardTags.add(nt);
+      const match = _zotTagLookup.get(nt);
+      const group = match ? match.group : ZOT_OUTRAS_STYLE;
+      const label = match ? match.label : t;
+      cardBadges.push({
+        group,
+        label,
+        norm: nt,
+        order: groupOrder.has(group.key) ? groupOrder.get(group.key) : 99,
+        active: allSelectedNorms.has(nt)
+      });
+    });
+    cardBadges.sort((a, b) => (a.order - b.order) || a.label.localeCompare(b.label, 'pt'));
+
+    const badgesHtml = cardBadges.length
+      ? `<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:4px">${cardBadges.map(b =>
+          `<span class="zot-tag-pill${b.active ? ' is-active' : ''}" ` +
+            `title="${escapeZotHtml(b.group.label)} — clique para filtrar" ` +
+            `onclick="toggleZoteroTagFromCard('${b.group.key}','${b.norm.replace(/'/g, "\\'")}')" ` +
+            `style="background:${b.group.bg};color:${b.group.fg};border-color:${b.group.bd}">` +
+            `${escapeZotHtml(b.label)}` +
+          `</span>`
+        ).join('')}</div>`
+      : '';
+
+    return `
+      <div style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:10px 14px;font-size:.8rem;line-height:1.5;color:var(--text)">
+        ${it.bib}
+        <div style="margin-top:6px;display:flex;flex-wrap:wrap;align-items:center;gap:6px">
+          ${it.itemTypeLabel ? `<span style="font-size:.64rem;background:rgba(71,85,105,.12);color:var(--text2);padding:1px 7px;border-radius:10px;font-weight:500">${escapeZotHtml(it.itemTypeLabel)}</span>` : ''}
+          ${it.year ? `<span style="font-size:.64rem;background:rgba(201,122,21,.12);color:var(--fauna);padding:1px 7px;border-radius:10px;font-weight:600">${it.year}</span>` : ''}
+          ${it.doi ? `<a href="https://doi.org/${String(it.doi).replace(/^https?:\/\/doi\.org\//i, '')}" target="_blank" rel="noopener" style="font-size:.68rem;color:var(--green);text-decoration:none;font-weight:600">DOI: ${escapeZotHtml(it.doi)} ↗</a>` : ''}
+          ${(!it.doi && it.url) ? `<a href="${escapeZotHtml(it.url)}" target="_blank" rel="noopener" style="font-size:.68rem;color:var(--green);text-decoration:none;font-weight:600">Acessar documento ↗</a>` : ''}
+        </div>
+        ${badgesHtml}
       </div>
-      ${it.tags.length?`<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:4px">${it.tags.map(t=>`<span style="font-size:.64rem;background:rgba(46,125,94,.1);color:var(--green);padding:1px 7px;border-radius:10px">${t}</span>`).join('')}</div>`:''}
-    </div>
-  `).join('');
+    `;
+  }).join('');
 }
 
 /* ==========================================================================

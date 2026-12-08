@@ -603,7 +603,7 @@ td em:hover, .gr-name:hover { color: var(--green); text-decoration: underline; }
   border-color: var(--green);
   color: var(--green);
 }
-/* ZOTERO TAXONOMY FILTERS */
+/* ZOTERO TAXONOMY FILTERS + RESUMOS DINAMICOS */
 .zot-tax-box{
   position:relative;
   z-index:20;
@@ -741,6 +741,159 @@ td em:hover, .gr-name:hover { color: var(--green); text-decoration: underline; }
 .zot-tag-pill.is-active{
   outline:1.5px solid var(--green);
   font-weight:600;
+}
+/* RESUMOS DINAMICOS COMPACTOS */
+.res-summary-wrap{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:stretch;
+  gap:8px;
+  padding:9px 11px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:9px;
+  box-shadow:var(--sh);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+}
+.res-summary-wrap.in-card{
+  background:#fff;
+  box-shadow:none;
+}
+.res-kpi{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:4px 10px;
+  background:var(--bg3);
+  border:1px solid var(--border);
+  border-radius:7px;
+  min-width:86px;
+}
+.res-kpi-lbl{
+  font-size:.58rem;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  color:var(--text3);
+  font-weight:600;
+}
+.res-kpi-val{
+  font-family:'Playfair Display',serif;
+  font-size:1.18rem;
+  font-weight:700;
+  line-height:1.15;
+  color:var(--text);
+}
+.res-kpi-sub{
+  font-size:.63rem;
+  color:var(--text3);
+  margin-top:1px;
+}
+.res-group-box{
+  flex:1;
+  min-width:200px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:5px;
+  padding:4px 10px;
+  background:var(--bg3);
+  border:1px solid var(--border);
+  border-radius:7px;
+}
+.res-pills{
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+  align-items:center;
+}
+.res-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  font-size:.68rem;
+  padding:2px 8px;
+  border-radius:12px;
+  background:#fff;
+  border:1px solid var(--border);
+  color:var(--text2);
+}
+.res-pill strong{
+  color:var(--text);
+  font-weight:700;
+}
+.res-chart-btn{
+  align-self:center;
+  background:#fff;
+  border:1px solid var(--border);
+  color:var(--text2);
+  font-family:'DM Sans',sans-serif;
+  font-size:.7rem;
+  font-weight:500;
+  padding:6px 10px;
+  border-radius:7px;
+  cursor:pointer;
+  transition:all .12s;
+  white-space:nowrap;
+}
+.res-chart-btn:hover,.res-chart-btn.on{
+  border-color:var(--green);
+  color:var(--green);
+  background:rgba(46,125,94,.08);
+  font-weight:600;
+}
+.zot-year-chart{
+  padding:10px 12px;
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:8px;
+}
+.zot-yc-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  margin-bottom:8px;
+  font-size:.66rem;
+  color:var(--text3);
+}
+.zot-yc-bars{
+  display:flex;
+  align-items:flex-end;
+  gap:4px;
+  height:92px;
+  overflow-x:auto;
+  padding:14px 2px 2px;
+}
+.zot-yc-col{
+  flex:1 0 24px;
+  max-width:42px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:3px;
+  cursor:pointer;
+}
+.zot-yc-cnt{
+  font-size:.58rem;
+  color:var(--text2);
+  font-weight:600;
+}
+.zot-yc-bar{
+  width:100%;
+  min-height:4px;
+  border-radius:4px 4px 2px 2px;
+  background:rgba(46,125,94,.68);
+  transition:background .12s,transform .12s;
+}
+.zot-yc-col:hover .zot-yc-bar{
+  background:var(--green);
+  transform:scaleY(1.04);
+}
+.zot-yc-yr{
+  font-size:.58rem;
+  color:var(--text3);
+  white-space:nowrap;
 }
 </style>
 </head>
@@ -881,6 +1034,8 @@ td em:hover, .gr-name:hover { color: var(--green); text-decoration: underline; }
       <div class="lf-sec"><label class="lf-lbl">Colunas visíveis</label><div class="col-tog" id="col-tog"></div></div>
     </div>
     <div>
+      <div id="lista-summary-bar" class="res-summary-wrap" style="margin-bottom:10px"></div>
+      <div id="lista-active-chips" class="zot-active-chips" style="display:none;margin:0 0 10px;padding:7px 10px;background:var(--card);border:1px solid var(--border);border-radius:8px"></div>
       <div class="tbl-wrap2">
         <div class="tbl-head-row">
           <span class="tbl-count-lbl">Lista de Espécies</span>
@@ -1363,6 +1518,9 @@ td em:hover, .gr-name:hover { color: var(--green); text-decoration: underline; }
       <div class="zot-tax-grid" id="zot-tag-filters"></div>
       <div class="zot-active-chips" id="zot-active-chips" style="display:none"></div>
     </div>
+
+    <div id="zot-summary-bar" class="res-summary-wrap in-card" style="margin-bottom:10px;display:none"></div>
+    <div id="zot-year-chart" class="zot-year-chart" style="display:none;margin-bottom:10px"></div>
 
     <div id="zot-status" style="font-size:.72rem;color:var(--text3);margin-bottom:10px"></div>
     <div id="zot-lista" style="display:flex;flex-direction:column;gap:8px"></div>
@@ -1850,7 +2008,92 @@ function applyLista(){
   });
   if(sortCol){listFiltered.sort((a,b)=>sortKeyVal(a,sortCol).localeCompare(sortKeyVal(b,sortCol),'pt')*sortDir);}
   document.getElementById('lt-count').textContent=`${listFiltered.length.toLocaleString('pt-BR')} registros`;
+  renderListaSummary();
+  renderListaActiveChips({search,famQ,genQ,nomQ,grupoChk,subChk,gEspChk,thrChk,ilhaChk,endChk,exoChk,amChk});
   ltRendered=0;document.getElementById('lt-body').innerHTML='';buildListaHeader();renderMoreRows();
+}
+function renderListaSummary(){
+  const bar=document.getElementById('lista-summary-bar');
+  if(!bar)return;
+  const totalAll=ALL.length;
+  const n=listFiltered.length;
+  const pct=totalAll?((n/totalAll)*100).toFixed(1).replace('.',','):'0,0';
+  const fams=new Set(listFiltered.map(r=>r.familia).filter(Boolean)).size;
+  const endN=listFiltered.filter(r=>r.endemica).length;
+  const exoN=listFiltered.filter(r=>r.exotica).length;
+  const amN=listFiltered.filter(r=>isAmeacada(r)).length;
+  const grpOrder=[
+    {k:'Fauna',color:'var(--fauna)'},
+    {k:'Flora',color:'var(--flora)'},
+    {k:'Fungos',color:'var(--fungos)'}
+  ];
+  const grpPills=grpOrder.map(g=>{
+    const cnt=listFiltered.filter(r=>r.grande_grupo===g.k).length;
+    if(!cnt)return'';
+    return `<span class="res-pill"><span class="zot-cat-dot" style="background:${g.color}"></span>${g.k}: <strong>${cnt.toLocaleString('pt-BR')}</strong></span>`;
+  }).filter(Boolean).join('');
+
+  bar.innerHTML=`
+    <div class="res-kpi">
+      <div class="res-kpi-lbl">Espécies filtradas</div>
+      <div class="res-kpi-val">${n.toLocaleString('pt-BR')}</div>
+      <div class="res-kpi-sub">de ${totalAll.toLocaleString('pt-BR')} (${pct}%)</div>
+    </div>
+    <div class="res-kpi">
+      <div class="res-kpi-lbl">Famílias</div>
+      <div class="res-kpi-val">${fams.toLocaleString('pt-BR')}</div>
+      <div class="res-kpi-sub">no recorte</div>
+    </div>
+    <div class="res-kpi">
+      <div class="res-kpi-lbl">Endêmicas</div>
+      <div class="res-kpi-val" style="color:var(--cr)">${endN.toLocaleString('pt-BR')}</div>
+      <div class="res-kpi-sub">exclusivas</div>
+    </div>
+    <div class="res-kpi">
+      <div class="res-kpi-lbl">Exóticas</div>
+      <div class="res-kpi-val" style="color:var(--fauna)">${exoN.toLocaleString('pt-BR')}</div>
+      <div class="res-kpi-sub">registradas</div>
+    </div>
+    <div class="res-kpi">
+      <div class="res-kpi-lbl">Ameaçadas</div>
+      <div class="res-kpi-val" style="color:var(--en)">${amN.toLocaleString('pt-BR')}</div>
+      <div class="res-kpi-sub">CR / EN / VU</div>
+    </div>
+    <div class="res-group-box">
+      <div class="res-kpi-lbl">Composição por grande grupo</div>
+      <div class="res-pills">${grpPills||'<span style="font-size:.68rem;color:var(--text3)">Sem registros no filtro atual</span>'}</div>
+    </div>
+  `;
+}
+function renderListaActiveChips(st){
+  const el=document.getElementById('lista-active-chips');
+  if(!el)return;
+  const chips=[];
+  const esc=(s)=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const qEsc=(s)=>String(s||'').replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+  if(st.search)chips.push(`<span class="zot-chip" onclick="clearListaFilter('input','lf-search')"><strong>Busca:</strong> ${esc(st.search)} <span>×</span></span>`);
+  selectedSpecies.forEach(sp=>chips.push(`<span class="zot-chip" onclick="clearListaFilter('sp','${qEsc(sp)}')"><strong>Espécie:</strong> <em>${esc(sp)}</em> <span>×</span></span>`));
+  st.grupoChk.forEach(v=>chips.push(`<span class="zot-chip" onclick="clearListaFilter('chk','#lf-grupo','${qEsc(v)}')"><strong>Grupo:</strong> ${esc(v)} <span>×</span></span>`));
+  st.subChk.forEach(v=>chips.push(`<span class="zot-chip" onclick="clearListaFilter('chk','#lf-subgrupo','${qEsc(v)}')"><strong>Subgrupo:</strong> ${esc(v)} <span>×</span></span>`));
+  st.gEspChk.forEach(v=>chips.push(`<span class="zot-chip" onclick="clearListaFilter('chk','#lf-gesp','${qEsc(v)}')"><strong>Grupo esp.:</strong> ${esc(v)} <span>×</span></span>`));
+  if(st.famQ)chips.push(`<span class="zot-chip" onclick="clearListaFilter('input','lf-familia')"><strong>Família:</strong> ${esc(st.famQ)} <span>×</span></span>`);
+  if(st.genQ)chips.push(`<span class="zot-chip" onclick="clearListaFilter('input','lf-genero')"><strong>Gênero:</strong> ${esc(st.genQ)} <span>×</span></span>`);
+  if(st.nomQ)chips.push(`<span class="zot-chip" onclick="clearListaFilter('input','lf-nompop')"><strong>Nome pop.:</strong> ${esc(st.nomQ)} <span>×</span></span>`);
+  st.thrChk.forEach(v=>chips.push(`<span class="zot-chip" onclick="clearListaFilter('chk','#lf-thr','${qEsc(v)}')"><strong>Ameaça:</strong> ${esc(v)} <span>×</span></span>`));
+  st.ilhaChk.forEach(v=>chips.push(`<span class="zot-chip" onclick="clearListaFilter('chk','#lf-ilhas','${qEsc(v)}')"><strong>Ilha:</strong> ${esc(v)} <span>×</span></span>`));
+  if(st.endChk)chips.push(`<span class="zot-chip" onclick="clearListaFilter('idck','#ck-end input')"><strong>Especial:</strong> Endêmicas <span>×</span></span>`);
+  if(st.exoChk)chips.push(`<span class="zot-chip" onclick="clearListaFilter('idck','#ck-exo input')"><strong>Especial:</strong> Exóticas <span>×</span></span>`);
+  if(st.amChk)chips.push(`<span class="zot-chip" onclick="clearListaFilter('idck','#ck-am input')"><strong>Especial:</strong> Ameaçadas <span>×</span></span>`);
+  if(!chips.length){el.style.display='none';el.innerHTML='';return;}
+  el.style.display='flex';
+  el.innerHTML=chips.join('')+`<button class="btn-clr2" type="button" onclick="resetLista()" style="font-size:.66rem;padding:2px 8px;background:#fff">Limpar filtros</button>`;
+}
+function clearListaFilter(kind,target,val){
+  if(kind==='input'){const i=document.getElementById(target);if(i)i.value='';}
+  else if(kind==='sp'){selectedSpecies.delete(target);buildSpList(document.getElementById('sp-search-q')?.value||'');}
+  else if(kind==='chk'){document.querySelectorAll(target+' input').forEach(i=>{if(i.value===val)i.checked=false;});}
+  else if(kind==='idck'){const i=document.querySelector(target);if(i)i.checked=false;}
+  applyLista();
 }
 function resetLista(){
   ['lf-search','lf-familia','lf-genero','lf-nompop','sp-search-q'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
@@ -2627,6 +2870,7 @@ let _zotTaxonomyLoaded = false;
 let _zotColecaoNormSet = new Set(ZOT_COLECAO_DEFAULT_TAGS.map(t => normZotTag(t)));
 let _zotTagLookup = new Map();
 const _zotSelectedTags = {};
+let _zotShowYearChart = false;
 
 function normZotTag(str) {
   return String(str || '')
@@ -2992,7 +3236,6 @@ function populateZoteroFacets() {
 
   const prevOpenGroup = container.querySelector('.ms-drop.show')?.closest('.ms-wrap')?.id || '';
 
-  // Count occurrences per normalized public tag in the current Zotero collection
   const normCounts = new Map();
   const normRawLabel = new Map();
   _zoteroItems.forEach(it => {
@@ -3007,7 +3250,6 @@ function populateZoteroFacets() {
     });
   });
 
-  // Identify uncategorized public tags (only shown if any exist)
   const knownNorms = new Set();
   _zotTaxonomy.forEach(g => g.tags.forEach(t => knownNorms.add(normZotTag(t))));
   const otherTags = [];
@@ -3101,6 +3343,145 @@ function resetZoteroFilters(shouldRender = true) {
   if (shouldRender) renderZoteroRefs();
 }
 
+function toggleZotYearChart() {
+  _zotShowYearChart = !_zotShowYearChart;
+  renderZoteroRefs();
+}
+
+function filterZotByExactYear(yr) {
+  const yf = document.getElementById('zot-year-from');
+  const yt = document.getElementById('zot-year-to');
+  if (!yf || !yt) return;
+  if (String(yf.value) === String(yr) && String(yt.value) === String(yr)) {
+    yf.value = '';
+    yt.value = '';
+  } else {
+    yf.value = String(yr);
+    yt.value = String(yr);
+  }
+  renderZoteroRefs();
+}
+
+function renderZoteroSummary(filtered) {
+  const bar = document.getElementById('zot-summary-bar');
+  const chartEl = document.getElementById('zot-year-chart');
+  if (!bar) return;
+
+  if (!_zoteroItems.length) {
+    bar.style.display = 'none';
+    if (chartEl) chartEl.style.display = 'none';
+    return;
+  }
+
+  const totalCol = _zoteroItems.length;
+  const n = filtered.length;
+  const pct = totalCol ? ((n / totalCol) * 100).toFixed(1).replace('.', ',') : '0,0';
+
+  const years = filtered.map(it => it.year).filter(Boolean);
+  const minYr = years.length ? Math.min(...years) : null;
+  const maxYr = years.length ? Math.max(...years) : null;
+  const periodStr = minYr === null ? '—' : (minYr === maxYr ? `${minYr}` : `${minYr}–${maxYr}`);
+
+  const doiCount = filtered.filter(it => Boolean(it.doi)).length;
+  const linkOnlyCount = filtered.filter(it => !it.doi && Boolean(it.url)).length;
+  const doiPct = n ? Math.round((doiCount / n) * 100) : 0;
+
+  let marinhoCnt = 0;
+  let terrestreCnt = 0;
+  const classifCounts = new Map();
+  const classifGroup = _zotTaxonomy.find(g => g.key === 'classificacao_trabalho');
+  const classifNormMap = new Map();
+  if (classifGroup) {
+    classifGroup.tags.forEach(lbl => classifNormMap.set(normZotTag(lbl), lbl));
+  }
+
+  filtered.forEach(it => {
+    const norms = new Set(it.tags.filter(t => t && !isZotInternalTag(t)).map(normZotTag));
+    if (norms.has('marinho')) marinhoCnt++;
+    if (norms.has('terrestre')) terrestreCnt++;
+
+    let foundClassif = false;
+    norms.forEach(nt => {
+      if (classifNormMap.has(nt)) {
+        const lbl = classifNormMap.get(nt);
+        classifCounts.set(lbl, (classifCounts.get(lbl) || 0) + 1);
+        foundClassif = true;
+      }
+    });
+    if (!foundClassif && it.itemTypeLabel) {
+      classifCounts.set(it.itemTypeLabel, (classifCounts.get(it.itemTypeLabel) || 0) + 1);
+    }
+  });
+
+  const envPills = [];
+  if (marinhoCnt) envPills.push(`<span class="res-pill"><span class="zot-cat-dot" style="background:#0284c7"></span>Marinho: <strong>${marinhoCnt}</strong></span>`);
+  if (terrestreCnt) envPills.push(`<span class="res-pill"><span class="zot-cat-dot" style="background:#2e7d5e"></span>Terrestre: <strong>${terrestreCnt}</strong></span>`);
+
+  const topClassifs = [...classifCounts.entries()]
+    .sort((a, b) => (b[1] - a[1]) || a[0].localeCompare(b[0], 'pt'))
+    .slice(0, 4)
+    .map(([lbl, cnt]) => `<span class="res-pill">${escapeZotHtml(lbl)}: <strong>${cnt}</strong></span>`)
+    .join('');
+
+  bar.style.display = 'flex';
+  bar.innerHTML = `
+    <div class="res-kpi">
+      <div class="res-kpi-lbl">Trabalhos</div>
+      <div class="res-kpi-val">${n.toLocaleString('pt-BR')}</div>
+      <div class="res-kpi-sub">de ${totalCol.toLocaleString('pt-BR')} (${pct}%)</div>
+    </div>
+    <div class="res-kpi">
+      <div class="res-kpi-lbl">Período</div>
+      <div class="res-kpi-val" style="font-size:1.05rem">${periodStr}</div>
+      <div class="res-kpi-sub">${years.length} com ano</div>
+    </div>
+    <div class="res-kpi">
+      <div class="res-kpi-lbl">Com DOI</div>
+      <div class="res-kpi-val" style="color:var(--green)">${doiCount.toLocaleString('pt-BR')}</div>
+      <div class="res-kpi-sub">${doiPct}%${linkOnlyCount ? ` · +${linkOnlyCount} links` : ''}</div>
+    </div>
+    <div class="res-group-box">
+      <div class="res-kpi-lbl">Ambiente e tipos principais no recorte</div>
+      <div class="res-pills">${[...envPills, topClassifs].filter(Boolean).join('') || '<span style="font-size:.68rem;color:var(--text3)">Sem resumo disponível</span>'}</div>
+    </div>
+    <button type="button" class="res-chart-btn${_zotShowYearChart ? ' on' : ''}" onclick="toggleZotYearChart()">
+      📊 ${_zotShowYearChart ? 'Ocultar gráfico' : 'Gráfico por ano'}
+    </button>
+  `;
+
+  if (!chartEl) return;
+  if (!_zotShowYearChart || !years.length) {
+    chartEl.style.display = 'none';
+    chartEl.innerHTML = '';
+    return;
+  }
+
+  const yrMap = new Map();
+  years.forEach(y => yrMap.set(y, (yrMap.get(y) || 0) + 1));
+  const yrSorted = [...yrMap.entries()].sort((a, b) => a[0] - b[0]);
+  const maxCnt = Math.max(...yrSorted.map(([, c]) => c), 1);
+
+  chartEl.style.display = 'block';
+  chartEl.innerHTML = `
+    <div class="zot-yc-head">
+      <span><strong>Publicações por ano</strong> (${yrSorted.length} anos com registros neste recorte)</span>
+      <span>Clique em um ano para filtrar/desfiltrar</span>
+    </div>
+    <div class="zot-yc-bars">
+      ${yrSorted.map(([y, c]) => {
+        const h = Math.max(6, Math.round((c / maxCnt) * 56));
+        return `
+          <div class="zot-yc-col" title="${y}: ${c} trabalho(s)" onclick="filterZotByExactYear(${y})">
+            <span class="zot-yc-cnt">${c}</span>
+            <div class="zot-yc-bar" style="height:${h}px"></div>
+            <span class="zot-yc-yr">${y}</span>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+}
+
 function renderZoteroRefs() {
   const qRaw = (document.getElementById('zot-search')?.value || '').trim();
   const q = qRaw.toLowerCase();
@@ -3124,7 +3505,6 @@ function renderZoteroRefs() {
     const itemNormTags = new Set(
       it.tags.filter(t => t && !isZotInternalTag(t)).map(normZotTag)
     );
-    // OR within each category, AND across active categories
     for (const [, selSet] of activeCategorySets) {
       let matchedGroup = false;
       for (const nt of selSet) {
@@ -3162,6 +3542,8 @@ function renderZoteroRefs() {
     if (sortMode === 'author-asc') return (a.authorSummary || a.title).localeCompare(b.authorSummary || b.title, 'pt');
     return 0;
   });
+
+  renderZoteroSummary(filtered);
 
   const colNome = ZOTERO_COLLECTIONS[_currentZoteroCol]?.nome || 'Banco de dados';
   if (statusEl) {

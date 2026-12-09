@@ -1486,7 +1486,7 @@ td em:hover, .gr-name:hover { color: var(--green); text-decoration: underline; }
       </div>
 
       <div class="fg">
-        <label class="fl">Anexar Arquivo do Trabalho (opcional — até 25 MB)</label>
+        <label class="fl">Anexar Arquivo do Trabalho (opcional — até 15 MB)</label>
         <input class="fi" id="pesq-arquivo" type="file" accept=".pdf,.doc,.docx,.odt,.txt,.csv,.xlsx,.zip" style="padding:5px 8px;font-size:.74rem"/>
       </div>
 
@@ -1634,7 +1634,6 @@ td em:hover, .gr-name:hover { color: var(--green); text-decoration: underline; }
           <div class="sobre-meta-box">
             <strong>Contato Oficial</strong>
             <a href="mailto:pesquisasalcatrazes@gmail.com" style="color:var(--text2);text-decoration:underline;text-decoration-color:rgba(46,125,94,.4)">pesquisasalcatrazes@gmail.com</a>
-            <a href="mailto:outroemail@exemplo.com" style="color:var(--text2);text-decoration:underline;text-decoration-color:rgba(46,125,94,.4)">outroemail@exemplo.com</a>
           </div>
         </div>
       </div>
@@ -2314,6 +2313,17 @@ async function okForm(successId){
     'tx-ok':'newTaxoSuggestion'
   };
   const action=actionMap[successId]||'genericSubmit';
+  const reqMap={
+    'ok-reg':[['reg-cientifico','Nome Científico'],['reg-nome','Seu Nome'],['reg-email','E-mail']],
+    'ok-pesquisa':[['pesq-titulo','Título do Trabalho'],['pesq-nome','Seu Nome'],['pesq-email','E-mail']],
+    'ok-col':[['col-nome','Nome Completo'],['col-email','E-mail']],
+    'ok-com':[['com-msg','Mensagem']]
+  };
+  const missing=(reqMap[successId]||[]).filter(([id])=>!(document.getElementById(id)?.value||'').trim()).map(([,lbl])=>lbl);
+  if(missing.length){
+    showToast('Preencha os campos obrigatórios: '+missing.join(', ')+'.', true);
+    return;
+  }
   const btn=panel.querySelector('.f-sub');
   const origBtnText=btn?btn.textContent:'Enviar';
 
@@ -2361,8 +2371,8 @@ async function okForm(successId){
     let arquivoBase64='', arquivoNome='';
 
     if(arqFile){
-      if(arqFile.size > 25 * 1024 * 1024){
-        showToast('O arquivo excede o limite máximo de 25 MB.', true);
+      if(arqFile.size > 15 * 1024 * 1024){
+        showToast('O arquivo excede 15 MB para envio direto por e-mail. Para arquivos maiores, envie o link nas observações.', true);
         return;
       }
       if(btn){btn.disabled=true;btn.textContent='Preparando arquivo…';}

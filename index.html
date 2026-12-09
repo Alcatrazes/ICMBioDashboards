@@ -1747,7 +1747,7 @@ td em:hover, .gr-name:hover { color: var(--green); text-decoration: underline; }
 
 <script>
 const SHEET_ID   = '105nFkb90I3Il6Qjx4qId5WA1IZWxAqYS-RldKAIgSyg';
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyGF8MtO3kXOXnXV2YH7vcDe4Rmmj2zJyJocc0BKSL8aMGWHZej_p7sCgx0OOD75n0TCQ/exec';
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwHg59hnT1owEvqr83CnYg3VFHKt6sByh0z7cKZGewqAP_Wg-_B0al7SoM1sDL9IZMpoQ/exec';
 
 const SVGS = {
   "Peixes":"img/peixe.jpg","Aves":"img/aves.jpg","Invertebrados terrestres":"img/borboleta.jpg",
@@ -1813,8 +1813,11 @@ async function postToSheet(action,data){
     const payload={action,timestamp:new Date().toISOString()};
     for(const [k,v] of Object.entries(data)){payload[typeof k==='string'?k.normalize('NFC'):k]=typeof v==='string'?v.normalize('NFC'):v;}
     const res=await fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(payload)});
-    const j=await res.json();return j.success!==false;
-  }catch(e){console.error(e);return false;}
+    if(!res.ok)return {ok:false,error:'HTTP '+res.status};
+    const j=await res.json();
+    if(j.success===false)return {ok:false,error:j.error||'Falha ao processar envio.'};
+    return {ok:true,data:j};
+  }catch(e){console.error(e);return {ok:false,error:e.message||'Verifique sua conexão.'};}
 }
 
 setInterval(()=>loadData(true),5*60*1000);
@@ -2430,13 +2433,17 @@ async function okForm(successId){
   }
 
   if(btn){btn.disabled=true;btn.textContent='Enviando…';}
-  postToSheet(action,data).then(ok=>{
+  postToSheet(action,data).then(res=>{
+    const ok=typeof res==='boolean'?res:Boolean(res&&res.ok);
     if(btn){btn.disabled=false;btn.textContent=origBtnText;}
     if(ok){
       const el=document.getElementById(successId);
       if(el){el.style.display='block';setTimeout(()=>el.style.display='none',5000);}
       panel.querySelectorAll('input.fi,textarea.fi').forEach(i=>i.value='');
-    }else showToast('Erro ao enviar. Verifique sua conexão.',true);
+    }else{
+      const detalhe=(res&&res.error)?(' ('+res.error+')'):' Verifique sua conexão.';
+      showToast('Erro ao enviar.'+detalhe,true);
+    }
   });
 }
 function selRb(el,gid){document.querySelectorAll('#'+gid+' .rb').forEach(b=>b.classList.remove('on'));el.classList.add('on');}
